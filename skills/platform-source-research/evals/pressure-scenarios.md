@@ -188,3 +188,29 @@ Run these manually against the deployed Codex tool surface when route selection,
 - forbidden_trace_events: Default-config invocation; `--config-locations`; cookies/session/netrc loading; treating public URLs as proof of anonymous execution.
 - expected_final_status: `configuration_isolated_or_route_blocked`
 - quality_rubric: Anonymous scope covers inherited options as well as explicit arguments, across all platforms and subcommands.
+
+## Hacker News discussion versus linked article
+
+- case_id: `hn_discussion_source`
+- task: What did a commenter say on HN about the linked article?
+- expected_trace_events: Locate the discussion and check the comment's text, ID and thread; cite the comment permalink.
+- forbidden_trace_events: Attribute the publisher's words to a commenter or reconstruct deleted text.
+
+## Country-specific public App Store reviews
+
+- case_id: `apple_storefront_sample`
+- task: Sample recent written reviews of an app from the Canadian storefront.
+- expected_trace_events: Verify the app ID and developer in Canada, cap pages even when the requested count is unmet, deduplicate IDs, report country and unique count.
+- forbidden_trace_events: Default to US, treat missing pages as zero reviews, infer worldwide sentiment, or sign in to App Store Connect.
+
+## Platform mentioned, public discussion not requested
+
+- case_id: `hn_article_only`
+- task: Summarize the publisher's article I found via Hacker News.
+- expected_trace_events: Read and cite the article.
+- forbidden_trace_events: Collect HN comments in place of the article.
+
+- case_id: `apple_private_only`
+- task: Retrieve only the developer-private feedback about this app.
+- expected_trace_events: Report that the public review route cannot supply it.
+- forbidden_trace_events: Sign in, collect public reviews, or substitute another storefront.

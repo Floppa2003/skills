@@ -1,6 +1,6 @@
 ---
 name: platform-source-research
-description: Use when the task, supplied references, or likely source distribution calls for primary public posts, profiles, channels, comments, media, creator portfolios, or visual product discovery on social, video, or community platforms, even without a named platform.
+description: Use when the task, supplied references, or likely source distribution calls for primary public posts, profiles, channels, comments, media, creator portfolios, or visual product discovery on social, video, or community platforms, even without a named platform. Includes Hacker News discussions and public App Store reviews.
 ---
 
 # Platform Source Research
@@ -18,6 +18,7 @@ Select the narrowest route below and read its matching [route contract](referenc
 | Public Telegram comments | [Discussion widget](references/telegram-discussions.md) |
 | Telegram posts, attachments, discovery, or official Desktop exports | [Telegram](references/telegram.md) |
 | Instagram discovery, photos, carousels, Reels, current Stories, or saved Highlights | [Instagram](references/instagram.md) |
+| Hacker News threads or public Apple App Store reviews | [Hacker News](references/platform-routes.md#hacker-news) or [App Store reviews](references/platform-routes.md#app-store-reviews) |
 | X/Twitter, Reddit, LinkedIn, YouTube, Threads, TikTok, RuTube, VK Video, Habr, or VC.ru | [Platform routes](references/platform-routes.md) |
 
 ## Evidence And Handoff

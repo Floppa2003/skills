@@ -344,7 +344,7 @@ Entrypoint: `skills/os-what-could-go-wrong/SKILL.md`
 
 ## platform-source-research
 
-Use when the task, supplied references, or likely source distribution calls for primary public posts, profiles, channels, comments, media, creator portfolios, or visual product discovery on social, video, or community platforms, even without a named platform.
+Use when the task, supplied references, or likely source distribution calls for primary public posts, profiles, channels, comments, media, creator portfolios, or visual product discovery on social, video, or community platforms, even without a named platform. Includes Hacker News discussions and public App Store reviews.
 
 Entrypoint: `skills/platform-source-research/SKILL.md`
 
