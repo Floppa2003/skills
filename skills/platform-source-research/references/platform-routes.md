@@ -48,6 +48,14 @@ For public one-off reading, use an approved browser route. For search plus full 
 
 For individual public pages, profiles, companies, or jobs, use the existing user-authenticated browser session. The installed `linkedin` MCP server is available for profile, company, people, and job retrieval. Treat rate limits, login walls, and anti-automation challenges as blocking conditions.
 
+## Hacker News
+
+For discussions, search the [HN index](https://hn.algolia.com/api) at `/api/v1/search?tags=story&query=...` (use `tags=comment` for comment text). For a known story ID, fetch `/api/v1/items/{id}` and follow its nested `children` within the requested scope. Verify quoted comments in their original thread and cite `https://news.ycombinator.com/item?id={comment_id}`. The outbound article is a separate source; use it directly for article-only requests. Record the search or thread scope and missing/deleted text; a result page is not the whole discussion.
+
+## App Store Reviews
+
+Confirm the requested storefront and app on its Apple listing or via `https://itunes.apple.com/lookup?id={app_id}&country={country}`; match the numeric ID and developer, not just the name. Read recent public reviews at `https://itunes.apple.com/{country}/rss/customerreviews/page={n}/id={app_id}/sortby=mostrecent/json` starting at page 1. Set a page or unique-review limit; keep only review entries with text and rating, deduplicate by review ID, and stop on an empty/repeated page, error, or the limit. Cite the listing and feed page; record storefront, ID, rating, review date when present, pages checked and unique count. This is a storefront sample, not all reviews or a substitute for aggregate ratings.
+
 ## Handoff To Analysis
 
 For requested findings rather than raw sources, pass the collected bundle to `deep-research` or the relevant domain skill. The analysis must cite platform URLs and distinguish direct evidence from inference.
