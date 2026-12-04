@@ -1225,7 +1225,7 @@
       "overlay": "overlays/lossless-doc-compress.patch",
       "enabled": true,
       "installed_commit": "8dd0d88852fe7445e9d2627c59124f0f161040c1",
-      "installed_hash": "f44c938324616af412ee5c4f73def657b3b265ff9bab821d34b2c093475a531c",
+      "installed_hash": "7794d9e398557eaaae26e8889679cea200776cddbadda8319c10b79601ed06fb",
       "skip_reason": null,
       "required_paths": [],
       "runtime_setup": [],
