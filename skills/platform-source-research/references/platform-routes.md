@@ -54,7 +54,7 @@ For discussions, search the [HN index](https://hn.algolia.com/api) at `/api/v1/s
 
 ## App Store Reviews
 
-Confirm the requested storefront and app on its Apple listing or via `https://itunes.apple.com/lookup?id={app_id}&country={country}`; match the numeric ID and developer, not just the name. Read recent public reviews at `https://itunes.apple.com/{country}/rss/customerreviews/page={n}/id={app_id}/sortby=mostrecent/json` starting at page 1. Set a page or unique-review limit; keep only review entries with text and rating, deduplicate by review ID, and stop on an empty/repeated page, error, or the limit. Cite the listing and feed page; record storefront, ID, rating, review date when present, pages checked and unique count. This is a storefront sample, not all reviews or a substitute for aggregate ratings.
+Confirm the requested storefront and app on its Apple listing or via `https://itunes.apple.com/lookup?id={app_id}&country={country}`; match the numeric ID and developer, not just the name. Read recent public reviews at `https://itunes.apple.com/{country}/rss/customerreviews/page={n}/id={app_id}/sortby=mostrecent/json` starting at page 1. Set a hard page limit and honor any smaller requested review count; keep only review entries with text and rating, deduplicate by review ID, and stop on an empty page, no new usable IDs, error, or either limit. Cite the listing and feed page; record storefront, ID, rating, review date when present, pages checked and unique count. This is a storefront sample, not all reviews or a substitute for aggregate ratings.
 
 ## Handoff To Analysis
 
