@@ -216,6 +216,12 @@ Use when executing an implementation plan in the current session as the implemen
 
 Entrypoint: `skills/executing-plans/SKILL.md`
 
+## explainer-video
+
+Make a narrated animated explainer video in the 3Blue1Brown look (Manim scenes cut to the word of a TTS voice, subtitles, quiet music) from a research document, report or topic. Use this skill whenever the user asks for a video, ролик, видео, видос or explainer about a document or a study, e.g. «сделай ролик по документу», or wants to update, extend or re-voice a film made this way, even if they do not name the tool. Bundles the whole toolchain (installer, sync library, visual catalogue, TTS, QA, assembly) in lib/.
+
+Entrypoint: `skills/explainer-video/SKILL.md`
+
 ## finishing-a-development-branch
 
 Use when implementation is complete, all tests pass, and you need to decide how to integrate the work

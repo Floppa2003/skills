@@ -1,0 +1,33 @@
+s1_ranging «Система уравнений и часы телефона» — storyboard v4 (13.11.2026; free voice 71.3 s; times below up to [atomic] are v3, the v4 ending from audio/timings)
+==================================================================================================
+Visual spine: the phone (story/phone_map, height 3.6 at (−5.3, −0.25)) at the left; one equation per satellite in the
+middle, d_i(x, y, z) = c·(t − t_i) (unknowns yellow, the phone's clock t sky, the satellite's stamp t_i orange; a
+satellite glyph in front of each row); a counter «неизвестных / уравнений» and the colour legend at the right; a
+generic continent (bottom right, ~8 000 km across, scale bar «1 000 км») shows where the dot lands.
+Facts: ntp, ms_km, err_km, rx_time, sat_ns, four.
+
+0.0–0.7  self.chapter(1, «Система уравнений и часы телефона», card=False).
+[task] 0.7  the phone fades in.
+[eq] 2.8  satellite 1 + its equation (Write).  [known] 9.1  satellite 1 flashes («он передаёт это в сигнале»).
+[three] 13.1  x, y, z pulse yellow; «неизвестных: 3».  [need3] 16.5  «уравнений: 1», then satellites 2, 3 with their
+       equations; the count goes 2, 3.
+[catch] 21.3  (t − t₁) of the first equation pulses.  [dt] 22.8  t flashes sky + «t — часы телефона», t₁ flashes
+       orange + «tᵢ — метка спутника» (legend at the right).
+[quartz] 27.8  the phone's status-bar clock flashes; «кварцевые часы» (sky) above the phone.
+[ntp] 30.8  under the phone: «±10 мс» (yellow) only (v4: the «синхронизация через интернет» label is gone).
+[ms] 37.3  the continent draws in with the blue dot (true place) and the scale bar; «1 мс → 300 км» under the legend.
+[jump] 40.8  the dot jumps 3 000 km to the right (a ring stays at the true place, a yellow dashed line), «±3 000 км».
+[trick] 46.0  the counter pulses.  [unknown] 48.6  Δt (yellow) joins every equation (TransformMatchingTex);
+       «неизвестных: 4».  [four] 53.1  x, y, z and Δt flash in every row.
+[sat4] 58.2  satellite 4 + its equation; «уравнений: 4»; the counter turns into «4 = 4» (yellow).
+[solve] 62.5  the dot snaps back to its true place (flash); the badge under the phone «±10 мс» becomes «< 1 мкс» (sky).
+[sats] 68.1  the continent fades; the satellite glyphs flash.  [ns] 71.4  «1 нс ≈ 30 см» (yellow).
+[atomic] 75.5  pill «атомные часы» (orange) under it; the satellites pulse.
+v4 ENDING: THE TWO PILLARS AGAIN (free-voice times)
+[two] 58.6  everything but the heading fades; the big pillars (common.big_pillars) rise in, «где» with four cracks,
+       «когда» with one, as the hook left them; at «время» the «когда» stone flashes, at «положение» the «где» stone.
+[pillars] 63.9  both icons pulse yellow («Те самые две опоры из начала»).
+[shaky] 66.0  both pillars wiggle.
+[order] 68.2  the «где» icon and label dim to 0.4 (its cracked stone stays), «когда» flashes: time comes first (s2).
+       self.end().
+Colour roles: satellites and their stamps orange, the phone's clock sky, unknowns / attention yellow, the dot blue.

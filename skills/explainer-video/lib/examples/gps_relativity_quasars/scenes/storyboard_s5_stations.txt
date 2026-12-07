@@ -1,0 +1,33 @@
+s5_stations «Кто следит за спутниками» — storyboard v4 (13.11.2026; free voice 41.2 s; part C retimed from audio/timings)
+==================================================================================================
+Visual spine: one globe under the GPS orbit for the whole chapter. First the satellite does not know where it is:
+ground stations appear and track it, the control centre computes the orbit and uploads it, the satellite broadcasts
+it. Then the same stations turn with the globe, and the «где» pillar from the hook comes back with its fact icons
+(day, axis, plates), which blink on their words: where are the stations? The chapter ends on a quasar as the fixed
+anchor. Facts: stations, control, broadcast, earth_moves.
+
+0.0–0.7  self.chapter(5, «Кто следит за спутниками», card=False): the title fades in as the heading.
+A. THE SATELLITE DOES NOT KNOW
+[second] 0.7  physics/orbit_globe: globe with grid (R 1.95 at (−2.9, −0.6)), orbit (orange, top at 2.1), a satellite.
+[blind] 2.5  a yellow «?» badge right of the satellite.
+[stations] 4.4  six station dots (sky, illustrative positions) on the globe; three dashed sky tracking lines to the
+       satellite; right: «≈ 15 станций слежения» (sky; facts stations: 16 on gps.gov).
+B. COMPUTE AND UPLOAD
+[compute] 8.9  card «центр управления · считает орбиты» (office icon) right; two dim arrows from stations into it.
+[upload] 11.3  an orange arrow from the card to the satellite, «орбита», a dot runs along it; the «?» fades.
+[broadcast] 12.9  pill «эфемериды в каждом сигнале» (orange) replaces the station count; three pulses fly from the
+       satellite down to stations.
+C. THE EARTH MOVES (v4)
+[but] 18.1  part B fades; self.headline «А где сами станции?».
+[spin] 20.0  the globe starts turning (3°/s, stations ride along); the satellite moves on until [earth].
+[earth] 23.5  right: the «где» pillar (four cracks, as the hook left it) with three band tokens (axis, day, plates),
+       scaled 1.5; the tokens pulse yellow and the stone flashes at «неровно» (day), «осью» (axis), «континенты» (plates).
+D. A FIXED ANCHOR
+[where] 29.8  the pillar group fades; two new stations on the visible side, a dashed yellow link with a «?» badge (redraws follow
+       the turning globe).
+[anchor] 34.2  a quasar (purple) right with a dashed ray to the globe; «неподвижная опора».
+[end] ~41.2
+
+Colour roles: orange = satellite, orbit, upload and broadcast; sky = Earth, stations; yellow = attention / «?»;
+purple = quasar.
+Primitives: physics/orbit_globe (globe, satellite, stations, pulse, wander), diagrams/cards, vkit pill / arrow.

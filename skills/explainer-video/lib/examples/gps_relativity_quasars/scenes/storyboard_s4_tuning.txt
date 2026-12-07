@@ -1,0 +1,14 @@
+s4_tuning «Заводская поправка» — storyboard v4 (13.11.2026; free voice 18.0 s, marks from audio/timings)
+==================================================================================================
+Visual spine: v4: the sum and the range error moved out (the sum ends s3; the 12 -> 81 km counter is gone). What is
+left: the reason (+38,6 мкс/сут), then the oscillator's number with the factory offset.
+Facts: net_drift, frac, osc, osc_set, osc_hz.
+
+0.0–0.7  self.chapter(4, «Заводская поправка», card=False).
+[fix] 0.7  «+38,6 мкс/сут» (yellow, «мкс/сут» dim, FS.title) in the centre: the reason for «Поэтому».
+[osc] 3.7  it shrinks to the bottom; row «нужно на орбите 10,23000000000 МГц» (orange).
+[tuned] 8.0  row «настраивают на Земле 10,22999999543 МГц» (changed digits yellow); «−0,0046 Гц» (facts osc_hz).
+[orbit] 13.1  row «на орбите 10,23000000000 МГц» with a satellite glyph and a tick (sky).
+[end] ~18.0
+
+Primitives: vkit text / M, sat_glyph, icon("check").

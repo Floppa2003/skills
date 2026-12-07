@@ -1,0 +1,29 @@
+#!/bin/bash
+# Blocks commits that would leak secrets: ElevenLabs keys (sk_ + 40+ hex), OpenRouter keys (sk-or-...), any file under
+# .secrets/ and env.local.sh, and commits deleting > 20 tracked files. Enabled by `git config core.hooksPath tools/hooks` (setup.sh does it).
+bad=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)\.secrets/|(^|/)env\.local\.sh$')
+hits=$(git diff --cached -U0 --diff-filter=ACMR | grep -E '^\+' | grep -nE 'sk_[0-9a-fA-F]{40,}|sk-or-[A-Za-z0-9_-]{8,}' | cut -c1-60)
+if [ -n "$bad$hits" ]; then
+  echo "pre-commit: BLOCKED, possible secret in the staged changes" >&2
+  [ -n "$bad" ] && echo "  secret paths: $bad" >&2
+  [ -n "$hits" ] && echo "  key-like strings (first chars of the line shown): $(echo "$hits" | sed 's/\(sk[_-]...\).*/\1.../')" >&2
+  exit 1
+fi
+
+# Mass deletions (e.g. `git rm --cached -r .` run from the wrong dir): block more than 20 deleted tracked files.
+n=$(git diff --cached --name-only --diff-filter=D | wc -l)
+if [ "$n" -gt 20 ] && [ "${OAV_ALLOW_MASS_DELETE:-0}" != 1 ]; then
+  echo "pre-commit: BLOCKED, this commit deletes $n tracked files (first: $(git diff --cached --name-only --diff-filter=D | head -3 | tr '\n' ' '))" >&2
+  echo "  undo: git reset -q (unstages, keeps your files); intended: OAV_ALLOW_MASS_DELETE=1 git commit ..." >&2
+  exit 1
+fi
+
+# Anonymity (AGENTS.md section 3): WARN, do not block, on venue / place / user names and machine paths in added lines.
+# Letters in [] keep this file itself out of the repo-wide name grep.
+names='\b([c]me|[f]orts|[m]oex|[n]ymex|[n]g|[s]r3|[s]ofr|[c]hicago|[a]urora|[l]ondon|[m]oscow|[ч]икаго|[м]осква|[л]ондон|[w]under)\b|/[s]sd[0-9]|/[h]ome/[a-z]'
+warn=$(git diff --cached -U0 --diff-filter=ACMR | grep -E '^\+' | grep -v '^+++' | grep -n -i -E "$names" | cut -c1-100 | head -5)
+if [ -n "$warn" ]; then
+  echo "pre-commit: WARNING, possible real names / machine paths in the staged lines (the repo must stay anonymous):" >&2
+  echo "$warn" | sed 's/^/  /' >&2
+fi
+exit 0

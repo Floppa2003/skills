@@ -1,0 +1,8 @@
+# heavy dirs are symlinks into the heavy disk (build.sh / tools/new_project.sh)
+audio
+media
+media_master
+renders
+outputs
+tmp
+__pycache__

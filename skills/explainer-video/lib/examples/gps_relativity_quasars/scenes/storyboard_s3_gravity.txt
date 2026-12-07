@@ -1,0 +1,22 @@
+s3_gravity «Вклад второй: гравитация» — storyboard v2 (12.11.2026: one heading line) (~27.6 s estimated)
+==================================================================================================
+Visual spine: a gravity well (potential vs distance); two clocks at two depths; the second rung.
+Facts: gr, gr_formula, ratio, net_drift, clock_year (v4: the sum moved here from s4).
+
+0.0–0.7  self.chapter(3, «Вклад второй: гравитация», card=False): the title fades in as the heading (one heading line per screen;
+       slide headings replace it in the same slot via self.headline; content top <= 2.3).
+[gr] 0.7  NEW physics/gravity_well: the curve −GM/r from the surface R to ~5R (sky curve), x axis «расстояние от
+       центра Земли», no y numbers; self.headline «Глубже в поле — время медленнее».
+[deep] 8.3  a clock glyph at r = R «мы» (sky, deep) and at r = 4,2 R «спутник» (orange, higher); a vertical brace
+       between their levels «разница потенциалов».
+[formula] 13.0  formula_box «Δt/t ≈ GM/c² · (1/R − 1/r)» (NB the on-screen formula is the textbook approximation,
+       +45,65; the exact geoid term +45,8; show «≈»; facts gr_formula).
+[plus] 16.9  the ladder comes back at the bottom right (same place as in s2): rung «гравитация +45,8» grows up, solid.
+[bigger] 22.7  bracket on the ladder between the two rungs «×6,3».
+[sum] 22.0  (v4, free-voice times) the formula and «×6,3» fade; self.headline «Итог»; in the formula's place
+       «45,8 − 7,2 = 38,6 мкс/сут» («мкс/сут» dim).
+[net] 25.0  third rung «итог +38,6» grows (ladder show(2)).
+[year] 29.8  «≈ 14 мс за год» (yellow) under the sum: the number from the start of s2.
+[end] ~34.5
+
+Primitives: NEW physics/gravity_well, vkit formula_box, charts/money_ladder (show(1), bracket), story/retitle.

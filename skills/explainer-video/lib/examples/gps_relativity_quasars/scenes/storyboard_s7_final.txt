@@ -1,0 +1,42 @@
+s7_final «Ответ» — storyboard v3 (45.2 s free voice; marks from audio/timings/s7_final.json)
+==================================================================================================
+Visual spine (v3): the two pillars return at the top as the hook left them (common.pillars: «где» with four cracks,
+«когда» with one) with the hook's tokens next to them (common.band_tokens). On each problem's mark its token(s) flash
+and fly down into a row (copies, height <= 0.6; row 1 holds the axis + day pair), an arrow grows, and at the answer's
+word the answer fades in and the pillar's crack is mended (Pillar.mend: the oldest crack first, i.e. the hook's
+order; a sky outline flash). Rows at y 1.1 − 0.9 i; arrow x −3.55 … −2.95, icon x −2.45, text from x −1.9.
+At [dot] the phone (story/phone_map, height 4.0 at (0, −0.7)) fades in while every row and band token flies into its
+blue dot; the healed pillars flash sky. Closing punch line: the phone shrinks into the corner under a night sky; a
+sailing ship takes sextant sights of three white stars, which morph into purple quasars whose sight lines now come
+from the phone.
+Heading: self.chapter(7, "Ответ", card=False) until [sky].
+
+[back] 0.7  the cracked pillars and the band tokens fade in (lagged, hook order).
+[axis] 2.0  band tokens 1 + 2 flash and fly into row 1, an arrow grows; at the answer «где» loses two cracks;
+       at «Поворот» 4.2: quasar glyph (purple) + «квазары» (purple; v4: no «интерферометрия»).
+       facts vlbi_axis, ut1_only.
+[clocks] 7.5  token 3 flies into row 2, arrow; at «Это» 9.3 «когда» is mended: orange sine (the oscillator) + «Эйнштейн ×2: генератор
+       подкручен на Земле» («Эйнштейн ×2» orange). facts osc_set (the value itself not shown).
+[sats] 13.5  token 4 flies into row 3, arrow; at «За» 15.8 («где» mended once more): three sky station dots on a small arc of the ground +
+       «наземные станции следят». facts control.
+[plates] 17.8  token 5 flies into row 4, arrow; at «Сетку» 19.1 (the last crack of «где» mended): a small sky grid globe + «сетка Земли + скорости станций»
+       (NB the brief's «сетка координат Земли + скорости станций» is 6 words, kept as is if it fits). facts itrf_vel.
+[cheap] 22.6  row 5 (no pillar: the phone clock was answered in s1): a small receiver clock (sky, common.clock_face) fades in, flashes, arrow; at «поправляет» 24.6:
+       an orange satellite + «4-й спутник». facts fourth.
+[dot] 26.6  the phone fades in while the rows and band tokens collapse into its blue dot (lagged); at «точностью»
+       the dot and the healed pillars flash, «± несколько метров» (sky, FS.body) under the phone. facts final_acc.
+[sky] 30.2  «± несколько метров», the pillars and the heading fade out; the phone scales ×0.52 to (4.4, −1.55) while a night-sky gradient (bg -> blue tint,
+       sheen down: a flat fill fades in visible 8-bit steps) and ~90 faint white star dots fade in (kept clear of
+       the three sight stars and of the phone).
+[sailors] 33.4  a ship silhouette (sand hull, white sails, sky wave) with a yellow sextant at (−4.3, −2.2) and three
+       bright white 4-point stars at NAV fade in; white dashed sight lines grow from the sextant to the stars.
+       facts sailors.
+[phone] 36.6  the ship dims to 0.3, the sight lines to 0.2; the phone flashes (sky). facts phone_quasars.
+[quasars] 40.4  the sight lines fade, the three stars flash; at «квазары» the stars morph into the quasar glyph
+       (purple, 0.42); purple dashed lines grow from the phone's top to them, label «квазары» (purple) left of
+       the first one. Hold >= 2 s ([[pause:1.5]]); self.end() at 45.2.
+One heading line at most: the heading is hidden from [sky] on (the night sky uses the full frame).
+Colour roles: sky = ground / stations / receiver, orange = satellite / clock on board / oscillator, yellow =
+attention (flashes), purple = quasar and its sight lines, white = stars / sails / old sight lines. Never red vs green.
+Primitives / components: common.pillars / band_tokens / clock_face / quasar / sat_glyph, story/phone_map, core/look (flash, dashed).
+Open questions: none.

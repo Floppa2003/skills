@@ -1,0 +1,40 @@
+#!/bin/bash
+# One entry point for agents (every agent shell is fresh): sources env.sh <project>, cd's into it, runs a tool with
+# $PY / $MANIM / $FFMPEG / $WHISPER_PY / $TTS_PY set.
+#   tools/oav <project> <cmd> [args...]          project = a dir, or a name under projects/
+#   tts | edges | transcribe | stt-qa             tts.py, audio_edges.py, transcribe.py ($WHISPER_PY), qa.py
+#   qa <ids...>                                   qa_scene.sh: parallel QA renders, blocks, one summary table
+#   frames <id> [--settled | --strip [offs]]      frames_at_marks.py (video default: newest render of the scene)
+#   at <id> <video> <name> t1 t2 | --span t0 t1   frames_at.sh
+#   build [--voice V] [--qa] [--heavy DIR]        build.sh (full build)
+#   render [ids]  assemble  verify <mp4>  lint <files>  cvd <png>  catalog [cat/name]  api <cat/name | vkit.mod>
+#   manim ... | py ... | ffmpeg ... | ffprobe ... | sh '<command line>'    raw, with the project env
+#   <name> ...                                    any tools/<name>.py or tools/<name>.sh
+set -e
+REPO=$(cd "$(dirname "$0")/.." && pwd)
+P=${1:?usage: oav <project> <cmd> [args...]}; C=${2:?usage: oav <project> <cmd> [args...]}; shift 2
+[ -d "$P" ] || P=$REPO/projects/$P
+source "$REPO/env.sh" "$P" > /dev/null
+cd "$VKIT_PROJECT"
+T=$REPO/tools
+case $C in
+  tts) exec $PY $T/tts.py "$@" ;;
+  edges) exec $PY $T/audio_edges.py "$@" ;;
+  transcribe) exec $WHISPER_PY $T/transcribe.py "$@" ;;
+  stt-qa) exec $PY $T/qa.py "$@" ;;
+  qa) exec bash $T/qa_scene.sh "$@" ;;
+  frames) exec $PY $T/frames_at_marks.py "$@" ;;
+  at) exec bash $T/frames_at.sh "$@" ;;
+  build) exec bash $T/build.sh "$VKIT_PROJECT" "$@" ;;
+  render) exec bash $T/render_master.sh "$@" ;;
+  lint) exec $PY $T/lint_scene.py "$@" ;;
+  cvd) exec $PY $T/cvd_sheet.py "$@" ;;
+  catalog) exec $PY $T/build_catalog.py "$@" ;;
+  manim) exec $MANIM "$@" ;;
+  py) exec $PY "$@" ;;
+  ffmpeg) exec $FFMPEG "$@" ;;
+  ffprobe) exec $FFPROBE "$@" ;;
+  sh) exec bash -c "$*" ;;
+  *) [ -f $T/$C.py ] && exec $PY $T/$C.py "$@"; [ -f $T/$C.sh ] && exec bash $T/$C.sh "$@"
+     echo "oav: unknown command $C (see the header of tools/oav)"; exit 1 ;;
+esac

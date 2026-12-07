@@ -1,0 +1,41 @@
+s6_quasars «Квазары» — storyboard v2 (12.11.2026: one heading line; was s7 in v1) (~82 s estimated)
+==================================================================================================
+Visual spine: one quasar, two telescopes, one wavefront; the delay between two noise recordings becomes the geometry
+τ = B·cos θ / c; many delays become station positions, the drift of continents and the Earth's turn.
+Facts: quasar_dist, maser, vlbi_ps, baseline_mm, drift17, icrf3, iers, ut1_only, gnss_uses. (v4: the [only] sentence about interferometry and its visual are gone.)
+
+0.0–0.7  self.chapter(6, «Квазары», card=False): the title fades in as the heading (one heading line per screen;
+       slide headings replace it in the same slot via self.headline; content top <= 2.3).
+       Stars stay below y 2.25 (clear of the heading).
+A. THE SOURCE
+[quasar] 0.7  black sky; a purple quasar glyph with jets; tag «ядро далёкой галактики · миллиарды световых лет».
+[fixed] 6.8  the stars around twinkle, the quasar does not move; «неподвижная метка».
+B. TWO TELESCOPES   NEW physics/wavefront_baseline
+[two] 9.9  self.headline(None): the source sits in the heading row. Earth arc at the bottom with two dish glyphs far apart (sky), baseline B dashed between them; the quasar
+       direction arrow from the top.
+[noise] 14.7  under each dish a noise strip starts scrolling (same noise, grey).
+[maser] 16.4  small «H-мазер» clock pills on each strip; tick marks on the strips.
+[front] 23.4  a plane wavefront (purple line) descends at angle θ, touches dish 1, then dish 2; the gap between the
+       touches shows as the extra path «c·τ» (yellow segment).
+[slide] 27.9  NEW charts/xcorr_align: the two strips slide relative to each other; a correlation curve under them
+       grows and peaks at the lag; «τ» marked at the peak.
+[ps] 33.7  «точность: несколько пс ≈ доли мм» (facts vlbi_ps).
+C. GEOMETRY → THE EARTH
+[geometry] 39.5  back to the wavefront picture: the right triangle B, θ, c·τ; formula_box «τ = B · cos θ / c».
+[many] 47.6  self.headline «Много телескопов, много квазаров»; a globe with ~6 dishes and many baselines; 3 quasar glyphs at y ~1.6 (>= 0.6 under the heading).
+[stations] 51.1  baselines become rulers «± мм».
+[drift] 54.2  one baseline Europe – North America lengthens: counter «+17 мм/год» (facts drift17).
+[rotation] 59.6  the globe's meridian grid turns a little against the fixed quasar directions: «поворот Земли — день за днём».
+D. THE SYSTEM
+[catalog] 63.0  self.headline «Каталог: 4536 квазаров, из них 303 опорных»; sky map dots (synthetic positions,
+       4 536 dots, 303 brighter), the sky ellipse top at 2.1, a «схема» pill.
+[iers] 67.9  self.headline «От квазаров до орбит GPS»; chain of cards «радиотелескопы + другие методы» → «общая
+       сетка координат Земли» → «станции слежения, орбиты спутников»; a quasar above the middle card «поворот в
+       пространстве».
+[end] ~81.5
+
+Colour roles: purple = quasar and its radio wave, sky = Earth / telescopes, orange = satellites, yellow = delay.
+Primitives: NEW physics/wavefront_baseline, NEW charts/xcorr_align, NEW physics/orbit_globe (globe), market/route_map,
+vkit formula_box, counter, story/fades.
+Open questions: the sky map with 4 536 dots uses synthetic positions (not the catalogue): label it «схема»?
+[default: yes, «схема»]
