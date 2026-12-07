@@ -18,4 +18,8 @@ For free discovery across public Telegram sources:
 
 Do not treat this as a complete Telegram index. Public-preview availability, web indexing, deletion, language, and source discovery limit coverage; record those limits.
 
-For the user's own requested chat or channel history, use `telegram-export-analysis` on an official Telegram Desktop JSON export of the exact requested chats. Report an unavailable private chat or channel as an access limitation.
+For the user's exact requested chats, channels, or topics, first check whether an existing authorized Telegram connection or session exposes the requested history through approved tools. If it does, read that history directly without requiring an export. The request authorizes read-only collection within that scope, not access to other chats or accounts. Do not send, edit or delete messages, react, join chats, change account settings, set up authentication, or extract credentials, cookies, or tokens.
+
+Preserve original message text, chat/topic identity, observed message IDs or verified permalinks, authors, message dates and visible edit dates, collection time, and coverage boundaries. Retain raw IDs when a permalink cannot be verified. Label this material with `source_scope: authorized_session`, separate from `public_web` and `my_export`; report missing history rather than claiming complete coverage.
+
+Use `telegram-export-analysis` on an official Telegram Desktop JSON export when the user supplies one or when existing authorized access is unavailable or incomplete. Request only the exact chats or missing history needed to close the reported gap, after checking existing access; keep the private index outside Git. An export is a fallback, not a prerequisite for already accessible history.
