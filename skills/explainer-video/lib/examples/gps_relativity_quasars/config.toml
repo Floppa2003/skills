@@ -1,0 +1,63 @@
+# Reference example: GPS, Einstein and quasars (Russian, intro + 8 chapters). build.sh builds it with either voice.
+title = "GPS, Эйнштейн и квазары"
+lang = "ru"
+
+[tts]                            # backends, voices, costs, QA: prompts/tts.md
+backend = "free"                 # free local voice (piper) for iterations; the final render: build.sh --voice elevenlabs
+context = true
+# Production voice (ElevenLabs official API, key from ELEVENLABS_API_KEY or ~/.config/explainer-video/
+# elevenlabs_key; never in the repo): Alexandr Vlasov, model eleven_v4.
+voice = "txnCCHHGKmYIwrn7HfHQ"
+model = "eleven_v4"
+stability = 0.45
+similarity_boost = 0.8
+style = 0.25
+use_speaker_boost = true
+speed = 1.0
+usd_per_1k = 0.08
+pause = 0.45                     # default silence between paragraphs, s ([[pause:0.8]] overrides per paragraph)
+rate = 14.0                      # chars/s of the production voice, measured 13.98 on this film
+lead = 0.7                       # silence before the first word (the chapter title fades in as the heading; no cards)
+tail = 0.9
+no_lead = ["s0_intro", "s0_hook"]   # the cold open speaks at t = 0; the hook continues the intro without a gap
+
+# Spoken spellings for TTS only (regex, replacement). Subtitles and the screen keep the written form.
+say = [
+  ['\bGPS\b', "джи-пи-эс"],
+  ['50 угловых', "пятьдесят угловых"],                       # the hook keeps its approved text with digits
+  ['14 тысячных', "четырнадцать тысячных"],
+  ['пролетает 4 000 км', "пролетает четыре тысячи километров"],
+  ['в 20 000 км', "в двадцати тысячах километров"],
+  ['до 10 см', "до десяти сантиметров"],
+  ['Google Maps', "гугл мапс"],
+]
+
+[tts.free]                       # piper, local, no key; runtime = $TTS_PY (prompts/tts.md)
+voice = "ru_RU-ruslan-medium"
+length_scale = 1.0
+sentence_silence = 0.2
+noise_w = 0.0                    # identical durations on every re-voice (prompts/tts.md)
+rate = 18.0                      # chars/s of this voice (not hashed)
+
+[music]
+duck = 0.07
+open = 0.18
+xfade = 3.0
+suffix = " Instrumental only, no vocals, no loud hits, steady low dynamics without big climaxes, loop-friendly."
+
+[music.tracks]
+curious = [180, "Documentary underscore for a calm, curious science explainer in the style of 3Blue1Brown: soft felt piano motifs over warm analog synth pads, light plucked arpeggios, gentle and thoughtful, 72 bpm, no drums."]
+pulse = [180, "Documentary underscore for a data-driven explainer: minimal electronic pulse, soft muted synth arpeggio in sixteenth notes, warm round bass, subtle clock-like ticks, focused and analytical, 96 bpm."]
+tension = [180, "Documentary underscore, suspenseful but restrained: low cello drone, soft ticking percussion, distant airy swells, slowly building curiosity and quiet tension, 80 bpm."]
+resolve = [120, "Documentary finale underscore: warm hopeful felt piano with soft strings and pads, gentle resolution, reflective and satisfying, 70 bpm, no drums, ends softly."]
+
+[music.chapters]
+s0_intro = "curious"
+s0_hook = "tension"
+s1_ranging = "curious"
+s2_speed = "pulse"
+s3_gravity = "pulse"
+s4_tuning = "curious"
+s5_stations = "tension"
+s6_quasars = "curious"
+s7_final = "resolve"

@@ -1,0 +1,55 @@
+s0_hook «GPS не может работать» — storyboard v3 (46.9 s free voice, 60.2 s production; marks from audio/timings/s0_hook.json)
+==================================================================================================
+Visual spine (v3): the hook starts from the intro's last frame (the phone between the two big pillars); during [cant]
+the pillars move to the top corners (common.pillars: «где» at x −5.95, «когда» at x 5.95, shafts at y 2.62). Five fast
+shots, one per problem, each with a big number; after each shot its key object shrinks (FadeTransform, aspect kept)
+into its token next to its pillar (common.band_tokens: axis, day, satellites, plates next to «где» at x −4.85 … −1.85;
+the clocks next to «когда» at x 4.85) and cracks that pillar (Pillar.crack: a dark crack + a yellow outline flash).
+At [all] the pillars and tokens wobble; at [dot] the phone returns and the tokens fly into its blue dot.
+No heading (cold open, voice at t = 0, no chapter() call). Content top <= 1.8 (under the band).
+Each shrink starts ~0.6 s before the next mark (in the paragraph pause), so the next shot lands on its mark.
+
+[cant] 0.0  «И вот тут, казалось бы, GPS вообще не может работать.» The big pillars move to the top corners (1.2 s);
+       a blue ring pulses from the phone's dot and a yellow «?» appears right of the phone.
+[axis] 4.5  the phone and «?» shrink out (FadeOut scale 0.3). Globe (own tilted grid, sky, R 1.7 at (−2.8, −0.85)) with its axis
+       (white line, yellow tip dot) tilted 23,4° and a dashed precession cone (dim); the axis tip slides along the
+       cone ellipse (the grid turns with the axis) until [lod].
+[year50] 5.7  right of the globe: yellow counter «50″ за год» (FS.huge, counts 0 → 50). facts precession = 50.3″/yr.
+[km] 8.4  under it «≈ 1,5 км на поверхности» (FS.body). facts prec_km = 1.56 km.
+       10.35: globe + axis + cone shrink into token 1 (axis + cone) next to «где», which cracks; labels fade.
+B. LENGTH OF DAY   DATA data/lod_monthly.csv (year_frac, lod_ms; IERS EOP 20 C04 monthly means, 1962.04 … 2026.71)
+[lod] 10.8  vkit line_chart (sky line, no dots, 8.6 × 3.6, x 1962 … 2026.7, ticks 1970 … 2020; y −1.5 … 4,
+       ticks −1 … 4), y label «длина суток − 86 400 с, мс», footnote «данные IERS» (FS.tiny, dim) under the right
+       end; the line draws left to right (~2 s). facts lod_float.
+[half] 13.0  yellow double arrow spanning 0 … 1 ms right of the plot + «1 мс ≈ 0,5 м» / «на экваторе» beside it.
+       facts ms_half_m = 0.47 m.
+[sum] 15.8  above it, yellow «за год:» / «десятки–сотни» / «метров» (FS.body). facts lod_year.
+       18.0: the line (with axes) shrinks into token 2 (mini LOD curve, yearly means of the same CSV); «где» cracks.
+C. CLOCKS
+[clocks] 18.5  two analog clocks (common.clock_face, R 0.95) at x ∓3.4: «на Земле» (sky), «на спутнике» (orange);
+       both hands sweep; the orange one gains (a faint sky ghost hand + yellow wedge show the gap); yellow counter
+       «+14 мс» + «за год» between them counts 0 → 14 until [little]. facts clock_year = 14.1 ms.
+[little] 22.9  «Мало?»: the counter shrinks to 0.6 and moves up, the clocks dim to 0.35.
+[light] 23.5  a 0 … 4 000 км bar at y −2.3 (ticks 0, 1 000 … 4 000; «км»); a yellow beam runs from 0 and stops past
+       4 000 (at 4 224) on «четыре тысячи» (~25.4); «> 4 000 км» (yellow, FS.title) above its head.
+       facts light_year = 4 224 km; the screen says «> 4 000 км» (NB narration rounds to 4 000).
+       26.6: the two clocks shrink into token 3 (two small clocks, hands apart) next to «когда», which cracks; bar + labels fade.
+D. SATELLITE AND PLATES
+[sats] 27.0  OrbitGlobe (R 0.62, orbit 2.58: to scale) at (−0.6, −0.75); a satellite (sat_glyph) moves slowly
+       on the orbit; altitude arrow «20 000 км». facts sat_alt = 20 184 km.
+[where] 30.2  a yellow «?» badge (filled bg circle + «?») pops over the satellite.
+       33.05: satellite + badge shrink into token 4 (satellite with «?»); «где» cracks; globe + orbit fade.
+[plates] 33.5  two plates (jagged facing edges, sky fill 0.18) slide apart with ← → arrows; «до 10 см в год»
+       (FS.title) above. facts plates10 (0–10 cm/yr).
+       37.6: plates + arrows shrink into token 5 (two blocks, ← →); «где» cracks a fourth time.
+E. EVERYTHING MOVES
+[all] 38.1  the pillars and the tokens wobble one after another (Wiggle, lagged).
+[dot] 40.7  the phone returns at (0, −1.25); the tokens fly into its blue dot (lagged), the dot flashes; at
+       «точностью» «± несколько метров» (sky) under the phone and a yellow «?» right of it.
+[go] 45.4  hold; ring pulse on the dot; self.end() fades out at 47.1.
+
+Colour roles: sky = ground / Earth / receiver dot, orange = satellite and its clock, yellow = attention (counters,
+«?», beam), purple = quasar (not used here). Never red vs green.
+Primitives / components: physics/orbit_globe (sats shot), vkit line_chart, vkit counter, core/look (dashed,
+approx_text), common.band_tokens / pillars / gps_phone (story/phone_map) / clock_face / qbadge / sat_glyph.
+Open questions: none. NB narration direction says the LOD data run to 2025; the CSV runs to 2026.71 (shown as is).

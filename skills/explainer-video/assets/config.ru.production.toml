@@ -1,0 +1,69 @@
+# Working production config for a Russian film (used on four films, 2026-11..12). Voice: ElevenLabs eleven-v4 through OpenRouter, Alexandr Vlasov.
+title = "<название ролика>"
+lang = "ru"
+
+[tts]
+backend = "openrouter"
+context = false
+voice = "txnCCHHGKmYIwrn7HfHQ"
+model = "eleven_v4"
+stability = 0.45
+similarity_boost = 0.8
+style = 0.25
+use_speaker_boost = true
+speed = 1.0
+usd_per_1k = 0.08
+pause = 0.45
+rate = 14.0
+lead = 0.7                       # no chapter cards: the title fades in as the heading
+tail = 0.9
+no_lead = ["s00_intro"]
+
+# Spoken spellings for TTS only; the screen and subtitles keep the written form.
+say = [
+  ['\bSOV\b', "сов"],
+  ['\bShare of Voice\b', "шэр оф войс"],
+  ['\bCPM\b', "си-пи-эм"],
+  ['\bPrime\b', "прайм"],
+  ['\bCTR\b', "си-ти-ар"],
+  ['\bVTR\b', "ви-ти-ар"],
+]
+
+[tts.openrouter]
+model = "elevenlabs/eleven-v4"
+voice = "txnCCHHGKmYIwrn7HfHQ"   # Alexandr Vlasov
+usd_per_1k = 0.08
+options = { language_code = "ru", voice_settings = { stability = 0.45, similarity_boost = 0.8, style = 0.25, use_speaker_boost = true, speed = 1.0 } }
+
+[tts.free]
+voice = "ru_RU-ruslan-medium"
+length_scale = 1.0
+sentence_silence = 0.2
+noise_w = 0.0
+rate = 18.0
+
+[music]                          # beds in audio/music/ or the shared assets/music/, one per chapter, ducked under the voice
+duck = 0.07                      # music gain under speech (beds are loudness-normalised to -16 LUFS first)
+open = 0.18                      # music gain in pauses > ~1 s and in chapter-card lead-ins
+xfade = 3.0                      # crossfade between chapter beds, s
+suffix = " Instrumental only, no vocals, no loud hits, steady low dynamics without big climaxes, loop-friendly."
+
+[music.tracks]                   # name = [seconds, prompt]; tools/music.py generates missing beds (paid API)
+curious = [180, "Documentary underscore for a calm, curious science explainer in the style of 3Blue1Brown: soft felt piano motifs over warm analog synth pads, light plucked arpeggios, gentle and thoughtful, 72 bpm, no drums."]
+pulse = [180, "Documentary underscore for a data-driven explainer: minimal electronic pulse, soft muted synth arpeggio in sixteenth notes, warm round bass, subtle clock-like ticks, focused and analytical, 96 bpm."]
+tension = [180, "Documentary underscore, suspenseful but restrained: low cello drone, soft ticking percussion, distant airy swells, slowly building curiosity and quiet tension, 80 bpm."]
+resolve = [120, "Documentary finale underscore: warm hopeful felt piano with soft strings and pads, gentle resolution, reflective and satisfying, 70 bpm, no drums, ends softly."]
+
+[music.chapters]
+s00_intro = "curious"
+s01_setup = "curious"
+s02_anna = "curious"
+s03_metrics = "pulse"
+s04_main = "pulse"
+s05_tail = "tension"
+s06_noise = "tension"
+s07_windows = "pulse"
+s08_surface = "curious"
+s09_auction = "tension"
+s10_exp = "pulse"
+s11_out = "resolve"

@@ -1,0 +1,29 @@
+s2_speed «Сначала время» -> «Вклад первый: скорость» — storyboard v4 (13.11.2026; free voice 36.9 s, marks from audio/timings)
+==================================================================================================
+Visual spine: v4 opening: the cracked «когда» pillar, the ground clock against the satellite clock, the yearly drift
+and Einstein's two causes; then the Earth and the orbit to scale; the moving satellite's clock gets the first rung.
+Facts: clock_year, altitude, radius, period, speed, sr, sr_tiny.
+
+0.0–0.7  self.chapter(2, «Сначала время», card=False).
+A. THE OPENING (v4)
+[time] 0.7  the «когда» big pillar (one crack) fades in at the left.
+[atomic] 1.8  the pillar flashes; ground clock (sky, «Земля») and satellite clock (orange, «спутник», with a ghost
+       wedge showing how far it runs ahead); a counter «+14,1 мс» (FS.title) with «за год» runs until [real].
+[real] 8.9  flash + the wedge pulses: «время на орбите и правда течёт иначе».
+[einstein] 12.0  «Эйнштейн ×2» (orange) and two pills «скорость», «гравитация».
+B. SPEED
+[orbit] 14.9  the «скорость» pill flashes; the opening fades; self.headline «Вклад первый: скорость».
+       physics/orbit_globe full view: Earth disk R = 6 378 км (sky), orbit circle r = 26 560 км (orange, dashed),
+       brace «20 200 км»; at «полсуток» «виток: 11 ч 58 мин»; the satellite moves until «четыре».
+[speed] 16.1  velocity arrow on the satellite «3,87 км/с».
+[sr] 21.0  self.headline «Движущиеся часы идут медленнее»; the orbit stays left.
+[formula] 25.0  formula_box right: «Δt/t = −v²/2c²».
+[tiny] 29.2  under it «≈ −8,3·10⁻¹¹» (dim) and «< 1/10 000 000 000».
+[minus] 31.2  charts/money_ladder (units мкс/сутки) at the bottom right with its skeleton; rung «скорость −7,2»
+       grows down, outlined.
+[end] ~36.9
+
+Colour roles: orange = satellite / orbit, sky = Earth and the ground clock; the ladder is white (sign by direction +
+outline); yellow = the drift.
+Primitives: common.big_pillars, clock_face, vkit counter / pill, physics/orbit_globe, vkit formula_box,
+charts/money_ladder (skeleton(), show(0)).

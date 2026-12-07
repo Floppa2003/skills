@@ -428,6 +428,25 @@
       "accepted_compatibility_fingerprints": []
     },
     {
+      "name": "explainer-video",
+      "repo": null,
+      "path": null,
+      "ref": "main",
+      "adapter": "directory",
+      "overlay": null,
+      "enabled": false,
+      "installed_commit": null,
+      "installed_hash": "a749d8f2018dd40fb0176855e9d575c6be51f5b4f04a65990640f6cae88484d2",
+      "skip_reason": "User-provided explainer-video.skill (SHA-256 5043e9ec03a9214760cd416b8098040ed454fb7aae3bd75d4a1a8236059331d9); no verified upstream; intentionally unmanaged",
+      "required_paths": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "lib/tools/oav"
+      ],
+      "runtime_setup": [],
+      "accepted_compatibility_fingerprints": []
+    },
+    {
       "name": "finishing-a-development-branch",
       "repo": "obra/superpowers",
       "path": "skills/finishing-a-development-branch",

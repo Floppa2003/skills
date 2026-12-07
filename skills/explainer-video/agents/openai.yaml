@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explainer Video"
+  short_description: "Help with Explainer Video tasks and workflows"
+  default_prompt: "Use $explainer-video to help with a relevant task."

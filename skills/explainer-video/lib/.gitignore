@@ -1,0 +1,26 @@
+# secrets: keys live in env vars or ~/.config/explainer-video/, never in the repo
+.secrets/
+*.key
+env.local.sh
+
+# machine-local installs and heavy dirs (setup.sh default prefix, catalogue renders without $OAV_HEAVY)
+/.oav/
+/heavy/
+
+# project heavy outputs (no trailing slash: they may be symlinks into $OAV_HEAVY)
+media
+media_master
+renders
+outputs
+tmp
+audio/cache
+audio/scenes
+audio/timings
+audio/qa
+/projects/*
+!/projects/README.md
+*.mp4
+*.wav
+__pycache__
+*.pyc
+STATUS*.md

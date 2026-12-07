@@ -1,0 +1,5 @@
+Bundled fonts (all under the SIL Open Font License 1.1, https://openfontlicense.org):
+  cmun*.otf            Computer Modern Unicode (CMU Serif / CMU Sans Serif), https://cm-unicode.sourceforge.io
+  JetBrainsMono-*.ttf  JetBrains Mono, https://github.com/JetBrains/JetBrainsMono
+  Inter-*.ttf          Inter, https://github.com/rsms/inter
+Registered at import time by vkit/style.py (manimpango.register_font); no system install needed.

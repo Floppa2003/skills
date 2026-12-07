@@ -1,0 +1,35 @@
+s0_intro «GPS» — storyboard v3 (13.11.2026; free voice 50.3 s, production 67.6 s; marks from audio/timings)
+==================================================================================================
+Visual spine: the phone with a map app (primitives/story/phone_map, an empty search bar with a magnifier and a grey
+placeholder, no app name, no logos; v4) -> what it rests on (the globe with satellites) -> the idea (thunder: delay -> distance) -> GPS does the same
+-> the two pillars «где» / «когда» (common.Pillar) that the hook will crack. No heading (cold open, voice at t = 0).
+No fade-out at the end: the scene stops on the phone between the two big pillars, and the hook starts from that frame.
+
+[gps] 0.0  «GPS» (150 px, text colour) fades in at the centre.
+[phone] 1.4  «GPS» fades out; the phone (height 6.4, centre) fades in; at «точно» a blue ring pulses from the dot.
+[how] 7.1  a yellow «?» right of the phone.
+[globe] 10.4  zoom out: the phone shrinks into the receiver point on top of the Earth while OrbitGlobe (R 0.8, orbit
+       3.33 at (−2.3, −0.35), grid; to scale) draws in; two more orbital planes (dashed orange ellipses ±35°), six
+       satellites drift along the three orbits until [idea]. facts intro_sat.
+[speed] 14.6  counter «3,87 км/с» (orange) + «скорость спутника» at (4.3, 1.2).
+[alt] 17.1  double arrow surface -> orbit at 150°; counter «20 200 км» + «высота орбиты» at (4.3, −0.6).
+[spin] 20.2  the globe turns 120° until [idea] − 0.5; everything fades.
+[idea] 22.6  ground line (y −2.3), a stick figure (x 2.9) and a house (sand) at the right.
+[storm] 25.4  a grey cloud at the left (over x −3.9).
+[flash] 26.8  the bolt (yellow zigzag) strikes x −3.9, the cloud lights up and dims back; a sound wave (three sky
+       half-circles) leaves the strike point and reaches the figure exactly at [thunder] (constant speed).
+[count] 29.2  «1…», «2…», «3» (yellow, FS.title) + «секунды» at (3.7, 1.7) on the words «раз», «два», «три».
+[thunder] 31.6  the wave reaches the figure: a short sky Flash at the head.
+[km] 33.9  a double arrow strike -> figure under the ground + «≈ 1 км». facts thunder.
+[delay] 36.3  «3 с × 343 м/с ≈ 1 км» (dim) between the bolt and the figure.
+[same] 39.6  the storm fades; the phone (height 3.3 at (0, −1.25)) and three satellites at the top.
+[repeat] 41.8  every satellite emits orange rings that die at the phone (always_redraw); «я здесь, и сейчас t₁» on a
+       plate above satellite 1, «t₂», «t₃» next to the others. facts shout.
+[light] 47.7  dashed lines satellite -> the phone's edge; at «расстояние» the labels d₁ d₂ d₃.
+[meet] 54.2  the rings stop, the lines dim; three short range arcs (orange) cross at the phone's blue dot; at «там»
+       the dot flashes and «ты здесь» (blue) appears. facts meet.
+[pillars] 59.8  the satellites and lines fade; the two pillars (twice the band size) rise at x ±3.6 beside the phone:
+       «где» (satellite on top), «когда» (orange clock on top). facts pillars.
+[where] 62.7  «где» flashes (yellow outline), its satellite pulses.  [when] 64.7  the same for «когда».
+       The scene holds this frame to its end (self.finish(), no fade).
+Colour roles: satellites / time stamps / ranges orange, the phone's dot blue, the sound wave sky, attention yellow.
