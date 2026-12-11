@@ -101,7 +101,7 @@
       "overlay": null,
       "enabled": false,
       "installed_commit": null,
-      "installed_hash": "ee109114b6d093d3dd5ee7e80edb5fde09e2559d48379ed6a16a9d30268780f3",
+      "installed_hash": "5565b0614b562c34fcd92aa7d98d9a5106414f57ecda364228aa6418ff9b9fa3",
       "skip_reason": "User-provided audit-instruction-system.zip (SHA-256 d7193e452e0b9e72aaa77e9d2d7d904b17f6ef952efda6bd5c99e3e708bf00c7); no verified upstream; intentionally unmanaged",
       "required_paths": [
         "SKILL.md",
