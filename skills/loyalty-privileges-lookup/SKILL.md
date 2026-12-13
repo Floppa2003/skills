@@ -7,6 +7,8 @@ description: Use when the user asks which of their discounts, benefits, promo co
 
 Найди подходящие программы пользователя и проверь условия по документам, когда записи в таблице недостаточно. Редкие сложные документы разбирай по конкретному вопросу.
 
+Для получения новых уровней, status match, fast track, цепочек статусов и выбора момента активации используй `status-match`.
+
 ## Источники
 
 - Каталог: [Google-таблица «скидки»](https://docs.google.com/spreadsheets/d/1uFR7croj7p6RRNPcoTRYlVl06hKsurkIgyu1IdMMB-4/edit).

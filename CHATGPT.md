@@ -438,6 +438,12 @@ Codex/OpenClaw skill audit: live budget, usage, duplicates, compact descriptions
 
 Entrypoint: `skills/skill-cleaner/SKILL.md`
 
+## status-match
+
+Use when the user asks about obtaining, upgrading or matching loyalty status, including status matches, fast tracks, card-linked upgrades, status chains, activation timing, challenges, repeat eligibility, related correspondence or sources for offers and past outcomes. Examples include «мэтч статуса», «где искать статус-матчи», «получить статус», «когда активировать» and «стоит ли ждать более высокого статуса».
+
+Entrypoint: `skills/status-match/SKILL.md`
+
 ## subagent-driven-development
 
 Use when executing implementation plans with independent tasks in the current session
