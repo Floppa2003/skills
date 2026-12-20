@@ -1,0 +1,7 @@
+interface:
+  display_name: "Status Match"
+  short_description: "Получение статусов, цепочки и момент активации"
+  default_prompt: "Используй $status-match, чтобы сравнить способы получения статусов, выбрать порядок и момент активации и подготовить нужные обращения."
+
+policy:
+  allow_implicit_invocation: true

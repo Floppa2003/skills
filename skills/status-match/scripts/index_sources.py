@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Построить или проверить указатель программ из sources.csv."""
+
+import argparse
+import csv
+from collections import defaultdict
+from datetime import date
+from itertools import groupby
+from pathlib import Path
+from urllib.parse import urlsplit
+
+REFS = Path(__file__).resolve().parents[1] / "references"
+CSV = REFS / "sources.csv"
+INDEX = REFS / "index.md"
+FIELDS = "id programs kind source lang published basis topic finding limits url related_url event as_of".split()
+
+
+def ranges(lines):
+    parts = []
+    for _, group in groupby(enumerate(lines), key=lambda pair: pair[1] - pair[0]):
+        run = [number for _, number in group]
+        parts.append(str(run[0]) if len(run) == 1 else f"{run[0]}–{run[-1]}")
+    return ", ".join(parts) or "—"
+
+
+def validate(row, seen):
+    key = row["id"]
+    if not key or any(c.isspace() for c in key) or key in seen:
+        raise ValueError("пустой, некорректный или повторный id")
+    for field in ("kind", "source", "basis", "topic"):
+        if not row[field].strip():
+            raise ValueError(f"не заполнено поле {field}")
+    if row["basis"] != "Указатель" and not row["finding"].strip():
+        raise ValueError("нужна находка или отметка «Указатель»")
+    tags = row["programs"].split("|")
+    if len(set(tags)) != len(tags) or any(
+        not tag or tag != tag.strip() or "`" in tag or "://" in tag for tag in tags
+    ):
+        raise ValueError("проверьте теги programs")
+    try:
+        if date.fromisoformat(row["as_of"]).isoformat() != row["as_of"]:
+            raise ValueError
+    except ValueError:
+        raise ValueError("нужна дата as_of в формате ГГГГ-ММ-ДД") from None
+    for field in ("url", "related_url"):
+        url = row[field]
+        if field == "related_url" and not url:
+            continue
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username is not None or any(c.isspace() for c in url):
+            raise ValueError(f"в поле {field} нужна ссылка HTTPS")
+    seen.add(key)
+    return tags
+
+
+def render():
+    programs = defaultdict(lambda: ([], []))
+    discovery = []
+    seen = set()
+    with CSV.open(encoding="utf-8", newline="") as stream:
+        reader = csv.reader(stream, strict=True)
+        try:
+            if next(reader, None) != FIELDS:
+                raise ValueError("неверный заголовок")
+            for line, values in enumerate(reader, 2):
+                if reader.line_num != line or len(values) != len(FIELDS):
+                    raise ValueError("нужна одна строка с полным набором столбцов")
+                row = dict(zip(FIELDS, values))
+                tags = validate(row, seen)
+                if tags[0] == "Поиск" and row["basis"] not in ("Архив", "Ненадёжно"):
+                    label = row["source"].replace("|", " / ").replace("[", "(").replace("]", ")")
+                    url = row["url"].replace(">", "%3E").replace("|", "%7C")
+                    topic = row["topic"].replace("|", " / ")
+                    discovery.append(f"| [{label}](<{url}>) | {topic} | {line} |")
+                programs[tags[0]][0].append(line)
+                for tag in tags[1:]:
+                    programs[tag][1].append(line)
+        except (ValueError, csv.Error) as exc:
+            raise SystemExit(f"sources.csv, строка {reader.line_num or 1} — {exc}") from exc
+    if not seen:
+        raise SystemExit("В базе нет записей")
+    output = [
+        "# Указатель программ", "",
+        f"[База источников](sources.csv) · Всего записей — {len(seen)}. Заголовок занимает строку 1.",
+        "Для актуальных условий откройте первоисточник. Метка «Указатель» служит для поиска.",
+    ]
+    if discovery:
+        output.extend(["", "## Поиск", "", "| Площадка | Что искать | Строка |",
+                       "| --- | --- | --- |", *discovery])
+    output.extend([
+        "", "## Программы и партнёры", "",
+        "Первая метка в `programs` обозначает основную тему, остальные обозначают связанные темы.",
+        "Направление обмена уточняйте в самой записи. Для поиска по обеим сторонам просмотрите обе колонки.",
+        "", "| Программа | Основная, строки | Связанная, строки |", "| --- | --- | --- |",
+    ])
+    for tag, (main, related) in sorted(programs.items(), key=lambda item: item[0].casefold()):
+        output.append(f"| `{tag}` | {ranges(main)} | {ranges(related)} |")
+    return "\n".join(output) + "\n"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="проверить указатель без записи")
+    args = parser.parse_args()
+    content = render()
+    if args.check:
+        if not INDEX.is_file() or INDEX.read_text(encoding="utf-8") != content:
+            raise SystemExit("Обновите references/index.md запуском index_sources.py без --check")
+    else:
+        INDEX.write_text(content, encoding="utf-8")
