@@ -784,7 +784,7 @@
       "overlay": "overlays/research-ops.patch",
       "enabled": true,
       "installed_commit": "76aaa77df6adc5b889e689007bf99b9a4f74af34",
-      "installed_hash": "62c292490a02be297567ec2db5879f5cf51b4dbdacdecd568448f72c1da3bff5",
+      "installed_hash": "39212cbc5191ee25b62931bb70e621eafb7d11f87c9f4185ab76af6ec2fa7413",
       "skip_reason": null,
       "required_paths": [],
       "runtime_setup": [],

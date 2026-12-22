@@ -105,6 +105,10 @@ and web indexing alone do not establish that a source is representative.
   documentation, or primary publication. Add visual or social discovery when it
   addresses a real gap; it is not required for every lookup.
 
+For purchase and seller discovery, always activate `platform-source-research`
+and check relevant social platforms and classifieds, including for exact-model
+searches, following the project's source coverage requirements.
+
 Treat discovery and verification as separate jobs. A visual match or creator's
 post identifies a candidate; verify its identity and decision-critical facts
 using the actual item, seller, or authoritative source. For purchases this
