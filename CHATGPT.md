@@ -440,7 +440,7 @@ Entrypoint: `skills/skill-cleaner/SKILL.md`
 
 ## status-match
 
-Use when the user asks about obtaining, upgrading or matching loyalty status, including status matches, fast tracks, card-linked upgrades, status chains, activation timing, challenges, repeat eligibility, related correspondence or sources for offers and past outcomes. Examples include «мэтч статуса», «где искать статус-матчи», «получить статус», «когда активировать» and «стоит ли ждать более высокого статуса».
+Use when obtaining, matching or upgrading loyalty tiers, including card offers, fast tracks, challenges, timing, repeat eligibility, chains, research, correspondence and decision tracking.
 
 Entrypoint: `skills/status-match/SKILL.md`
 
