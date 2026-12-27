@@ -93,6 +93,54 @@ def render(key, sources):
     return f"- {md(start)} → {md(end)} · {KINDS[kind]} · {md(note)} {links}"
 
 
+# Screens, rules and tables often split a match across consecutive lines.
+EVIDENCE = re.compile(
+    r"status[ -]?match|tier[ -]?match|equivalen|fast[ -]?track|complimentary|"
+    r"upgrade|gift|become|will be matched|^(?:#+ )?(?:From|To)\s+【|→|⇒|\t|\|.*\||обмен|сопостав|"
+    r"повы[сш]|присво|дарит|подар|получите|соответств", re.I)
+
+
+def line_key(s):
+    return " ".join(re.sub(r"^L\d+(?:@P\d+)?:\s*", "", s.strip()).split())
+
+
+def opened_gaps(path, docs, inputs):
+    """Check all snapshots against the actual evidence retained for each URL."""
+    gaps = defaultdict(list)
+    tiers = {x["tier"].casefold() for x in inputs if len(x.get("tier", "")) >= 3}
+    token = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, sorted(tiers))) + r")(?!\w)", re.I) if tiers else None
+    kept = {link: {line_key(line) for line in doc.get("text", "").splitlines()}
+            for link, doc in docs.items()}
+    seen = defaultdict(set)
+    captured = False
+    with path.open(encoding="utf-8") as f:
+        for record, raw in enumerate(f, 1):
+            if not raw.strip():
+                continue
+            row = json.loads(raw)
+            captured = True
+            link = url(row["url"])
+            text = row.get("text", row.get("response"))
+            require(isinstance(text, str), f"{path}:{record}: нужен text")
+            if "irrelevant" in docs.get(link, {}):
+                continue
+            if link not in docs:
+                gaps[link]  # Even a failed open needs a disposition.
+            lines = text.splitlines()
+            for n, line in enumerate(lines, 1):
+                key = line_key(line)
+                if not key or key in kept.get(link, ()) or key in seen[link]:
+                    continue
+                match = EVIDENCE.search(key) or (token and token.search(key))
+                if not match and not row.get("section"):
+                    continue
+                seen[link].add(key)
+                gaps[link].append(dict(record=record, line=n, text=line,
+                                       nearby=lines[max(0, n-3):n+2]))
+    require(captured, "пустой журнал открытий")
+    return dict(gaps)
+
+
 def audit(args):
     plan = json.loads(args.plan.read_text(encoding="utf-8"))
     queries = plan["queries"]
@@ -103,7 +151,7 @@ def audit(args):
     out = dict(unread=[], issues={}, irrelevant={}, unreviewed=[], missing=[],
                reviewed_lines=0, skipped_lines=0, sources=0, routes=0,
                unfinished_queries=[q["id"] for q in queries if q["status"] in ("pending", "blocked")])
-    seen = set()
+    seen = {}
     routes = defaultdict(lambda: defaultdict(set))
     with args.sources.open(encoding="utf-8") as f:
         for i, line in enumerate(f, 1):
@@ -113,11 +161,17 @@ def audit(args):
                 doc = json.loads(line)
                 link = url(doc["url"])
                 require(link not in seen, "повтор URL, объедините разборы")
-                seen.add(link)
+                seen[link] = doc
                 review(doc, out, routes, args.context, args.all_lines)
             except (KeyError, ValueError, TypeError) as exc:
                 raise ValueError(f"{args.sources}:{i}: {exc}") from exc
-    out.update(sources=len(seen), routes=len(routes), unread=sorted(expected - seen))
+    opened = args.opened or args.plan.with_name("opens.jsonl")
+    if args.opened or opened.exists():
+        out["evidence_gaps"] = opened_gaps(opened, seen, plan.get("inputs", []))
+        expected.update(out["evidence_gaps"])
+    elif plan.get("mode") == "exhaustive":
+        out["no_capture_log"] = True
+    out.update(sources=len(seen), routes=len(routes), unread=sorted(expected - seen.keys()))
     records = {render(k, refs): refs for k, refs in routes.items()}
     require(len(records) == len(routes), "неоднозначная запись переходов")
     if args.answer:
@@ -130,7 +184,7 @@ def audit(args):
             print(row)
     else:
         print(json.dumps(out, ensure_ascii=False))
-    return int(any(out.get(k) for k in ("unread", "issues", "unreviewed", "missing", "stale",
+    return int(any(out.get(k) for k in ("evidence_gaps", "no_capture_log", "unread", "issues", "unreviewed", "missing", "stale",
                                         "unfinished_queries")))
 
 
@@ -138,6 +192,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("sources", type=Path, help="разборы источников в JSONL")
+    parser.add_argument("--opened", type=Path, help="исходные снимки, по умолчанию opens.jsonl у плана")
     parser.add_argument("--urls", type=Path, help="дополнительные URL по одному на строку")
     parser.add_argument("--all-lines", action="store_true", help="проверить каждую непустую строку")
     parser.add_argument("--context", type=int, default=1, help="соседние строки для разбора")

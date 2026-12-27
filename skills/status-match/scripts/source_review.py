@@ -3,12 +3,13 @@
 import argparse
 import json
 import re
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from route_audit import field, require, review, url
-from search_plan import card_type, funding_type
+from route_audit import EVIDENCE, field, opened_gaps, require, review, url
+from search_plan import card_type, funding_type, save
 
 
 def read(path):
@@ -91,7 +92,7 @@ def queue(args):
     if args.action == "rank" and args.workers is not None:
         require(args.workers >= 2, "для независимого чтения нужны минимум два исполнителя")
     plan = json.loads(args.plan.read_text(encoding="utf-8"))
-    by_url = defaultdict(lambda: dict(titles=set(), previews=set(), kinds=set(), text="",
+    by_url = defaultdict(lambda: dict(titles=set(), previews=set(), kinds=set(), text="", sections=[],
                                       primary=False, repeat=False))
     for row in plan["queries"]:
         if row["status"] == "found":
@@ -109,9 +110,9 @@ def queue(args):
             doc["previews"].add(hit.get("preview", ""))
             if hit.get("text"):
                 require(isinstance(hit["text"], str), "text должен быть строкой")
-                require(not doc["text"] or doc["text"] == hit["text"],
-                        f"объедините разные версии текста {hit['url']}")
-                doc["text"] = hit["text"]
+                if hit["text"].strip() and hit["text"] not in doc["sections"]:
+                    doc["sections"].append(hit["text"])
+                    doc["text"] = "\n".join(doc["sections"])
     ranked = [score(link, doc, plan["inputs"]) for link, doc in by_url.items()]
     order = sorted(ranked, key=lambda x: (x["priority"], -x["score"], x["url"]))
     for index, row in enumerate(order):
@@ -122,7 +123,7 @@ def queue(args):
                 if row["repeat"]:
                     row["reviewer"] = 1 + (index + 1) % args.workers
             emit(dict(row, captured=bool(body.strip())))
-        elif row["repeat"]:
+        elif row["repeat"] and body.strip():
             emit({"url": row["url"], "text": body})
 
 
@@ -159,6 +160,98 @@ def collect(path, packet, pending, label):
     return entries
 
 
+def identity(name):
+    """Only typography. Keep numbers, plus signs, direction and recipient."""
+    name = unicodedata.normalize("NFC", field(name)).casefold()
+    return re.sub("[‐‑–—]", "-", name.replace("’", "'").replace("‘", "'"))
+
+
+def groups(entries, aliases):
+    result = defaultdict(set)
+    for link, start, end, kind, note in entries:
+        a, b = (aliases.get(identity(value), identity(value)) for value in (start, end))
+        result[link, a, b].add((kind, note))
+    return result
+
+
+def compare_pairs(first, second, aliases):
+    left, right = groups(first, aliases), groups(second, aliases)
+    shared = left.keys() & right.keys()
+    check = []
+    for key in sorted(shared):
+        if left[key] != right[key]:
+            check.append(dict(pair=key, first=sorted(left[key]), second=sorted(right[key])))
+    return dict(common_pairs=len(shared), first_only_pairs=sorted(left.keys() - shared),
+                second_only_pairs=sorted(right.keys() - shared), check_terms=check)
+
+
+def action_strength(item, tiers, rules):
+    window = " ".join(item["nearby"]).casefold().replace("’", "'")
+    exact = any(t in window for t in tiers)
+    action = bool(re.search(r"become|eligible|match|upgrade|gift|complimentary|"
+                            r"access to|получ|статус|подар|обмен|повыш|→", window))
+    matrix = bool(re.search(r"\|.*\||\t|⇒|→|\bfrom\b.*\bto\b", window))
+    return 4 * (exact and action) + 2 * rules + matrix + bool(EVIDENCE.search(item["text"]))
+
+
+def dispatch(args):
+    """One coordinator. Refresh only the slots explicitly reported free."""
+    work = args.plan.parent
+    plan = json.loads(args.plan.read_text(encoding="utf-8"))
+    ranked = unique(args.ranked)
+    sources = work / "sources.jsonl"
+    docs = unique(sources) if sources.exists() else {}
+    opened = work / "opens.jsonl"
+    gaps = opened_gaps(opened, docs, plan["inputs"]) if opened.exists() else {}
+    state = work / "assignments.json"
+    old = json.loads(state.read_text(encoding="utf-8")) if state.exists() else {}
+    active, attempts = old.get("active", {}), old.get("attempts", {})
+    require(args.batch > 0 and len(set(args.free)) == len(args.free), "проверьте batch и free")
+    tiers = {t.casefold().replace("’", "'") for x in plan["inputs"]
+             for t in [x.get("tier", "")] if len(t) >= 3}
+    tasks = []
+    candidates = set(ranked) | set(gaps) | set(docs)
+    candidates.update(url(q["url"]) for q in plan["queries"] if q["status"] == "found")
+    urls = work / "urls.txt"
+    if urls.exists():
+        candidates.update(url(u.strip()) for u in urls.read_text().splitlines() if u.strip())
+    for link in candidates:
+        meta = ranked.get(link, {})
+        doc = docs.get(link)
+        if doc:
+            audit = dict(irrelevant={}, issues={}, reviewed_lines=0, skipped_lines=0, unreviewed=[])
+            review(doc, audit, defaultdict(lambda: defaultdict(set)), 0, True)
+            if link not in gaps and not audit["issues"] and not audit["unreviewed"]:
+                continue
+        if active.get(link) and active[link] not in args.free:
+            continue
+        saved = gaps.get(link, [])
+        priority = meta.get("priority", 2)
+        rules = ("terms" in meta.get("signals", []) or
+                 bool(re.search(r"\.pdf|/rules|/terms|/faq", link, re.I)))
+        scored = sorted(((action_strength(item, tiers, rules), item) for item in saved),
+                        key=lambda pair: -pair[0])
+        value = scored[0][0] if scored else 0
+        stage = 0 if value >= 4 else 1 if saved or doc or priority == 1 else 2
+        # Rotate unfinished tasks behind fresh ones. Keep their attempt history.
+        rank = (stage + 2 * attempts.get(link, 0), attempts.get(link, 0), -value, priority, -meta.get("score", 0), link)
+        tasks.append((rank,
+                      dict(url=link, priority=priority, gaps=len(saved),
+                           sample=[item for _, item in scored[:2]], repeat=meta.get("repeat", False),
+                           lines=[x["line"] for x in audit["unreviewed"]] if doc else [],
+                           issue=doc.get("issue") if doc else None)))
+    active = {k: v for k, v in active.items() if v not in args.free}
+    selected = []
+    for i, (_, task) in enumerate(sorted(tasks)[:args.batch * len(args.free)]):
+        link = task["url"]
+        task["worker"] = active[link] = args.free[i % len(args.free)]
+        attempts[link] = attempts.get(link, 0) + 1
+        selected.append(task)
+    save(state, dict(active=active, attempts=attempts))
+    for task in selected:
+        emit(task)
+
+
 def compare(args):
     require(not args.first.samefile(args.second), "нужны два отдельных разбора")
     packet = unique(args.packet)
@@ -167,22 +260,40 @@ def compare(args):
     pending = []
     first = collect(args.first, packet, pending, "first")
     second = collect(args.second, packet, pending, "second")
+    aliases = {}
+    if args.aliases:
+        for record in read(args.aliases):
+            name, target = identity(record["alias"]), identity(record["canonical"])
+            require(name not in aliases and name != target, "дублирующий псевдоним")
+            aliases[name] = target
+        require(not aliases.keys() & set(aliases.values()), "укажите итоговое имя без цепочек")
+    comparison = compare_pairs(first, second, aliases)
     combined = first | second
     decisions = set()
+    if args.final:
+        final = collect(args.final, packet, pending, "final")
+        kept = groups(final, aliases)
     if args.decisions:
         require(args.final, "для решений нужен --final")
         for doc in read(args.decisions):
             key = tuple(doc["entry"])
             field(doc["reason"])
             require(key in combined and key not in decisions, "неизвестное или повторное решение")
+            pair = next(iter(groups([key], aliases)))
+            if pair not in kept:
+                if "maps_to" in doc:
+                    replacement = tuple(doc["maps_to"])
+                    require(replacement in final and replacement[0] == key[0],
+                            "нужна сохранённая запись того же источника")
+                else:
+                    require(doc.get("reject") is True, "для потерянной пары нужны maps_to или reject")
             decisions.add(key)
     if args.final:
-        final = collect(args.final, packet, pending, "final")
         require(not decisions & final, "сохранённый переход помечен как отклонённый")
         unresolved = combined - final - decisions
     else:
         unresolved = first ^ second
-    emit(dict(pages=len(packet), common=len(first & second), first_only=sorted(first - second),
+    emit(dict(**comparison, pages=len(packet), common=len(first & second), first_only=sorted(first - second),
               second_only=sorted(second - first), unresolved=sorted(unresolved), pending=pending))
     return int(bool(unresolved or pending))
 
@@ -196,7 +307,13 @@ def main():
             command.add_argument("--workers", type=int, help="распределить чтение между N агентами")
         command.add_argument("plan", type=Path)
         command.add_argument("candidates", type=Path)
+    command = sub.add_parser("dispatch")
+    command.add_argument("plan", type=Path)
+    command.add_argument("ranked", type=Path)
+    command.add_argument("--free", nargs="+", required=True)
+    command.add_argument("--batch", type=int, default=5)
     command = sub.add_parser("compare")
+    command.add_argument("--aliases", type=Path)
     for name in ("packet", "first", "second"):
         command.add_argument(name, type=Path)
     command.add_argument("--final", type=Path)
@@ -205,7 +322,10 @@ def main():
     try:
         if args.action == "compare":
             return compare(args)
-        queue(args)
+        if args.action == "dispatch":
+            dispatch(args)
+        else:
+            queue(args)
     except (ValueError, KeyError, TypeError, OSError, AttributeError) as exc:
         parser.error(str(exc))
 
