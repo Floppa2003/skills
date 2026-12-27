@@ -113,11 +113,90 @@ def validate(row, seen, patterns):
     return tags
 
 
+def source_key(row):
+    # Для площадок с несколькими сообществами одного домена недостаточно.
+    parsed = urlsplit(row["url"])
+    host = parsed.hostname.removeprefix("www.")
+    path = parsed.path.strip("/").casefold()
+    if host == "t.me":
+        return host, path.removeprefix("s/").split("/")[0]
+    if host == "reddit.com" and path.startswith("r/"):
+        return host, path.split("/")[1]
+    if host == "threads.com":
+        return host, path.split("/")[0]
+    # Архивы публикаций нескольких каналов могут жить на одном сайте.
+    return host, row["source"].split(" · ")[0].casefold() if row["kind"] == "Telegram" else ""
+
+
+def source_priority(item):
+    _, row = item
+    return (row["basis"] in ("Архив", "Ненадёжно"),
+            row["programs"].split("|")[0] != "Поиск", row["basis"] == "Указатель")
+
+
+def catalog_lines(sources):
+    sections = {
+        "Справочники": "Базы обменов и подборки",
+        "Форумы": "Форумы",
+        "Reddit": "Reddit",
+        "Telegram": "Telegram",
+        "Блоги и СМИ": "Блоги и СМИ",
+        "Другие": "Другие источники",
+    }
+    groups = defaultdict(list)
+    for entries in sources.values():
+        # Предпочитаем общую подборку, затем отдельный отчёт с проверяемой ссылкой.
+        _, row = min(entries, key=source_priority)
+        kind = row["kind"] if row["kind"] in sections else "Другие"
+        label = row["source"] if kind == "Другие" else row["source"].split(" · ")[0]
+        label = label.replace("[", "(").replace("]", ")")
+        url = row["url"].replace(">", "%3E").replace("|", "%7C")
+        languages = sorted({r["lang"] for _, r in entries if r["lang"]})
+        by_basis = defaultdict(list)
+        for n, r in entries:
+            basis = r["basis"] if r["basis"] in ("Архив", "Ненадёжно") else ""
+            by_basis[basis].append(n)
+        topics = list(dict.fromkeys(r["topic"] for n, r in entries if n in by_basis[""]))
+        if row["programs"].split("|")[0] == "Поиск":
+            topic = row["topic"]
+        elif len(topics) > 2:
+            topic = ", ".join(sorted({tag for _, r in entries for tag in r["programs"].split("|")
+                                      if tag != "Поиск"}, key=str.casefold))
+        else:
+            topic = " · ".join(topics) or row["topic"]
+        refs = [f"{basis.lower()} {ranges(by_basis[basis])}".strip()
+                for basis in ("", "Архив", "Ненадёжно") if by_basis[basis]]
+        cells = [f"[{label}](<{url}>)", ", ".join(languages) or "—", topic, " · ".join(refs)]
+        groups[kind].append((label.casefold(), "| " + " | ".join(c.replace("|", " / ") for c in cells) + " |"))
+
+    yield ""
+    yield "## Поиск"
+    yield ""
+    yield " · ".join(f"[{title}](#{title.lower().replace(' ', '-')}) ({len(groups[kind])})"
+                     for kind, title in sections.items() if groups[kind])
+    yield ""
+    yield ("Ссылки ведут к подборкам или отдельным публикациям. В последнем столбце указаны "
+           "строки со всеми материалами площадки в [базе](sources.csv). "
+           "Правила самих программ собраны [выше](#программы-и-партнёры).")
+    yield ""
+    yield ("[Поиск по стране и языку](evidence.md#поиск-по-стране-и-языку) охватывает и правила программ, "
+           "и отзывы. Язык публикации сам по себе не определяет, кому доступна акция.")
+    for kind, title in sections.items():
+        if groups[kind]:
+            yield ""
+            yield f"### {title}"
+            yield ""
+            yield "| Площадка | Язык | Что искать | Строки в базе |"
+            yield "| --- | --- | --- | --- |"
+            for _, line in sorted(groups[kind]):
+                yield line
+
+
 def render():
     categories = json.loads(CATEGORIES.read_text(encoding="utf-8"))
     patterns = list(card_patterns(categories))
     programs = defaultdict(lambda: ([], []))
-    discovery = []
+    discovery = defaultdict(list)
     seen = set()
     with CSV.open(encoding="utf-8", newline="") as stream:
         reader = csv.reader(stream, strict=True)
@@ -129,11 +208,8 @@ def render():
                     raise ValueError("нужна одна строка с полным набором столбцов")
                 row = dict(zip(FIELDS, values))
                 tags = validate(row, seen, patterns)
-                if tags[0] == "Поиск" and row["basis"] not in ("Архив", "Ненадёжно"):
-                    label = row["source"].replace("|", " / ").replace("[", "(").replace("]", ")")
-                    url = row["url"].replace(">", "%3E").replace("|", "%7C")
-                    topic = row["topic"].replace("|", " / ")
-                    discovery.append(f"| [{label}](<{url}>) | {topic} | {line} |")
+                if row["kind"] != "Программы" or "Поиск" in tags:
+                    discovery[source_key(row)].append((line, row))
                 programs[tags[0]][0].append(line)
                 for tag in tags[1:]:
                     programs[tag][1].append(line)
@@ -141,8 +217,7 @@ def render():
             raise SystemExit(f"sources.csv, строка {reader.line_num or 1} — {exc}") from exc
     if not seen:
         raise SystemExit("В базе нет записей")
-    search_main, search_related = programs.pop("Поиск", ([], []))
-    search = sorted(search_main + search_related)
+    programs.pop("Поиск", None)
     assigned = set()
     for title, tags in categories.items():
         if not title.strip() or not isinstance(tags, list) or not tags:
@@ -166,7 +241,7 @@ def render():
     for title, tags in categories.items():
         anchor = title.lower().replace(" ", "-")
         output.append(f"- [{title}](#{anchor}) ({len(tags)})")
-    if search:
+    if discovery:
         output.append("- [Где искать предложения и отзывы](#поиск)")
     output.extend([
         "", "В таблицах указаны номера строк в [базе источников](sources.csv). "
@@ -185,19 +260,34 @@ def render():
         for tag in sorted(tags, key=str.casefold):
             main, related = programs[tag]
             output.append(f"| `{tag}` | {ranges(main)} | {ranges(related)} |")
-    if search:
-        output.extend(["", "## Поиск", "",
-                       f"Все материалы для поиска, включая архивные, занимают строки {ranges(search)} в базе."])
     if discovery:
-        output.extend(["", "| Площадка | Что искать | Строка |",
-                       "| --- | --- | --- |", *discovery])
+        output.extend(catalog_lines(discovery))
     return "\n".join(output) + "\n"
+
+
+def find_sources(terms, lang):
+    terms = [term.casefold() for term in terms]
+    with CSV.open(encoding="utf-8", newline="") as stream:
+        for line, row in enumerate(csv.DictReader(stream), 2):
+            if lang and lang.upper() not in row["lang"].upper().replace(" ", "").split("/"):
+                continue
+            text = " ".join(row[k] for k in ("source", "programs", "topic", "finding", "limits")).casefold()
+            if terms and not any(term in text for term in terms):
+                continue
+            print(line, row["lang"] or "—", row["basis"], row["source"], row["topic"], row["url"], sep="\t")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="проверить указатель без записи")
+    parser.add_argument("--find", nargs="+", help="найти любое из указанных названий или частей слов")
+    parser.add_argument("--lang", help="ограничить поиск языком материала")
     args = parser.parse_args()
+    if args.find or args.lang is not None:
+        if args.check:
+            parser.error("запускайте поиск и проверку указателя по отдельности")
+        find_sources(args.find or [], args.lang)
+        raise SystemExit
     content = render()
     if args.check:
         if not INDEX.is_file() or INDEX.read_text(encoding="utf-8") != content:

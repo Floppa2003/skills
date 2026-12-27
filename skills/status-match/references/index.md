@@ -215,19 +215,85 @@
 
 ## Поиск
 
-Все материалы для поиска, включая архивные, занимают строки 273–288 в базе.
+[Базы обменов и подборки](#базы-обменов-и-подборки) (4) · [Форумы](#форумы) (9) · [Reddit](#reddit) (5) · [Telegram](#telegram) (10) · [Блоги и СМИ](#блоги-и-сми) (15) · [Другие источники](#другие-источники) (4)
 
-| Площадка | Что искать | Строка |
-| --- | --- | --- |
-| [Cariverga · подборка статус-матчей](<https://cariverga.com/current-status-matches/>) | Отели и авиация | 273 |
-| [Travel-Dealz · It’s a Match!](<https://forum.travel-dealz.de/t/its-a-match-eure-status-match-erfahrungen/31?page=5>) | Общая ветка обменов, включая GHA | 274 |
-| [Ночной портье · пост 4785](<https://t.me/portierdenuit/4785>) | Обмены в российских гостиничных сетях | 275 |
-| [Самокатус · лента тревел-телеграма](<https://samokatus.ru/travel-telegram-feed/17082026>) | Поиск русскоязычных каналов и первоисточников | 276 |
-| [StatusMatcher · отчёты участников](<https://statusmatcher.com/>) | Поиск успешных обменов и отказов | 277 |
-| [StatusMatch.com · площадка заявок](<https://www.statusmatch.com/>) | Открытые кампании и партнёры | 278 |
-| [Статусная карусель · календарь](<https://loyalty.sarl/kalendar/>) | Архив публикаций по программам лояльности | 279 |
-| [CardU 卡優新聞網 · 優旅行](<https://www.cardu.com.tw/travel/index.php>) | Тайваньские обзоры карт, отелей и круизов | 284 |
-| [OldTien 老田鬧著玩 · 忠誠計劃](<https://oldtien.com/index.php/tag/loyalty-program/>) | Тайваньские инструкции и комментарии о статусах | 285 |
-| [Cruise Critic · MSC Current Status Match Tables](<https://boards.cruisecritic.com/topic/2664917-msc-current-status-match-tables/>) | Сравнение карт и результатов MSC по годам | 286 |
-| [r/MSCCruises · обсуждения](<https://www.reddit.com/r/MSCCruises/>) | Матчи гостиничных статусов в MSC и дальнейшие переходы | 287 |
-| [Cariverga · сбор подарков, пост 9051](<https://t.me/thisiscariverga/9051>) | Сезонные посты о дарении статусов и сгорающих милях | 288 |
+Ссылки ведут к подборкам или отдельным публикациям. В последнем столбце указаны строки со всеми материалами площадки в [базе](sources.csv). Правила самих программ собраны [выше](#программы-и-партнёры).
+
+[Поиск по стране и языку](evidence.md#поиск-по-стране-и-языку) охватывает и правила программ, и отзывы. Язык публикации сам по себе не определяет, кому доступна акция.
+
+### Базы обменов и подборки
+
+| Площадка | Язык | Что искать | Строки в базе |
+| --- | --- | --- | --- |
+| [Cariverga](<https://cariverga.com/current-status-matches/>) | RU | Отели и авиация | 273 |
+| [StatusMatch.com](<https://www.statusmatch.com/>) | EN | Открытые кампании и партнёры | 278 |
+| [StatusMatcher](<https://statusmatcher.com/>) | EN | Поиск успешных обменов и отказов | 24, 31–32, 42, 44–45, 70, 75, 78–79, 109, 122, 125–127, 162–163, 186, 189, 196–201, 212, 222–224, 238–239, 244, 253–255, 277 · архив 34, 100 · ненадёжно 137 |
+| [Самокатус](<https://samokatus.ru/travel-telegram-feed/17082026>) | RU | Поиск русскоязычных каналов и первоисточников | 276 |
+
+### Форумы
+
+| Площадка | Язык | Что искать | Строки в базе |
+| --- | --- | --- | --- |
+| [Australian Frequent Flyer](<https://www.australianfrequentflyer.com.au/community/threads/choice-privileges-hotels-and-why-you-should-look-into-this.118807/post-2936955>) | EN | GHA DISCOVERY → Choice: отказ по программе | 43 |
+| [Cruise Critic](<https://boards.cruisecritic.com/topic/2664917-msc-current-status-match-tables/>) | EN | Сравнение карт и результатов MSC по годам | 81, 153, 286 |
+| [Fly4Free](<https://forum.fly4free.pl/status-club-02-za-darmo-na-1-rok,1522,183013>) | PL | SLH Club 03 → Best Western Diamond | ненадёжно 35 |
+| [FlyerTalk](<https://www.flyertalk.com/forum/other-hotel-chains/2053844-gha-discovery-program-questions-discussion-benefits-promotions-78.html>) | EN | Отображение GHA в профилях гостиничных брендов | 98 |
+| [TechnoFino](<https://technofino.in/community/threads/travelodge-hotels-asia-tla-complimentary-fast-track-to-travelodge-cashback-gold-tier-membership.24679/>) | EN | Mastercard → Travelodge Cashback Gold или Silver | архив 235 |
+| [Travel-Dealz](<https://forum.travel-dealz.de/t/its-a-match-eure-status-match-erfahrungen/31?page=5>) | DE | Общая ветка обменов, включая GHA | 154, 274 |
+| [US Card Forum](<https://www.uscardforum.com/t/topic/547345?page=2>) | ZH | SLH Club 03 · ноябрьская раздача | архив 218 |
+| [Vielfliegertreff](<https://www.vielfliegertreff.de/forum/threads/kreuzfahrten-guenstige-positionierungsfahrten-und-deals.129902/page-62>) | DE | Radisson VIP → MSC Gold через Club Carlson | 151 |
+| [Форум Винского](<https://forum.awd.ru/viewtopic.php?t=420617>) | RU | Club Avolta, Cosmos Stars, Europcar, MSC, Radisson, SIXT | 63, 80, 156, 185, 188 |
+
+### Reddit
+
+| Площадка | Язык | Что искать | Строки в базе |
+| --- | --- | --- | --- |
+| [r/AmexPlatinum](<https://www.reddit.com/r/AmexPlatinum/comments/1ok4kt4/hidden_updated_status_matched_to_diverse_hotel/>) | EN | Amex Platinum → Hilton Gold или Marriott Gold → другие сети · Best Western Diamond → MSC Gold | 115, 155 |
+| [r/biltrewards](<https://www.reddit.com/r/biltrewards/comments/1abijlf/bilt_hertz_presidential_status/>) | EN | Bilt Mastercard категории World Elite → Hertz President’s Circle | 108 |
+| [r/CreditCards](<https://www.reddit.com/r/CreditCards/comments/188fnr4/i_got_hertz_presidents_circle_status_the_highest/>) | EN | World Elite → Hertz President’s Circle по письму | 111 |
+| [r/MSCCruises](<https://www.reddit.com/r/MSCCruises/>) | EN | Матчи гостиничных статусов в MSC и дальнейшие переходы | 83, 157, 159–160, 287 |
+| [r/Venturex](<https://www.reddit.com/r/Venturex/comments/1tsf4n8/datapoint_used_venture_xs_hertz_presidential/>) | EN | Capital One Venture X → Hertz President’s Circle → четыре проката | 110 |
+
+### Telegram
+
+| Площадка | Язык | Что искать | Строки в базе |
+| --- | --- | --- | --- |
+| [Cariverga](<https://t.me/thisiscariverga/9051>) | RU | Сезонные посты о дарении статусов и сгорающих милях | 288 · архив 216 |
+| [ExtraSpace](<https://t.me/flyextraspace/1014>) | RU | SLH Club 03 · ноябрьская раздача | архив 217 |
+| [Loyalty Shmoyalty](<https://t.me/loyaltyshmoyalty/12510>) | RU | Best Western → WorldHotels | 250 |
+| [Антон и самолёты](<https://t.me/anton_and_trvl/7200>) | RU | Club Avolta, GHA DISCOVERY, Kenya Airways, Radisson, Royal Jordanian, SLH Club, Turkish Airlines | 60, 129, 180–181 · архив 215, 280 |
+| [Как ехать](<https://samokatus.ru/travel-telegram-feed/10112025>) | RU | Radisson VIP → Cosmos Stars Platinum | 64 |
+| [Кудаеда](<https://t.me/kudaeda/3493>) | RU | Radisson VIP, бронирование через KEY и дальнейшие обмены | 191 |
+| [Курорт Красная Поляна](<https://t.me/kp_resort/5727>) | RU | Архив перехода ALL Accor → Красная Поляна | 265 |
+| [Ночной портье](<https://t.me/portierdenuit/4785>) | RU | Обмены в российских гостиничных сетях | 275 |
+| [Сысоев FM Dubai](<https://t.me/sysoevfmdubai/834>) | RU | Гостиничные статусы · начало подборки | архив 281–283 |
+| [Уважаемые пассажиры](<https://t.me/dearpassengers/10117>) | RU | Как запрашивали Cosmos Stars по Radisson Rewards | 65 |
+
+### Блоги и СМИ
+
+| Площадка | Язык | Что искать | Строки в базе |
+| --- | --- | --- | --- |
+| [Award Travel Finder](<https://awardtravelfinder.com/status-match/ihg>) | EN | Общедоступный обмен гостиничных карт в IHG не найден | 124 |
+| [AwardWallet](<https://awardwallet.com/car-rental/avis-status-match/>) | — | Страны и сроки обмена Avis в обзоре и форме программы | 23 |
+| [CardU 卡優新聞網](<https://www.cardu.com.tw/travel/index.php>) | ZH | Тайваньские обзоры карт, отелей и круизов | 150, 284 |
+| [Head for Points](<https://www.headforpoints.com/2026/12/12/radisson-rewards-vip-status-hsbc-premier/#comment-1050256>) | EN | Radisson: допускается ли уже существующий Premium | 182 |
+| [InsideFlyer](<https://www.insideflyer.com/posts/hsbc-premier-offers-radisson-vip-status-after-one-stay/>) | EN | Партнёрская публикация о Radisson VIP через HSBC Premier | 190 |
+| [Jayflyer](<https://jayflyer.com/deals/shinsegae-duty-free-marriott-bonvoy>) | EN | Marriott Titanium → Shinsegae VIP | 203 |
+| [LoyaltyLobby](<https://loyaltylobby.com/2026/12/13/radisson-rewards-vip-tier-match-1-stay-required/>) | EN | Radisson: подтверждение регистрации обещает повышение после выезда | 183 |
+| [OldTien 老田鬧著玩](<https://oldtien.com/index.php/tag/loyalty-program/>) | ZH | Тайваньские инструкции и комментарии о статусах | 99, 285 |
+| [One Mile at a Time](<https://onemileatatime.com/best-western-rewards-status-match/>) | EN | Повторные обмены Best Western | 33 |
+| [SofaTraveler](<https://sofatrvl.com/en/wechat-2026-11-09-avolta-avis/>) | ZH | Club Avolta → Avis и пауза Radisson VIP | 59 |
+| [The MileLion](<https://milelion.com/2026/08/13/ascott-star-rewards-offering-easy-status-match-for-hotels-airlines-and-credit-cards/>) | EN | Соответствия Radisson, GHA, Choice и Wyndham для ASR · Radisson Rewards в списке конкурентов Hilton | 15, 116 · архив 101 |
+| [The Points Guy](<https://thepointsguy.com/news/worldhotels-rewards-new-benefits>) | — | Таблица конвертации, объявление WorldHotels и дата смены программы | 249 |
+| [Verylvke](<https://www.verylvke.com/en/2026/08/11/instant-and-free-gha-gold-status/>) | EN | GHA DISCOVERY, Kenya Airways, Radisson, Smart Traveller | 97, 131, 187 |
+| [Vocus](<https://vocus.cc/article/6ac3154cfd8978000187f572>) | ZH | GHA, Kempinski и Wyndham → MSC | 152 |
+| [Статусная карусель](<https://loyalty.sarl/kalendar/>) | RU | Архив публикаций по программам лояльности | 279 |
+
+### Другие источники
+
+| Площадка | Язык | Что искать | Строки в базе |
+| --- | --- | --- | --- |
+| [CruiseClick](<https://www.cruiseclick.ru/voyagers-club/status-match/>) | — | Программы у посредника и в региональной форме MSC, прежние названия | 148 |
+| [FAQ PONANT на Calaméo](<https://www.calameo.com/read/000132423103bc2182686>) | — | Допуск прежних клиентов и сохранение уровня в старой и новой редакциях | 171 |
+| [LoyaltyLobby · Threads](<https://www.threads.com/@loyaltylobby/post/DfxKGEwFYoh/free-small-luxury-hotels-of-the-world-status-upgrade-to-club-is-available-again/>) | EN | Объявление о повышении SLH Club | 214 |
+| [Smart Traveller в App Store](<https://apps.apple.com/ru/app/smart-traveller-st/id1489737294>) | — | Издатель и наличие предложения в приложении. Карточка App Store не подтверждает акцию. | 219 |
