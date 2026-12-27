@@ -6,11 +6,11 @@
     "Kempinski", "Kingston Hotels", "Leaders Club", "Maidens", "Marriott",
     "Minor DISCOVERY (NH)", "NORD Hotels", "Radisson", "Scandic", "Shangri-La Circle",
     "SLH Club", "Sonesta", "Station Hotels", "Swiss-Belhotel (SBEC)", "Thon+", "Travelodge",
-    "WorldHotels", "Wyndham", "Красная Поляна", "Майтри", "Мантера", "Отели РФ", "Отель Москва (СПб)"
+    "WorldHotels", "Wyndham", "Виктория Плаза", "Красная Поляна", "Майтри", "Мантера", "Отели РФ", "Отель Москва (СПб)"
   ],
   "Авиакомпании": [
     "Air Astana", "Air Serbia", "Cathay", "Emirates", "Etihad", "Finnair", "GarudaMiles",
-    "Kenya Airways", "Lufthansa", "Malaysia Airlines", "Qantas", "Royal Jordanian", "SAS",
+    "Kenya Airways", "Lufthansa", "Malaysia Airlines", "Norwegian Reward", "Qantas", "Royal Jordanian", "SAS",
     "Singapore Airlines", "Turkish Airlines", "Utair", "Vietnam Airlines", "Аэрофлот"
   ],
   "Прокат автомобилей": ["Avis", "Enterprise", "Europcar", "Hertz", "National", "SIXT"],
