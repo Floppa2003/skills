@@ -2,22 +2,22 @@
 
 # Указатель программ
 
-[База источников](sources.csv) · Записей — 292.
+[База источников](sources.csv) · Записей — 303.
 
 ## Программы и партнёры
 
-- [Отели и курорты](#отели-и-курорты) (37)
-- [Авиакомпании](#авиакомпании) (16)
+- [Отели и курорты](#отели-и-курорты) (39)
+- [Авиакомпании](#авиакомпании) (18)
 - [Прокат автомобилей](#прокат-автомобилей) (6)
 - [Круизы](#круизы) (4)
 - [Железные дороги](#железные-дороги) (1)
 - [Сервисы бронирования](#сервисы-бронирования) (9)
 - [Аэропорты и duty free](#аэропорты-и-duty-free) (5)
 - [Банки и платёжные системы](#банки-и-платёжные-системы) (5)
-- [Категории банковских карт](#категории-банковских-карт) (15)
+- [Категории банковских карт](#категории-банковских-карт) (16)
 - [Карты банков и партнёров](#карты-банков-и-партнёров) (4)
 - [Рестораны](#рестораны) (3)
-- [Магазины](#магазины) (6)
+- [Магазины](#магазины) (8)
 - [Городские карты](#городские-карты) (2)
 - [Клубы и организации](#клубы-и-организации) (6)
 - [Где искать предложения и отзывы](#поиск)
@@ -29,160 +29,165 @@
 | Программа или партнёр | Основная тема | Другие упоминания |
 | --- | --- | --- |
 | `ActivHotels` | 4 | — |
-| `ALL Accor` | 6–10 | 34, 265 |
-| `AMAZZING CLUB` | — | 119 |
-| `Amber Shore Collection` | 11 | — |
-| `ARTSTUDIO` | 12–13 | — |
-| `Ascott (ASR)` | 14–15 | — |
-| `AZIMUT` | 25–26 | 257 |
-| `Best Western` | 28–35 | 70, 75, 153, 155, 186, 196–197, 222–223, 248–250 |
-| `Choice` | 39–45 | 15, 197, 222 |
-| `Cosmos Stars` | 61–65 | — |
-| `Dusit` | 66–70 | — |
-| `Elements Hotels` | 71–72 | — |
-| `GHA DISCOVERY` | 89–101 | 15–16, 43, 47, 49, 51, 57, 60, 125–126, 130, 147, 150, 152, 157–158, 207, 219, 242, 274, 284–285, 288 |
-| `Hilton` | 112–116 | 16, 42, 81, 83, 154, 159–160, 254, 286–288 |
-| `I Prefer` | 120–122 | 200–201, 242 |
-| `IHG` | 123–127 | 14, 130, 167, 169, 242, 251, 256 |
-| `Kempinski` | — | 90, 99, 147, 150, 152, 158, 284–285 |
-| `Kingston Hotels` | 132–133 | — |
-| `Leaders Club` | 134 | — |
-| `Maidens` | 138–139 | — |
-| `Marriott` | 140–143 | 115, 167, 203 |
-| `Minor DISCOVERY (NH)` | — | 91, 147, 157–158 |
-| `NORD Hotels` | 165–169 | — |
-| `Radisson` | 173–191 | 14–15, 31, 44–45, 54, 59–60, 62–65, 85, 116, 122, 127, 130–131, 137, 151, 163, 196, 198–199, 224, 242, 244, 251 |
-| `Scandic` | 196–201 | 194–195 |
-| `Shangri-La Circle` | 202 | 205 |
-| `SLH Club` | 213–218 | 35, 207, 209 |
-| `Sonesta` | 220–224 | 32 |
-| `Station Hotels` | 225 | — |
-| `Swiss-Belhotel (SBEC)` | 226–231 | — |
-| `Travelodge` | 233–236 | — |
-| `WorldHotels` | 248–250 | — |
-| `Wyndham` | 251–256 | 15, 152 |
-| `Красная Поляна` | — | 264–265 |
-| `Мантера` | 264–265 | — |
-| `Отели РФ` | — | 275 |
-| `Отель Москва (СПб)` | 272 | — |
+| `ALL Accor` | 7–11 | 35, 133, 171–172, 276 |
+| `AMAZZING CLUB` | — | 122 |
+| `Amber Shore Collection` | 12 | — |
+| `ARTSTUDIO` | 13–14 | — |
+| `Ascott (ASR)` | 15–16 | — |
+| `AZIMUT` | 26–27 | 267 |
+| `Best Western` | 29–38 | 5, 73, 78, 158, 160, 191, 204–205, 230–231, 257–259 |
+| `Choice` | 42–48 | 16, 205, 230 |
+| `Cosmos Stars` | 64–68 | — |
+| `Dusit` | 69–73 | — |
+| `Elements Hotels` | 74–75 | — |
+| `GHA DISCOVERY` | 92–104 | 16–17, 46, 50, 52, 54, 60, 63, 128–129, 133, 152, 155, 157, 162–163, 197, 215, 227, 251, 285, 295–296, 299 |
+| `Hilton` | 115–119 | 17, 45, 84, 86, 159, 164–165, 171, 264, 297–299 |
+| `I Prefer` | 123–125 | 208–209, 251 |
+| `IHG` | 126–130 | 5, 15, 38, 133, 171–172, 174, 251, 261, 266 |
+| `Kempinski` | — | 93, 102, 152, 155, 157, 163, 295–296 |
+| `Kingston Hotels` | 136–137 | — |
+| `Leaders Club` | 138 | — |
+| `Maidens` | 142–143 | — |
+| `Marriott` | 145–148 | 118, 171–172, 211 |
+| `Minor DISCOVERY (NH)` | — | 94, 152, 162–163 |
+| `NORD Hotels` | 170–174 | — |
+| `Radisson` | 178–199 | 5, 15–16, 32, 47–48, 57, 62–63, 65–68, 88, 119, 125, 130, 133–134, 141, 156, 168, 204, 206–207, 232, 241, 251, 253, 261 |
+| `Scandic` | 204–209 | 202–203 |
+| `Shangri-La Circle` | 210 | 213 |
+| `SLH Club` | 221–226 | 36, 215, 217 |
+| `Sonesta` | 228–232 | 33 |
+| `Station Hotels` | 233 | — |
+| `Swiss-Belhotel (SBEC)` | 234–239 | — |
+| `Thon+` | 241 | — |
+| `Travelodge` | 242–245 | — |
+| `WorldHotels` | 257–260 | — |
+| `Wyndham` | 261–266 | 5, 16, 37, 157 |
+| `Красная Поляна` | — | 275–276 |
+| `Майтри` | 274 | — |
+| `Мантера` | 275–276 | — |
+| `Отели РФ` | — | 286 |
+| `Отель Москва (СПб)` | 283 | — |
 
 ### Авиакомпании
 
 | Программа или партнёр | Основная тема | Другие упоминания |
 | --- | --- | --- |
-| `Air Serbia` | 5 | — |
-| `Cathay` | — | 204 |
-| `Emirates` | 73 | 140, 206 |
-| `Etihad` | — | 19 |
-| `Finnair` | 84–85 | 173, 288 |
-| `GarudaMiles` | 87–88 | 228, 231 |
-| `Kenya Airways` | 128–131 | 239 |
-| `Lufthansa` | 137 | — |
-| `Qantas` | — | 7 |
-| `Royal Jordanian` | 192 | 129 |
-| `SAS` | 193–195 | — |
-| `Singapore Airlines` | 205 | — |
-| `Turkish Airlines` | 238–239 | 129, 192, 288 |
-| `Utair` | 240 | — |
-| `Vietnam Airlines` | 241–244 | — |
-| `Аэрофлот` | 257 | 25 |
+| `Air Astana` | 5 | — |
+| `Air Serbia` | 6 | — |
+| `Cathay` | — | 212 |
+| `Emirates` | 76 | 145, 214 |
+| `Etihad` | — | 20 |
+| `Finnair` | 87–88 | 178, 299 |
+| `GarudaMiles` | 90–91 | 236, 239 |
+| `Kenya Airways` | 131–135 | 248 |
+| `Lufthansa` | 141 | — |
+| `Malaysia Airlines` | 144 | — |
+| `Qantas` | — | 8 |
+| `Royal Jordanian` | 200 | 132 |
+| `SAS` | 201–203 | — |
+| `Singapore Airlines` | 213 | — |
+| `Turkish Airlines` | 247–248 | 132, 200, 299 |
+| `Utair` | 249 | — |
+| `Vietnam Airlines` | 250–253 | 144 |
+| `Аэрофлот` | 267 | 26 |
 
 ### Прокат автомобилей
 
 | Программа или партнёр | Основная тема | Другие упоминания |
 | --- | --- | --- |
-| `Avis` | 17–24 | 48, 59, 77–78, 110 |
-| `Enterprise` | 74–75 | 110 |
-| `Europcar` | 76–80 | — |
-| `Hertz` | 106–111 | 77, 79, 162, 212 |
-| `National` | 161–163 | 110 |
-| `SIXT` | 206–212 | 22, 24, 75, 77, 80, 109–110 |
+| `Avis` | 18–25 | 51, 62, 80–81, 113 |
+| `Enterprise` | 77–78 | 113 |
+| `Europcar` | 79–83 | — |
+| `Hertz` | 109–114 | 80, 82, 167, 220 |
+| `National` | 166–168 | 113 |
+| `SIXT` | 214–220 | 23, 25, 78, 80, 83, 112–113 |
 
 ### Круизы
 
 | Программа или партнёр | Основная тема | Другие упоминания |
 | --- | --- | --- |
-| `Circolo Aqua` | 46 | — |
-| `Explora` | 81–83 | 170, 287 |
-| `MSC` | 144–160 | 81–83, 101, 170, 284–287 |
-| `PONANT` | 170–171 | 46 |
+| `Circolo Aqua` | 49 | — |
+| `Explora` | 84–86 | 175, 298 |
+| `MSC` | 149–165 | 84–86, 104, 175, 295–298 |
+| `PONANT` | 175–176 | 49 |
 
 ### Железные дороги
 
 | Программа или партнёр | Основная тема | Другие упоминания |
 | --- | --- | --- |
-| `РЖД Бонус` | 289 | — |
+| `РЖД Бонус` | 300 | — |
 
 ### Сервисы бронирования
 
 | Программа или партнёр | Основная тема | Другие упоминания |
 | --- | --- | --- |
-| `Booking.com` | 37 | — |
-| `BookingBash` | 38 | — |
-| `FixRent` | 86 | — |
-| `Halalbooking` | 102–104 | — |
-| `HalalWorld` | 105 | — |
-| `HoteLux` | 117–119 | — |
-| `Trip.com` | 237 | — |
-| `Островок (GURU)` | 267–271 | — |
-| `Яндекс Путешествия` | 293 | — |
+| `Booking.com` | 40 | — |
+| `BookingBash` | 41 | — |
+| `FixRent` | 89 | — |
+| `Halalbooking` | 105–107 | — |
+| `HalalWorld` | 108 | — |
+| `HoteLux` | 120–122 | — |
+| `Trip.com` | 246 | — |
+| `Островок (GURU)` | 278–282 | — |
+| `Яндекс Путешествия` | 304 | — |
 
 ### Аэропорты и duty free
 
 | Программа или партнёр | Основная тема | Другие упоминания |
 | --- | --- | --- |
-| `Club Avolta` | 47–60 | 21, 185, 189 |
-| `LOTTE` | 135–136 | — |
-| `POWER PASS` | 172 | 55 |
-| `Shinsegae` | 203–204 | 141 |
-| `Smart Traveller` | 219 | 56, 97 |
+| `Club Avolta` | 50–63 | 22, 190, 194, 197–199 |
+| `LOTTE` | 139–140 | — |
+| `POWER PASS` | 177 | 58 |
+| `Shinsegae` | 211–212 | 146 |
+| `Smart Traveller` | 227 | 59, 100, 197 |
 
 ### Банки и платёжные системы
 
 | Программа или партнёр | Основная тема | Другие упоминания |
 | --- | --- | --- |
-| `Amex` | — | 27, 115 |
-| `Bank of Georgia` | 27 | 118 |
-| `Mastercard` | — | 18, 20, 27, 95, 100, 103, 107–108, 111, 117–118, 121, 229, 235–236, 252–253, 255 |
-| `Visa` | 245–246 | 17, 20, 27, 29, 38, 96, 150, 208, 230 |
-| `Альфа-Банк` | — | 247, 291–292 |
+| `Amex` | — | 28, 118, 135 |
+| `Bank of Georgia` | 28 | 121 |
+| `Mastercard` | — | 19, 21, 28, 98, 103, 106, 110–111, 114, 120–121, 124, 135, 237, 244–245, 262–263, 265 |
+| `Visa` | 254–255 | 18, 21, 28, 30, 41, 99, 135, 155, 216, 238 |
+| `Альфа-Банк` | — | 256, 302–303 |
 
 ### Категории банковских карт
 
 | Название | Строки в базе |
 | --- | --- |
-| `Amex Platinum` | 27, 115 |
-| `Mastercard Black Edition` | 18 |
-| `Mastercard Business` | 18, 107 |
-| `Mastercard Corporate` | 107 |
-| `Mastercard Gold` | 18, 107 |
-| `Mastercard Platinum` | 18, 103, 107, 235 |
-| `Mastercard Standard` | 107 |
-| `Mastercard Titanium` | 103, 235 |
-| `Mastercard World` | 18, 103, 107, 117, 235–236 |
-| `Mastercard World Elite` | 18, 27, 100, 103, 107–108, 111, 117, 229, 253, 255 |
-| `Mastercard World Legend` | 103 |
-| `Visa Gold` | 17 |
-| `Visa Infinite` | 17, 38, 150, 208, 230, 245 |
-| `Visa Platinum` | 17, 27, 208, 230, 245 |
-| `Visa Signature` | 17, 27, 29, 38, 208, 230, 245 |
+| `Amex Platinum` | 28, 118, 135 |
+| `Mastercard Black Edition` | 19 |
+| `Mastercard Business` | 19, 110 |
+| `Mastercard Corporate` | 110 |
+| `Mastercard Gold` | 19, 110 |
+| `Mastercard Platinum` | 19, 106, 110, 244 |
+| `Mastercard Standard` | 110 |
+| `Mastercard Titanium` | 106, 244 |
+| `Mastercard World` | 19, 106, 110, 120, 135, 244–245 |
+| `Mastercard World Elite` | 19, 28, 103, 106, 110–111, 114, 120, 135, 237, 263, 265 |
+| `Mastercard World Legend` | 106 |
+| `Visa Gold` | 18 |
+| `Visa Infinite` | 18, 41, 135, 155, 216, 238, 254 |
+| `Visa Platinum` | 18, 28, 135, 216, 238, 254 |
+| `Visa Rewards` | 135 |
+| `Visa Signature` | 18, 28, 30, 41, 135, 216, 238, 254 |
 
 ### Карты банков и партнёров
 
 | Название | Строки в базе |
 | --- | --- |
-| `Best Western Rewards Premium Visa Signature` | 29 |
-| `Best Western Rewards Visa Signature` | 29 |
-| `Bilt Mastercard` | 108 |
-| `Capital One Venture X` | 110 |
+| `Best Western Rewards Premium Visa Signature` | 30 |
+| `Best Western Rewards Visa Signature` | 30 |
+| `Bilt Mastercard` | 111 |
+| `Capital One Venture X` | 113 |
 
 ### Рестораны
 
 | Программа или партнёр | Основная тема | Другие упоминания |
 | --- | --- | --- |
-| `No Name Buro` | 164 | — |
-| `White Rabbit Family` | 247 | — |
-| `Теремок` | 290 | — |
+| `No Name Buro` | 169 | — |
+| `White Rabbit Family` | 256 | — |
+| `Теремок` | 301 | — |
 
 ### Магазины
 
@@ -190,32 +195,34 @@
 | --- | --- | --- |
 | `2scoop` | 2 | — |
 | `5LB` | 3 | — |
-| `Body-Pit` | 36 | — |
-| `SimpleWine` | — | 232 |
-| `ИЛЬ ДЕ БОТЭ` | 260 | — |
-| `ЦУМ` | 291–292 | — |
+| `Body-Pit` | 39 | — |
+| `SimpleWine` | — | 240 |
+| `Бутики` | — | 302 |
+| `ДЛТ` | — | 302 |
+| `ИЛЬ ДЕ БОТЭ` | 270 | — |
+| `ЦУМ` | 302–303 | — |
 
 ### Городские карты
 
 | Программа или партнёр | Основная тема | Другие упоминания |
 | --- | --- | --- |
-| `ЕКП` | — | 290 |
-| `Карты гостя` | 261–263 | — |
+| `ЕКП` | — | 301 |
+| `Карты гостя` | 271–273 | — |
 
 ### Клубы и организации
 
 | Программа или партнёр | Основная тема | Другие упоминания |
 | --- | --- | --- |
-| `ASMALLWORLD` | 16 | — |
-| `FoundersCard` | — | 221 |
-| `T2` | 232 | — |
-| `ВШЭ` | 258–259 | — |
-| `Москвич Mag` | 266 | — |
-| `РГО` | — | 289 |
+| `ASMALLWORLD` | 17 | — |
+| `FoundersCard` | — | 229 |
+| `T2` | 240 | — |
+| `ВШЭ` | 268–269 | — |
+| `Москвич Mag` | 277 | — |
+| `РГО` | — | 300 |
 
 ## Поиск
 
-[Базы обменов и подборки](#базы-обменов-и-подборки) (4) · [Форумы](#форумы) (9) · [Reddit](#reddit) (5) · [Telegram](#telegram) (10) · [Блоги и СМИ](#блоги-и-сми) (15) · [Другие источники](#другие-источники) (4)
+[Базы обменов и подборки](#базы-обменов-и-подборки) (4) · [Форумы](#форумы) (9) · [Reddit](#reddit) (5) · [Telegram](#telegram) (10) · [Блоги и СМИ](#блоги-и-сми) (17) · [Другие источники](#другие-источники) (4)
 
 Ссылки ведут к подборкам или отдельным публикациям. В последнем столбце указаны строки со всеми материалами площадки в [базе](sources.csv). Правила самих программ собраны [выше](#программы-и-партнёры).
 
@@ -225,75 +232,77 @@
 
 | Площадка | Язык | Что искать | Строки в базе |
 | --- | --- | --- | --- |
-| [Cariverga](<https://cariverga.com/current-status-matches/>) | RU | Отели и авиация | 273 |
-| [StatusMatch.com](<https://www.statusmatch.com/>) | EN | Открытые кампании и партнёры | 278 |
-| [StatusMatcher](<https://statusmatcher.com/>) | EN | Поиск успешных обменов и отказов | 24, 31–32, 42, 44–45, 70, 75, 78–79, 109, 122, 125–127, 162–163, 186, 189, 196–201, 212, 222–224, 238–239, 244, 253–255, 277 · архив 34, 100 · ненадёжно 137 |
-| [Самокатус](<https://samokatus.ru/travel-telegram-feed/17082026>) | RU | Поиск русскоязычных каналов и первоисточников | 276 |
+| [Cariverga](<https://cariverga.com/current-status-matches/>) | RU | Отели и авиация | 284 |
+| [StatusMatch.com](<https://www.statusmatch.com/>) | EN | Открытые кампании и партнёры | 289 |
+| [StatusMatcher](<https://statusmatcher.com/>) | EN | Поиск успешных обменов и отказов | 25, 32–33, 37–38, 45, 47–48, 73, 78, 81–82, 112, 125, 128–130, 167–168, 191, 194, 204–209, 220, 230–232, 241, 247–248, 253, 263–265, 288 · архив 35, 103 · ненадёжно 141 |
+| [Самокатус](<https://samokatus.ru/travel-telegram-feed/17082026>) | RU | Поиск русскоязычных каналов и первоисточников | 287 |
 
 ### Форумы
 
 | Площадка | Язык | Что искать | Строки в базе |
 | --- | --- | --- | --- |
-| [Australian Frequent Flyer](<https://www.australianfrequentflyer.com.au/community/threads/choice-privileges-hotels-and-why-you-should-look-into-this.118807/post-2936955>) | EN | GHA DISCOVERY → Choice: отказ по программе | 43 |
-| [Cruise Critic](<https://boards.cruisecritic.com/topic/2664917-msc-current-status-match-tables/>) | EN | Сравнение карт и результатов MSC по годам | 81, 153, 286 |
-| [Fly4Free](<https://forum.fly4free.pl/status-club-02-za-darmo-na-1-rok,1522,183013>) | PL | SLH Club 03 → Best Western Diamond | ненадёжно 35 |
-| [FlyerTalk](<https://www.flyertalk.com/forum/other-hotel-chains/2053844-gha-discovery-program-questions-discussion-benefits-promotions-78.html>) | EN | Отображение GHA в профилях гостиничных брендов | 98 |
-| [TechnoFino](<https://technofino.in/community/threads/travelodge-hotels-asia-tla-complimentary-fast-track-to-travelodge-cashback-gold-tier-membership.24679/>) | EN | Mastercard → Travelodge Cashback Gold или Silver | архив 235 |
-| [Travel-Dealz](<https://forum.travel-dealz.de/t/its-a-match-eure-status-match-erfahrungen/31?page=5>) | DE | Общая ветка обменов, включая GHA | 154, 274 |
-| [US Card Forum](<https://www.uscardforum.com/t/topic/547345?page=2>) | ZH | SLH Club 03 · ноябрьская раздача | архив 218 |
-| [Vielfliegertreff](<https://www.vielfliegertreff.de/forum/threads/kreuzfahrten-guenstige-positionierungsfahrten-und-deals.129902/page-62>) | DE | Radisson VIP → MSC Gold через Club Carlson | 151 |
-| [Форум Винского](<https://forum.awd.ru/viewtopic.php?t=420617>) | RU | Club Avolta, Cosmos Stars, Europcar, MSC, Radisson, SIXT | 63, 80, 156, 185, 188 |
+| [Australian Frequent Flyer](<https://www.australianfrequentflyer.com.au/community/threads/choice-privileges-hotels-and-why-you-should-look-into-this.118807/post-2936955>) | EN | GHA DISCOVERY → Choice: отказ по программе | 46 |
+| [Cruise Critic](<https://boards.cruisecritic.com/topic/2664917-msc-current-status-match-tables/>) | EN | Сравнение карт и результатов MSC по годам | 84, 158, 297 |
+| [Fly4Free](<https://forum.fly4free.pl/status-club-02-za-darmo-na-1-rok,1522,183013>) | PL | SLH Club 03 → Best Western Diamond | ненадёжно 36 |
+| [FlyerTalk](<https://www.flyertalk.com/forum/other-hotel-chains/2053844-gha-discovery-program-questions-discussion-benefits-promotions-78.html>) | EN | Отображение GHA в профилях гостиничных брендов | 101 |
+| [TechnoFino](<https://technofino.in/community/threads/travelodge-hotels-asia-tla-complimentary-fast-track-to-travelodge-cashback-gold-tier-membership.24679/>) | EN | Mastercard → Travelodge Cashback Gold или Silver | архив 244 |
+| [Travel-Dealz](<https://forum.travel-dealz.de/t/its-a-match-eure-status-match-erfahrungen/31?page=5>) | DE | Общая ветка обменов, включая GHA | 159, 285 |
+| [US Card Forum](<https://www.uscardforum.com/t/topic/547345?page=2>) | ZH | SLH Club 03 · ноябрьская раздача | архив 226 |
+| [Vielfliegertreff](<https://www.vielfliegertreff.de/forum/threads/kreuzfahrten-guenstige-positionierungsfahrten-und-deals.129902/page-62>) | DE | Radisson VIP → MSC Gold через Club Carlson | 156 |
+| [Форум Винского](<https://forum.awd.ru/viewtopic.php?t=420617>) | RU | Club Avolta, Cosmos Stars, Europcar, MSC, Radisson, SIXT | 66, 83, 161, 190, 193 |
 
 ### Reddit
 
 | Площадка | Язык | Что искать | Строки в базе |
 | --- | --- | --- | --- |
-| [r/AmexPlatinum](<https://www.reddit.com/r/AmexPlatinum/comments/1ok4kt4/hidden_updated_status_matched_to_diverse_hotel/>) | EN | Amex Platinum → Hilton Gold или Marriott Gold → другие сети · Best Western Diamond → MSC Gold | 115, 155 |
-| [r/biltrewards](<https://www.reddit.com/r/biltrewards/comments/1abijlf/bilt_hertz_presidential_status/>) | EN | Bilt Mastercard категории World Elite → Hertz President’s Circle | 108 |
-| [r/CreditCards](<https://www.reddit.com/r/CreditCards/comments/188fnr4/i_got_hertz_presidents_circle_status_the_highest/>) | EN | World Elite → Hertz President’s Circle по письму | 111 |
-| [r/MSCCruises](<https://www.reddit.com/r/MSCCruises/>) | EN | Матчи гостиничных статусов в MSC и дальнейшие переходы | 83, 157, 159–160, 287 |
-| [r/Venturex](<https://www.reddit.com/r/Venturex/comments/1tsf4n8/datapoint_used_venture_xs_hertz_presidential/>) | EN | Capital One Venture X → Hertz President’s Circle → четыре проката | 110 |
+| [r/AmexPlatinum](<https://www.reddit.com/r/AmexPlatinum/comments/1ok4kt4/hidden_updated_status_matched_to_diverse_hotel/>) | EN | Amex Platinum → Hilton Gold или Marriott Gold → другие сети · Best Western Diamond → MSC Gold | 118, 160 |
+| [r/biltrewards](<https://www.reddit.com/r/biltrewards/comments/1abijlf/bilt_hertz_presidential_status/>) | EN | Bilt Mastercard категории World Elite → Hertz President’s Circle | 111 |
+| [r/CreditCards](<https://www.reddit.com/r/CreditCards/comments/188fnr4/i_got_hertz_presidents_circle_status_the_highest/>) | EN | World Elite → Hertz President’s Circle по письму | 114 |
+| [r/MSCCruises](<https://www.reddit.com/r/MSCCruises/>) | EN | Матчи гостиничных статусов в MSC и дальнейшие переходы | 86, 162, 164–165, 298 |
+| [r/Venturex](<https://www.reddit.com/r/Venturex/comments/1tsf4n8/datapoint_used_venture_xs_hertz_presidential/>) | EN | Capital One Venture X → Hertz President’s Circle → четыре проката | 113 |
 
 ### Telegram
 
 | Площадка | Язык | Что искать | Строки в базе |
 | --- | --- | --- | --- |
-| [Cariverga](<https://t.me/thisiscariverga/9051>) | RU | Сезонные посты о дарении статусов и сгорающих милях | 288 · архив 216 |
-| [ExtraSpace](<https://t.me/flyextraspace/1014>) | RU | SLH Club 03 · ноябрьская раздача | архив 217 |
-| [Loyalty Shmoyalty](<https://t.me/loyaltyshmoyalty/12510>) | RU | Best Western → WorldHotels | 250 |
-| [Антон и самолёты](<https://t.me/anton_and_trvl/7200>) | RU | Club Avolta, GHA DISCOVERY, Kenya Airways, Radisson, Royal Jordanian, SLH Club, Turkish Airlines | 60, 129, 180–181 · архив 215, 280 |
-| [Как ехать](<https://samokatus.ru/travel-telegram-feed/10112025>) | RU | Radisson VIP → Cosmos Stars Platinum | 64 |
-| [Кудаеда](<https://t.me/kudaeda/3493>) | RU | Radisson VIP, бронирование через KEY и дальнейшие обмены | 191 |
-| [Курорт Красная Поляна](<https://t.me/kp_resort/5727>) | RU | Архив перехода ALL Accor → Красная Поляна | 265 |
-| [Ночной портье](<https://t.me/portierdenuit/4785>) | RU | Обмены в российских гостиничных сетях | 275 |
-| [Сысоев FM Dubai](<https://t.me/sysoevfmdubai/834>) | RU | Гостиничные статусы · начало подборки | архив 281–283 |
-| [Уважаемые пассажиры](<https://t.me/dearpassengers/10117>) | RU | Как запрашивали Cosmos Stars по Radisson Rewards | 65 |
+| [Cariverga](<https://t.me/thisiscariverga/9051>) | RU | Сезонные посты о дарении статусов и сгорающих милях | 299 · архив 224 |
+| [ExtraSpace](<https://t.me/flyextraspace/1014>) | RU | SLH Club 03 · ноябрьская раздача | архив 225 |
+| [Loyalty Shmoyalty](<https://t.me/loyaltyshmoyalty/12510>) | RU | Best Western → WorldHotels | 259 |
+| [Антон и самолёты](<https://t.me/anton_and_trvl/7200>) | RU | Club Avolta, GHA DISCOVERY, Kenya Airways, Radisson, Royal Jordanian, SLH Club, Turkish Airlines | 63, 132, 185–186 · архив 223, 291 |
+| [Как ехать](<https://samokatus.ru/travel-telegram-feed/10112025>) | RU | Radisson VIP → Cosmos Stars Platinum | 67 |
+| [Кудаеда](<https://t.me/kudaeda/3493>) | RU | Radisson VIP, бронирование через KEY и дальнейшие обмены | 196 |
+| [Курорт Красная Поляна](<https://t.me/kp_resort/5727>) | RU | Архив перехода ALL Accor → Красная Поляна | 276 |
+| [Ночной портье](<https://t.me/portierdenuit/4785>) | RU | Обмены в российских гостиничных сетях | 286 |
+| [Сысоев FM Dubai](<https://t.me/sysoevfmdubai/834>) | RU | Гостиничные статусы · начало подборки | архив 292–294 |
+| [Уважаемые пассажиры](<https://t.me/dearpassengers/10117>) | RU | Как запрашивали Cosmos Stars по Radisson Rewards | 68 |
 
 ### Блоги и СМИ
 
 | Площадка | Язык | Что искать | Строки в базе |
 | --- | --- | --- | --- |
-| [Award Travel Finder](<https://awardtravelfinder.com/status-match/ihg>) | EN | Общедоступный обмен гостиничных карт в IHG не найден | 124 |
-| [AwardWallet](<https://awardwallet.com/car-rental/avis-status-match/>) | — | Страны и сроки обмена Avis в обзоре и форме программы | 23 |
-| [CardU 卡優新聞網](<https://www.cardu.com.tw/travel/index.php>) | ZH | Тайваньские обзоры карт, отелей и круизов | 150, 284 |
-| [Head for Points](<https://www.headforpoints.com/2026/12/12/radisson-rewards-vip-status-hsbc-premier/#comment-1050256>) | EN | Radisson: допускается ли уже существующий Premium | 182 |
-| [InsideFlyer](<https://www.insideflyer.com/posts/hsbc-premier-offers-radisson-vip-status-after-one-stay/>) | EN | Партнёрская публикация о Radisson VIP через HSBC Premier | 190 |
-| [Jayflyer](<https://jayflyer.com/deals/shinsegae-duty-free-marriott-bonvoy>) | EN | Marriott Titanium → Shinsegae VIP | 203 |
-| [LoyaltyLobby](<https://loyaltylobby.com/2026/12/13/radisson-rewards-vip-tier-match-1-stay-required/>) | EN | Radisson: подтверждение регистрации обещает повышение после выезда | 183 |
-| [OldTien 老田鬧著玩](<https://oldtien.com/index.php/tag/loyalty-program/>) | ZH | Тайваньские инструкции и комментарии о статусах | 99, 285 |
-| [One Mile at a Time](<https://onemileatatime.com/best-western-rewards-status-match/>) | EN | Повторные обмены Best Western | 33 |
-| [SofaTraveler](<https://sofatrvl.com/en/wechat-2026-11-09-avolta-avis/>) | ZH | Club Avolta → Avis и пауза Radisson VIP | 59 |
-| [The MileLion](<https://milelion.com/2026/08/13/ascott-star-rewards-offering-easy-status-match-for-hotels-airlines-and-credit-cards/>) | EN | Соответствия Radisson, GHA, Choice и Wyndham для ASR · Radisson Rewards в списке конкурентов Hilton | 15, 116 · архив 101 |
-| [The Points Guy](<https://thepointsguy.com/news/worldhotels-rewards-new-benefits>) | — | Таблица конвертации, объявление WorldHotels и дата смены программы | 249 |
-| [Verylvke](<https://www.verylvke.com/en/2026/08/11/instant-and-free-gha-gold-status/>) | EN | GHA DISCOVERY, Kenya Airways, Radisson, Smart Traveller | 97, 131, 187 |
-| [Vocus](<https://vocus.cc/article/6ac3154cfd8978000187f572>) | ZH | GHA, Kempinski и Wyndham → MSC | 152 |
-| [Статусная карусель](<https://loyalty.sarl/kalendar/>) | RU | Архив публикаций по программам лояльности | 279 |
+| [Award Travel Finder](<https://awardtravelfinder.com/status-match/ihg>) | EN | Общедоступный обмен гостиничных карт в IHG не найден | 127 |
+| [AwardWallet](<https://awardwallet.com/car-rental/avis-status-match/>) | — | Страны и сроки обмена Avis в обзоре и форме программы | 24 |
+| [CardU 卡優新聞網](<https://www.cardu.com.tw/travel/index.php>) | ZH | Тайваньские обзоры карт, отелей и круизов | 155, 295 |
+| [Head for Points](<https://www.headforpoints.com/2026/12/12/radisson-rewards-vip-status-hsbc-premier/#comment-1050256>) | EN | Radisson: допускается ли уже существующий Premium | 187 |
+| [InsideFlyer](<https://www.insideflyer.com/posts/hsbc-premier-offers-radisson-vip-status-after-one-stay/>) | EN | Партнёрская публикация о Radisson VIP через HSBC Premier | 195 |
+| [Jayflyer](<https://jayflyer.com/deals/shinsegae-duty-free-marriott-bonvoy>) | EN | Marriott Titanium → Shinsegae VIP | 211 |
+| [LoyaltyLobby](<https://loyaltylobby.com/2026/12/13/radisson-rewards-vip-tier-match-1-stay-required/>) | EN | Radisson: подтверждение регистрации обещает повышение после выезда | 188 |
+| [OldTien 老田鬧著玩](<https://oldtien.com/index.php/tag/loyalty-program/>) | ZH | Тайваньские инструкции и комментарии о статусах | 102, 296 |
+| [One Mile at a Time](<https://onemileatatime.com/best-western-rewards-status-match/>) | EN | Повторные обмены Best Western | 34 |
+| [Prince of Travel](<https://princeoftravel.com/deals/radisson-rewards-vip-status-match/>) | EN | Smart Traveller → GHA Gold → Club Avolta Platinum → Radisson VIP | 197 |
+| [SofaTraveler](<https://sofatrvl.com/en/wechat-2026-11-09-avolta-avis/>) | ZH | Club Avolta → Avis и пауза Radisson VIP | 62 |
+| [The MileLion](<https://milelion.com/2026/08/13/ascott-star-rewards-offering-easy-status-match-for-hotels-airlines-and-credit-cards/>) | EN | Соответствия Radisson, GHA, Choice и Wyndham для ASR · Radisson Rewards в списке конкурентов Hilton | 16, 119 · архив 104 |
+| [The Points Guy](<https://thepointsguy.com/news/worldhotels-rewards-new-benefits>) | — | Таблица конвертации, объявление WorldHotels и дата смены программы | 258 |
+| [Turning Left for Less](<https://www.turningleftforless.com/news-offers-st-regis-mayfair-now-bookable-the-club-avolta-radisson-status-match-is-back-beond-flight-suspensions/>) | EN | Club Avolta Platinum → Radisson VIP, сообщение о повторной паузе | 199 |
+| [Verylvke](<https://www.verylvke.com/en/2026/08/11/instant-and-free-gha-gold-status/>) | EN | Club Avolta, GHA DISCOVERY, Kenya Airways, Radisson, Smart Traveller | 100, 134, 192, 198 |
+| [Vocus](<https://vocus.cc/article/6ac3154cfd8978000187f572>) | ZH | GHA, Kempinski и Wyndham → MSC | 157 |
+| [Статусная карусель](<https://loyalty.sarl/kalendar/>) | RU | Архив публикаций по программам лояльности | 290 |
 
 ### Другие источники
 
 | Площадка | Язык | Что искать | Строки в базе |
 | --- | --- | --- | --- |
-| [CruiseClick](<https://www.cruiseclick.ru/voyagers-club/status-match/>) | — | Программы у посредника и в региональной форме MSC, прежние названия | 148 |
-| [FAQ PONANT на Calaméo](<https://www.calameo.com/read/000132423103bc2182686>) | — | Допуск прежних клиентов и сохранение уровня в старой и новой редакциях | 171 |
-| [LoyaltyLobby · Threads](<https://www.threads.com/@loyaltylobby/post/DfxKGEwFYoh/free-small-luxury-hotels-of-the-world-status-upgrade-to-club-is-available-again/>) | EN | Объявление о повышении SLH Club | 214 |
-| [Smart Traveller в App Store](<https://apps.apple.com/ru/app/smart-traveller-st/id1489737294>) | — | Издатель и наличие предложения в приложении. Карточка App Store не подтверждает акцию. | 219 |
+| [CruiseClick](<https://www.cruiseclick.ru/voyagers-club/status-match/>) | — | Программы у посредника и в региональной форме MSC, прежние названия | 153 |
+| [FAQ PONANT на Calaméo](<https://www.calameo.com/read/000132423103bc2182686>) | — | Допуск прежних клиентов и сохранение уровня в старой и новой редакциях | 176 |
+| [LoyaltyLobby · Threads](<https://www.threads.com/@loyaltylobby/post/DfxKGEwFYoh/free-small-luxury-hotels-of-the-world-status-upgrade-to-club-is-available-again/>) | EN | Объявление о повышении SLH Club | 222 |
+| [Smart Traveller в App Store](<https://apps.apple.com/ru/app/smart-traveller-st/id1489737294>) | — | Издатель и наличие предложения в приложении. Карточка App Store не подтверждает акцию. | 227 |

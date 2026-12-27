@@ -5,12 +5,12 @@
     "Dusit", "Elements Hotels", "GHA DISCOVERY", "Hilton", "I Prefer", "IHG",
     "Kempinski", "Kingston Hotels", "Leaders Club", "Maidens", "Marriott",
     "Minor DISCOVERY (NH)", "NORD Hotels", "Radisson", "Scandic", "Shangri-La Circle",
-    "SLH Club", "Sonesta", "Station Hotels", "Swiss-Belhotel (SBEC)", "Travelodge",
-    "WorldHotels", "Wyndham", "Красная Поляна", "Мантера", "Отели РФ", "Отель Москва (СПб)"
+    "SLH Club", "Sonesta", "Station Hotels", "Swiss-Belhotel (SBEC)", "Thon+", "Travelodge",
+    "WorldHotels", "Wyndham", "Красная Поляна", "Майтри", "Мантера", "Отели РФ", "Отель Москва (СПб)"
   ],
   "Авиакомпании": [
-    "Air Serbia", "Cathay", "Emirates", "Etihad", "Finnair", "GarudaMiles",
-    "Kenya Airways", "Lufthansa", "Qantas", "Royal Jordanian", "SAS",
+    "Air Astana", "Air Serbia", "Cathay", "Emirates", "Etihad", "Finnair", "GarudaMiles",
+    "Kenya Airways", "Lufthansa", "Malaysia Airlines", "Qantas", "Royal Jordanian", "SAS",
     "Singapore Airlines", "Turkish Airlines", "Utair", "Vietnam Airlines", "Аэрофлот"
   ],
   "Прокат автомобилей": ["Avis", "Enterprise", "Europcar", "Hertz", "National", "SIXT"],
@@ -26,14 +26,14 @@
     "Amex Platinum", "Mastercard Black Edition", "Mastercard Business", "Mastercard Corporate",
     "Mastercard Gold", "Mastercard Platinum", "Mastercard Standard", "Mastercard Titanium",
     "Mastercard World", "Mastercard World Elite", "Mastercard World Legend", "Visa Gold",
-    "Visa Infinite", "Visa Platinum", "Visa Signature"
+    "Visa Infinite", "Visa Platinum", "Visa Rewards", "Visa Signature"
   ],
   "Карты банков и партнёров": [
     "Best Western Rewards Premium Visa Signature", "Best Western Rewards Visa Signature",
     "Bilt Mastercard", "Capital One Venture X"
   ],
   "Рестораны": ["No Name Buro", "White Rabbit Family", "Теремок"],
-  "Магазины": ["2scoop", "5LB", "Body-Pit", "SimpleWine", "ИЛЬ ДЕ БОТЭ", "ЦУМ"],
+  "Магазины": ["2scoop", "5LB", "Body-Pit", "SimpleWine", "Бутики", "ДЛТ", "ИЛЬ ДЕ БОТЭ", "ЦУМ"],
   "Городские карты": ["ЕКП", "Карты гостя"],
   "Клубы и организации": ["ASMALLWORLD", "FoundersCard", "T2", "ВШЭ", "Москвич Mag", "РГО"]
 }

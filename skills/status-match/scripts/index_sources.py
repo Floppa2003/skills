@@ -39,7 +39,8 @@ def card_patterns(categories):
     for network, tiers in by_network.items():
         names = "|".join(map(re.escape, sorted(tiers, key=len, reverse=True)))
         brand = re.escape(network.casefold())
-        full = re.compile(rf"\b(?:{brand} ({names})|({names}) {brand})\b")
+        # В «Best Western Rewards Visa Signature» категория следует за Visa.
+        full = re.compile(rf"\b(?:{brand} ({names})|({names}) {brand}(?! (?:{names})\b))\b")
         separator = r"(?:, *| */ *| (?:и|или|and|or) )"
         more = re.compile(rf"{separator}({names})\b")
         # Условие может начинаться с перечня карт, а результат — тоже называться Gold.
