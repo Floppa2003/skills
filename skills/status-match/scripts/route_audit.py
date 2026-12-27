@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Find unreviewed sources and lines, render a route list and check the final Markdown."""
+import argparse
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+from urllib.parse import urlsplit
+
+KINDS = {"rule": "Правило", "case": "Опыт", "gift": "Подарок",
+         "conditional": "Условно", "past": "История", "excluded": "Исключено"}
+SIGNAL = re.compile(
+    r"→|->|⇒|⇄|↔|\||\t|\b(?:from|to|tier|level|status|match|upgrade|gift|gifted|"
+    r"complimentary|fast.track|challenge|eligible|equivalent|enrol|enroll|receive|qualify|"
+    r"silver|gold|platinum|diamond|elite|vip|premium|partner|benefits?)\b|"
+    r"статус|уров(?:ень|н)|дарит|дарен|подар|другу|бесплатн|обмен|повыш|повыс|"
+    r"партн[её]р|присво|привилег|серебр|золот|платин", re.I)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def field(x):
+    require(isinstance(x, str) and x.strip() and len(x.splitlines()) == 1, "нужна непустая строка")
+    return " ".join(x.split())
+
+
+def url(value):
+    link = urlsplit(field(value))
+    require(link.scheme in ("https", "http") and link.hostname and link.username is None
+            and not re.search(r'[\s<>]', value), "нужна публичная ссылка")
+    return value
+
+
+def line_ids(numbers, lines):
+    require(isinstance(numbers, list) and numbers and all(
+        type(n) is int and 1 <= n <= len(lines) and lines[n - 1].strip() for n in numbers),
+        "укажите непустые строки источника, нумерация с 1")
+    return set(numbers)
+
+
+def review(doc, out, routes, context, all_lines):
+    link = url(doc["url"])
+    require(not set(doc) - {"url", "text", "routes", "skip", "issue", "irrelevant"},
+            "неизвестное поле источника")
+    if "irrelevant" in doc:
+        require(len(doc) == 2, "для нерелевантной ссылки оставьте только url и irrelevant")
+        out["irrelevant"][link] = field(doc["irrelevant"])
+        return
+    if "issue" in doc:
+        out["issues"][link] = field(doc["issue"])
+    body = doc.get("text", "")
+    require(isinstance(body, str) and (body.strip() or "issue" in doc), "нет текста или причины")
+    lines = body.splitlines()
+    covered, skipped = set(), set()
+    for numbers, start, end, kind, note in doc.get("routes", []):
+        require(kind in KINDS, f"неизвестный тип {kind}")
+        ids = line_ids(numbers, lines)
+        covered.update(ids)
+        key = (field(start), field(end), kind, field(note))
+        routes[key][link].update(ids)
+    for numbers, reason in doc.get("skip", []):
+        field(reason)
+        ids = line_ids(numbers, lines)
+        require(not ids & (covered | skipped), "строка уже разобрана")
+        skipped.update(ids)
+    out["reviewed_lines"] += len(covered)
+    out["skipped_lines"] += len(skipped)
+    heading = ""
+    for n, line in enumerate(lines, 1):
+        if line.lstrip().startswith("#"):
+            heading = line.strip()
+        if n in covered or n in skipped or not line.strip():
+            continue
+        if not (all_lines or SIGNAL.search(line) or line.lstrip().startswith(("* ", "- ", "•"))):
+            continue
+        item = {"url": link, "line": n, "text": line}
+        if context:
+            item["heading"] = heading
+            item["nearby"] = lines[max(0, n - 1 - context):n + context]
+        out["unreviewed"].append(item)
+
+
+def md(value):
+    return re.sub(r"([\\\[\]*_|<>])", r"\\\1", value)
+
+
+def render(key, sources):
+    start, end, kind, note = key
+    links = " ".join(f"[{i}](<{link}>)" for i, link in enumerate(sources, 1))
+    return f"- {md(start)} → {md(end)} · {KINDS[kind]} · {md(note)} {links}"
+
+
+def audit(args):
+    plan = json.loads(args.plan.read_text(encoding="utf-8"))
+    queries = plan["queries"]
+    expected = {url(q["url"]) for q in queries if q["status"] == "found"}
+    if args.urls:
+        expected.update(url(u.strip()) for u in args.urls.read_text(encoding="utf-8").splitlines()
+                        if u.strip())
+    out = dict(unread=[], issues={}, irrelevant={}, unreviewed=[], missing=[],
+               reviewed_lines=0, skipped_lines=0, sources=0, routes=0,
+               unfinished_queries=[q["id"] for q in queries if q["status"] in ("pending", "blocked")])
+    seen = set()
+    routes = defaultdict(lambda: defaultdict(set))
+    with args.sources.open(encoding="utf-8") as f:
+        for i, line in enumerate(f, 1):
+            if not line.strip():
+                continue
+            try:
+                doc = json.loads(line)
+                link = url(doc["url"])
+                require(link not in seen, "повтор URL, объедините разборы")
+                seen.add(link)
+                review(doc, out, routes, args.context, args.all_lines)
+            except (KeyError, ValueError, TypeError) as exc:
+                raise ValueError(f"{args.sources}:{i}: {exc}") from exc
+    out.update(sources=len(seen), routes=len(routes), unread=sorted(expected - seen))
+    records = {render(k, refs): refs for k, refs in routes.items()}
+    require(len(records) == len(routes), "неоднозначная запись переходов")
+    if args.answer:
+        actual = {line.strip() for line in args.answer.read_text(encoding="utf-8").splitlines()}
+        out["missing"] = [s for s in records if s not in actual]
+        out["stale"] = sorted(s for s in actual if s.startswith("- ") and " → " in s
+                              and re.search(r"\[\d+\]\(<https?://", s) and s not in records)
+    if args.render:
+        for row in records:
+            print(row)
+    else:
+        print(json.dumps(out, ensure_ascii=False))
+    return int(any(out.get(k) for k in ("unread", "issues", "unreviewed", "missing", "stale",
+                                        "unfinished_queries")))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", type=Path)
+    parser.add_argument("sources", type=Path, help="разборы источников в JSONL")
+    parser.add_argument("--urls", type=Path, help="дополнительные URL по одному на строку")
+    parser.add_argument("--all-lines", action="store_true", help="проверить каждую непустую строку")
+    parser.add_argument("--context", type=int, default=1, help="соседние строки для разбора")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--render", action="store_true", help="вывести список переходов в Markdown")
+    mode.add_argument("--answer", type=Path, help="сверить со списком в готовом ответе")
+    args = parser.parse_args()
+    try:
+        require(args.context >= 0, "контекст должен быть неотрицательным")
+        return audit(args)
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
