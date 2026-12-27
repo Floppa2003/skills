@@ -114,11 +114,14 @@ def render():
         "так и предложения банков и авиакомпаний, где он упоминается.",
     ])
     for title, tags in categories.items():
-        output.extend([
-            "", f"### {title}", "",
-            "| Программа или партнёр | Основная тема | Другие упоминания |",
-            "| --- | --- | --- |",
-        ])
+        output.extend(["", f"### {title}", ""])
+        if all(not programs[tag][0] for tag in tags):
+            output.extend(["| Название | Строки в базе |", "| --- | --- |"])
+            for tag in sorted(tags, key=str.casefold):
+                output.append(f"| `{tag}` | {ranges(programs[tag][1])} |")
+            continue
+        output.extend(["| Программа или партнёр | Основная тема | Другие упоминания |",
+                       "| --- | --- | --- |"])
         for tag in sorted(tags, key=str.casefold):
             main, related = programs[tag]
             output.append(f"| `{tag}` | {ranges(main)} | {ranges(related)} |")

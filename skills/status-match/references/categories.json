@@ -21,7 +21,17 @@
     "HoteLux", "Trip.com", "Островок (GURU)", "Яндекс Путешествия"
   ],
   "Аэропорты и duty free": ["Club Avolta", "LOTTE", "POWER PASS", "Shinsegae", "Smart Traveller"],
-  "Банки и платёжные системы": ["Amex", "Bank of Georgia", "Mastercard", "Mastercard World Elite", "Visa", "Visa Platinum", "Альфа-Банк"],
+  "Банки и платёжные системы": ["Amex", "Bank of Georgia", "Mastercard", "Visa", "Альфа-Банк"],
+  "Категории банковских карт": [
+    "Amex Platinum", "Mastercard Black Edition", "Mastercard Business", "Mastercard Corporate",
+    "Mastercard Gold", "Mastercard Platinum", "Mastercard Standard", "Mastercard Titanium",
+    "Mastercard World", "Mastercard World Elite", "Mastercard World Legend", "Visa Gold",
+    "Visa Infinite", "Visa Platinum", "Visa Signature"
+  ],
+  "Карты банков и партнёров": [
+    "Best Western Rewards Premium Visa Signature", "Best Western Rewards Visa Signature",
+    "Bilt Mastercard", "Capital One Venture X"
+  ],
   "Рестораны": ["No Name Buro", "White Rabbit Family", "Теремок"],
   "Магазины": ["2scoop", "5LB", "Body-Pit", "SimpleWine", "ИЛЬ ДЕ БОТЭ", "ЦУМ"],
   "Городские карты": ["ЕКП", "Карты гостя"],
