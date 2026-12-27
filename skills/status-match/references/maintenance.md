@@ -12,3 +12,12 @@
 python3 scripts/index_sources.py
 python3 scripts/index_sources.py --check
 ```
+
+Перед публикацией в `Floppa2003/skills` из корня репозитория обнови контрольную сумму `installed_hash` и проверь результат.
+
+```sh
+python3 skill_updater/update_skills.py metadata --apply
+python3 scripts/validate_repository.py
+```
+
+Проверь изменения в `skill_updater/registry.json` и включи обновлённую запись `status-match` в тот же коммит, что и базу с указателем.

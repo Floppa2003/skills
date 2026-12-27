@@ -40,22 +40,35 @@ def card_patterns(categories):
         names = "|".join(map(re.escape, sorted(tiers, key=len, reverse=True)))
         brand = re.escape(network.casefold())
         full = re.compile(rf"\b(?:{brand} ({names})|({names}) {brand})\b")
-        # В перечислении «Visa Platinum, Signature и Infinite» бренд указан один раз.
-        more = re.compile(rf"(?:, *| */ *| (?:и|или|and|or) )({names})\b")
-        yield network, tiers, full, more
+        separator = r"(?:, *| */ *| (?:и|или|and|or) )"
+        more = re.compile(rf"{separator}({names})\b")
+        # Условие может начинаться с перечня карт, а результат — тоже называться Gold.
+        # Разбираем «Standard, Gold и Business/Corporate дают Gold» только до глагола.
+        group = rf"(?:{names})(?:{separator}(?:{names}))*\b"
+        short = re.compile(
+            rf"\bдля ({group})"
+            rf"|(?:^|[.;:] |, (?:а )?)({group})(?= (?:да[её]т|дают|предусмотрен\w*|[—–→]))"
+        )
+        yield network, tiers, full, more, short, re.compile(rf"\b(?:{names})\b")
 
 
 def validate_cards(row, tags, patterns):
     required = set()
+    networks = {network for network, *_ in patterns if network in tags}
     for field in ("topic", "finding", "limits"):
         text = " ".join(row[field].split()).casefold()
-        for network, tiers, full, more in patterns:
+        for network, tiers, full, more, short, tier_name in patterns:
             # В карточных предложениях встречается и просто World Elite.
-            # Одиночные Gold и Platinum могут обозначать статус в отеле.
-            if network in tags:
-                for tier, tag in tiers.items():
-                    if " " in tier and re.search(rf"\b{re.escape(tier)}\b", text):
-                        required.add(tag)
+            if network in networks:
+                required.update(tiers[t] for t in tier_name.findall(text) if " " in t)
+            if networks == {network}:
+                for group in short.finditer(text):
+                    names = tier_name.findall(group[1] or group[2])
+                    # «Для Gold и Platinum» может относиться к гостям отеля.
+                    if group[1] and set(names) <= {"gold", "platinum", "titanium"}:
+                        continue
+                    if len(names) > 1 or names[0] in ("signature", "infinite"):
+                        required.update(tiers[t] for t in names)
             for match in full.finditer(text):
                 required.add(network)
                 required.add(tiers[match[1] or match[2]])
