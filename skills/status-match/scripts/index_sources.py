@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Построить или проверить указатель программ из sources.csv."""
+"""Построить или проверить указатель программ из sources.csv и categories.json."""
 
 import argparse
 import csv
+import json
 from collections import defaultdict
 from datetime import date
 from itertools import groupby
@@ -12,6 +13,7 @@ from urllib.parse import urlsplit
 REFS = Path(__file__).resolve().parents[1] / "references"
 CSV = REFS / "sources.csv"
 INDEX = REFS / "index.md"
+CATEGORIES = REFS / "categories.json"
 FIELDS = "id programs kind source lang published basis topic finding limits url related_url event as_of".split()
 
 
@@ -79,20 +81,53 @@ def render():
             raise SystemExit(f"sources.csv, строка {reader.line_num or 1} — {exc}") from exc
     if not seen:
         raise SystemExit("В базе нет записей")
+    search_main, search_related = programs.pop("Поиск", ([], []))
+    search = sorted(search_main + search_related)
+    categories = json.loads(CATEGORIES.read_text(encoding="utf-8"))
+    assigned = set()
+    for title, tags in categories.items():
+        if not title.strip() or not isinstance(tags, list) or not tags:
+            raise SystemExit(f"categories.json — проверьте раздел {title!r}")
+        for tag in tags:
+            if tag in assigned:
+                raise SystemExit(f"categories.json — повторная категория для {tag}")
+            if tag not in programs:
+                raise SystemExit(f"categories.json — в sources.csv нет метки {tag}")
+            assigned.add(tag)
+    missing = programs.keys() - assigned
+    if missing:
+        raise SystemExit("Добавьте в categories.json метки " + ", ".join(sorted(missing)))
+
     output = [
         "# Указатель программ", "",
         f"[База источников](sources.csv) · Записей — {len(seen)}.",
-    ]
-    if discovery:
-        output.extend(["", "## Поиск", "", "| Площадка | Что искать | Строка |",
-                       "| --- | --- | --- |", *discovery])
-    output.extend([
         "", "## Программы и партнёры", "",
-        "Первая метка `programs` — основная тема, остальные — связанные.",
-        "", "| Программа | Основная, строки | Связанная, строки |", "| --- | --- | --- |",
+    ]
+    for title, tags in categories.items():
+        anchor = title.lower().replace(" ", "-")
+        output.append(f"- [{title}](#{anchor}) ({len(tags)})")
+    if search:
+        output.append("- [Где искать предложения и отзывы](#поиск)")
+    output.extend([
+        "", "В таблицах указаны номера строк в [базе источников](sources.csv). "
+        "Например, у отеля можно найти как правила его программы, "
+        "так и предложения банков и авиакомпаний, где он упоминается.",
     ])
-    for tag, (main, related) in sorted(programs.items(), key=lambda item: item[0].casefold()):
-        output.append(f"| `{tag}` | {ranges(main)} | {ranges(related)} |")
+    for title, tags in categories.items():
+        output.extend([
+            "", f"### {title}", "",
+            "| Программа или партнёр | Основная тема | Другие упоминания |",
+            "| --- | --- | --- |",
+        ])
+        for tag in sorted(tags, key=str.casefold):
+            main, related = programs[tag]
+            output.append(f"| `{tag}` | {ranges(main)} | {ranges(related)} |")
+    if search:
+        output.extend(["", "## Поиск", "",
+                       f"Все материалы для поиска, включая архивные, занимают строки {ranges(search)} в базе."])
+    if discovery:
+        output.extend(["", "| Площадка | Что искать | Строка |",
+                       "| --- | --- | --- |", *discovery])
     return "\n".join(output) + "\n"
 
 

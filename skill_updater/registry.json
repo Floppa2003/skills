@@ -1477,11 +1477,12 @@
       "overlay": null,
       "enabled": false,
       "installed_commit": null,
-      "installed_hash": "709299d7dc4f8ae4577da652ecc0bc444b1ebc19915c2f99ada3023cc02ead44",
+      "installed_hash": "459ff8fc5a6c3447844a4fee872178b67a84fcbb07be8edf803dd98729a8d9dc",
       "skip_reason": "locally authored skill; intentionally unmanaged",
       "required_paths": [
         "SKILL.md",
         "agents/openai.yaml",
+        "references/categories.json",
         "references/index.md",
         "references/sources.csv",
         "scripts/index_sources.py"

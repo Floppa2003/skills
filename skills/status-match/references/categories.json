@@ -1,0 +1,29 @@
+{
+  "Отели и курорты": [
+    "ActivHotels", "ALL Accor", "AMAZZING CLUB", "Amber Shore Collection",
+    "ARTSTUDIO", "Ascott (ASR)", "AZIMUT", "Best Western", "Choice", "Cosmos Stars",
+    "Dusit", "Elements Hotels", "GHA DISCOVERY", "Hilton", "I Prefer", "IHG",
+    "Kempinski", "Kingston Hotels", "Leaders Club", "Maidens", "Marriott",
+    "Minor DISCOVERY (NH)", "NORD Hotels", "Radisson", "Scandic", "Shangri-La Circle",
+    "SLH Club", "Sonesta", "Station Hotels", "Swiss-Belhotel (SBEC)", "Travelodge",
+    "WorldHotels", "Wyndham", "Красная Поляна", "Мантера", "Отели РФ", "Отель Москва (СПб)"
+  ],
+  "Авиакомпании": [
+    "Air Serbia", "Cathay", "Emirates", "Etihad", "Finnair", "GarudaMiles",
+    "Kenya Airways", "Lufthansa", "Qantas", "Royal Jordanian", "SAS",
+    "Singapore Airlines", "Turkish Airlines", "Utair", "Vietnam Airlines", "Аэрофлот"
+  ],
+  "Прокат автомобилей": ["Avis", "Enterprise", "Europcar", "Hertz", "National", "SIXT"],
+  "Круизы": ["Circolo Aqua", "Explora", "MSC", "PONANT"],
+  "Железные дороги": ["РЖД Бонус"],
+  "Сервисы бронирования": [
+    "Booking.com", "BookingBash", "FixRent", "Halalbooking", "HalalWorld",
+    "HoteLux", "Trip.com", "Островок (GURU)", "Яндекс Путешествия"
+  ],
+  "Аэропорты и duty free": ["Club Avolta", "LOTTE", "POWER PASS", "Shinsegae", "Smart Traveller"],
+  "Банки и платёжные системы": ["Amex", "Bank of Georgia (SOLO)", "Mastercard", "Visa", "Альфа-Банк"],
+  "Рестораны": ["No Name Buro", "White Rabbit Family", "Теремок"],
+  "Магазины": ["2scoop", "5LB", "Body-Pit", "SimpleWine", "ИЛЬ ДЕ БОТЭ", "ЦУМ"],
+  "Городские карты": ["ЕКП", "Карты гостя"],
+  "Клубы и организации": ["ASMALLWORLD", "FoundersCard", "T2", "ВШЭ", "Москвич Mag", "РГО"]
+}
