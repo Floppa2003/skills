@@ -440,7 +440,7 @@ Entrypoint: `skills/skill-cleaner/SKILL.md`
 
 ## status-match
 
-Use when obtaining, matching or upgrading loyalty tiers, including card offers, fast tracks, challenges, timing, repeat eligibility, chains, research, correspondence and decision tracking.
+Use when someone wants to get, upgrade, keep or gift a loyalty status, compare status match offers, time a challenge or fast track, use a bank card to get status, or follow up on a request to a loyalty program.
 
 Entrypoint: `skills/status-match/SKILL.md`
 
