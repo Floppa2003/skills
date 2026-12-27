@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
-FIELDS = {"kind", "name", "tier", "site", "bank", "market", "lang", "aliases", "terms"}
+FIELDS = {"kind", "name", "tier", "site", "bank", "market", "lang", "aliases", "terms", "card_type"}
 KINDS = {"card", "package", "status"}
 MODES = ("normal", "exhaustive")
 RESULTS = ("pending", "found", "empty", "blocked")
@@ -25,11 +25,25 @@ def public(value):
     return value
 
 
+def card_type(name):
+    debit = re.search(r"\b(debit\b|дебетов)", name, re.I)
+    credit = re.search(r"\b(credit[ -]?cards?\b|кредитн\w* карт|кредитка\b)", name, re.I)
+    if bool(debit) != bool(credit):
+        return "debit" if debit else "credit"
+    return None
+
+
+def funding_type(item):
+    return item.get("card_type") or card_type(item["name"]) or card_type(" ".join(item.get("terms", [])))
+
+
 def validate(item):
     if not isinstance(item, dict) or set(item) - FIELDS or item.get("kind") not in KINDS:
         raise ValueError("проверьте kind и названия полей")
     if "name" not in item:
         raise ValueError("нужно название name")
+    if "card_type" in item and (item["kind"] != "card" or item["card_type"] not in ("credit", "debit")):
+        raise ValueError("card_type допускает debit или credit только для карты")
     for key, value in item.items():
         if key in ("terms", "aliases"):
             if not isinstance(value, list):
@@ -56,15 +70,22 @@ def searches(item, full):
         market.casefold() in {"ru", "russia", "россия", "рф"} or
         bool(re.search("[а-яё]", name + bank, re.I))))
     if kind == "card":
+        funding = funding_type(item)
+        if funding and not card_type(name):
+            label += " " + ({"credit": "кредитная карта", "debit": "дебетовая карта"}[funding] if ru else funding + " card")
         yield 1, f'{site}{label} {market} "complimentary membership"'
         if bank:
             yield 1, f'"{bank}" {label} benefits {market}'
         yield 1, f'site:statusmatch.com {label} "card"'
         if full:
             yield 2, f'{site}{label} {market} hotel elite upgrade'
-            yield 2, f'{label} "credit card match" airline rewards'
+            if funding == "debit":
+                yield 2, f'{site}{label} ' + ("статусные мили" if ru else "airline status miles")
+            else:
+                yield 2, f'{label} "credit card match" airline rewards'
             yield 2, f'{label} {market} car rental status'
-            yield 3, f'{label} "travel rewards credit card" filetype:pdf'
+            rewards = "travel rewards debit card" if funding == "debit" else "travel rewards credit card"
+            yield 3, f'{label} "{rewards}" filetype:pdf'
     elif kind == "package":
         issuer = f'"{bank}" ' if bank and bank.casefold() not in name.casefold() else ""
         local = " статус карты лояльности" if ru else " loyalty status benefits"
@@ -112,7 +133,7 @@ def add(state, items, mode):
     rows = state["queries"]
     index = {row["query"].casefold(): row for row in rows}
     for item in state["inputs"] if upgrade else items:
-        source = " · ".join(item[k] for k in ("name", "tier", "bank", "market") if k in item)
+        source = " · ".join(item[k] for k in ("name", "tier", "card_type", "bank", "market") if k in item)
         for priority, query in searches(item, state["mode"] == "exhaustive"):
             query = " ".join(query.split())
             key = query.casefold()

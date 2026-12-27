@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from route_audit import field, require, review, url
+from search_plan import card_type, funding_type
 
 
 def read(path):
@@ -33,18 +34,26 @@ def score(link, doc, inputs):
     text = " " + normalize(raw) + " "
     kinds = doc["kinds"]
     signals = []
-    brand = tier = site = False
+    title = "\n".join([unquote(link), *doc["titles"]])
+    funding = card_type(title)
+    brand = tier = site = issuer = other_card = False
     for item in inputs:
         domain = item.get("site", "").split("/")[0].lower()
-        site |= bool(domain and (host == domain or host.endswith("." + domain)))
+        on_site = bool(domain and (host == domain or host.endswith("." + domain)))
+        site |= on_site
         names = [item["name"], *item.get("aliases", [])]
-        if item.get("bank"):
-            names.append(item["bank"])
-        if any(f" {normalize(n)} " in text for n in names):
+        if item.get("bank") and f' {normalize(item["bank"])} ' in text:
+            issuer = True
+        matched = any(f" {normalize(n)} " in text for n in names)
+        if item.get("kind") == "card" and funding and (matched or on_site):
+            wanted = funding_type(item)
+            if wanted and wanted != funding:
+                other_card = True
+                continue
+        if matched:
             brand = True
             tier |= bool(item.get("tier") and f' {normalize(item["tier"])} ' in text)
     primary = doc["primary"] or site
-    title = "\n".join([unquote(link), *doc["titles"]])
     table = ("table" in kinds or bool(re.search(
         r"матриц|таблиц|eligibility table|matching tiers|conversion chart|matrix|"
         r"tier comparison|match chart|tier mapping", raw, re.I))
@@ -57,6 +66,7 @@ def score(link, doc, inputs):
     offer = bool(re.search(
         r"status.?match|tier.?match|upgrade|gift|complimentary|fast.?track|обмен|повыс|подар", raw, re.I))
     for label, active in (("primary", primary), ("brand", brand), ("tier", tier),
+                          ("issuer", issuer), ("other_card", other_card),
                           ("table", table), ("partner", partner), ("terms", terms), ("offer", offer)):
         if active:
             signals.append(label)
@@ -64,9 +74,11 @@ def score(link, doc, inputs):
     repeat = table or partner or doc["repeat"]
     if kinds == {"other"} and not doc["repeat"]:
         repeat = False
-    points = (5 * primary + 3 * brand + 2 * tier + 5 * table + 4 * partner
+    points = (5 * primary + 3 * brand + issuer + 2 * tier + 5 * table + 4 * partner
               + 2 * terms + 3 * offer + 4 * explicit + 6 * doc["repeat"])
-    if explicit or doc["repeat"] or (primary and (repeat or offer or terms)):
+    if other_card and not brand and not doc["repeat"]:
+        priority = 2
+    elif explicit or doc["repeat"] or (primary and (repeat or offer or terms)):
         priority = 1
     elif repeat or primary or (brand and (offer or tier or terms)):
         priority = 2
