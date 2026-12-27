@@ -51,7 +51,10 @@ def searches(item, full):
     site = "site:" + item["site"] + " " if item.get("site") else ""
     market = item.get("market", "")
     bank = item.get("bank", "")
-    ru = item.get("lang", "").lower().startswith("ru")
+    lang = item.get("lang", "").lower()
+    ru = lang.startswith("ru") or (not lang and (
+        market.casefold() in {"ru", "russia", "россия", "рф"} or
+        bool(re.search("[а-яё]", name + bank, re.I))))
     if kind == "card":
         yield 1, f'{site}{label} {market} "complimentary membership"'
         if bank:
@@ -63,12 +66,21 @@ def searches(item, full):
             yield 2, f'{label} {market} car rental status'
             yield 3, f'{label} "travel rewards credit card" filetype:pdf'
     elif kind == "package":
-        yield 1, site + base + (" статус карты лояльности" if ru else " loyalty status benefits")
-        yield 1, base + (" партнёры привилегии" if ru else " partner memberships")
+        issuer = f'"{bank}" ' if bank and bank.casefold() not in name.casefold() else ""
+        local = " статус карты лояльности" if ru else " loyalty status benefits"
+        partners = " партнёры привилегии" if ru else " partner memberships"
+        yield 1, site + label + local
+        yield 1, issuer + label + partners
         if full:
-            yield 2, site + base + (" магазины повысим статус" if ru else " shopping loyalty upgrade")
-            yield 2, base + (" отели прокат статус" if ru else " hotel car rental status")
-            yield 3, base + (" правила партнёров" if ru else " partner terms") + " filetype:pdf"
+            yield 2, site + label + (" магазины повысим статус" if ru else " shopping loyalty upgrade")
+            yield 2, label + (" отели прокат статус" if ru else " hotel car rental status")
+            yield 2, issuer + label + (" уровень в подарок" if ru else " complimentary elite tier")
+            yield 2, label + (" статус за бонусы" if ru else " redeem points for status")
+            yield 3, issuer + label + (" правила партнёров" if ru else " partner terms") + " filetype:pdf"
+            if bank:
+                yield 2, f'"{bank}"' + (" кобрендовые карты статусные мили" if ru else " co-branded cards elite credit")
+            for alias in item.get("aliases", []):
+                yield 2, issuer + f'"{alias}"' + local
     else:
         yield 1 if tier else 2, f'{label} "status match"'
         yield 2, f'{site}{base} ' + ("привилегии партнёры" if ru else "membership partners")

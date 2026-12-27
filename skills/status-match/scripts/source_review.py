@@ -37,7 +37,10 @@ def score(link, doc, inputs):
     for item in inputs:
         domain = item.get("site", "").split("/")[0].lower()
         site |= bool(domain and (host == domain or host.endswith("." + domain)))
-        if any(f" {normalize(n)} " in text for n in [item["name"], *item.get("aliases", [])]):
+        names = [item["name"], *item.get("aliases", [])]
+        if item.get("bank"):
+            names.append(item["bank"])
+        if any(f" {normalize(n)} " in text for n in names):
             brand = True
             tier |= bool(item.get("tier") and f' {normalize(item["tier"])} ' in text)
     primary = doc["primary"] or site
@@ -73,6 +76,8 @@ def score(link, doc, inputs):
 
 
 def queue(args):
+    if args.action == "rank" and args.workers is not None:
+        require(args.workers >= 2, "для независимого чтения нужны минимум два исполнителя")
     plan = json.loads(args.plan.read_text(encoding="utf-8"))
     by_url = defaultdict(lambda: dict(titles=set(), previews=set(), kinds=set(), text="",
                                       primary=False, repeat=False))
@@ -96,9 +101,14 @@ def queue(args):
                         f"объедините разные версии текста {hit['url']}")
                 doc["text"] = hit["text"]
     ranked = [score(link, doc, plan["inputs"]) for link, doc in by_url.items()]
-    for row in sorted(ranked, key=lambda x: (x["priority"], -x["score"], x["url"])):
+    order = sorted(ranked, key=lambda x: (x["priority"], -x["score"], x["url"]))
+    for index, row in enumerate(order):
         body = by_url[row["url"]]["text"]
         if args.action == "rank":
+            if args.workers:
+                row["worker"] = 1 + index % args.workers
+                if row["repeat"]:
+                    row["reviewer"] = 1 + (index + 1) % args.workers
             emit(dict(row, captured=bool(body.strip())))
         elif row["repeat"]:
             emit({"url": row["url"], "text": body})
@@ -170,6 +180,8 @@ def main():
     sub = parser.add_subparsers(dest="action", required=True)
     for name in ("rank", "packet"):
         command = sub.add_parser(name)
+        if name == "rank":
+            command.add_argument("--workers", type=int, help="распределить чтение между N агентами")
         command.add_argument("plan", type=Path)
         command.add_argument("candidates", type=Path)
     command = sub.add_parser("compare")

@@ -10,7 +10,7 @@
   ],
   "Авиакомпании": [
     "Air Astana", "Air Serbia", "Cathay", "Emirates", "Etihad", "Finnair", "GarudaMiles",
-    "Kenya Airways", "Lufthansa", "Malaysia Airlines", "Norwegian Reward", "Qantas", "Royal Jordanian", "SAS",
+    "Kenya Airways", "Lufthansa", "Malaysia Airlines", "Norwegian Reward", "Qantas", "Royal Jordanian", "S7 Priority", "SAS",
     "Singapore Airlines", "Turkish Airlines", "Utair", "Vietnam Airlines", "Аэрофлот"
   ],
   "Прокат автомобилей": ["Avis", "Enterprise", "Europcar", "Hertz", "National", "SIXT"],
@@ -18,21 +18,25 @@
   "Железные дороги": ["РЖД Бонус"],
   "Сервисы бронирования": [
     "Booking.com", "BookingBash", "FixRent", "Halalbooking", "HalalWorld",
-    "HoteLux", "Trip.com", "Островок (GURU)", "Яндекс Путешествия"
+    "HoteLux", "Trip.com", "OneTwoTrip для бизнеса", "Островок (GURU)", "Яндекс Путешествия"
   ],
   "Аэропорты и duty free": ["Club Avolta", "LOTTE", "POWER PASS", "Shinsegae", "Smart Traveller"],
-  "Банки и платёжные системы": ["Amex", "Bank of Georgia", "Mastercard", "Visa", "Альфа-Банк"],
+  "Банки и платёжные системы": ["Amex", "Bank of Georgia", "Mastercard", "Visa", "Альфа-Банк", "ВТБ", "Газпромбанк", "Мир", "МТС Банк", "ПСБ", "Райффайзенбанк", "Сбер", "Т-Банк", "Яндекс Банк"],
+  "Банковские пакеты и программы": ["Alfa Only", "Orange Premium Club", "Premium Banking", "Sber Private Banking", "T-Premium", "Travel Business", "ВТБ Привилегия", "МТС Банк Премиум", "СберПервый", "СберСпасибо"],
   "Категории банковских карт": [
     "Amex Platinum", "Mastercard Black Edition", "Mastercard Business", "Mastercard Corporate",
     "Mastercard Gold", "Mastercard Platinum", "Mastercard Standard", "Mastercard Titanium",
     "Mastercard World", "Mastercard World Elite", "Mastercard World Legend", "Visa Gold",
-    "Visa Infinite", "Visa Platinum", "Visa Rewards", "Visa Signature"
+    "Visa Infinite", "Visa Platinum", "Visa Rewards", "Visa Signature", "Мир Supreme"
   ],
   "Карты банков и партнёров": [
     "Best Western Rewards Premium Visa Signature", "Best Western Rewards Visa Signature",
-    "Bilt Mastercard", "Capital One Venture X"
+    "Bilt Mastercard", "Capital One Venture X", "S7 — T-Bank", "Автодрайв Platinum",
+    "Газпромбанк — Газпромнефть", "Карта Пэй"
   ],
-  "Рестораны": ["No Name Buro", "White Rabbit Family", "Теремок"],
+  "Рестораны": ["No Name Buro", "White Rabbit Family", "Кофемания", "Теремок"],
+  "АЗС": ["Нам по пути"],
+  "Подписки и экосистемы": ["Яндекс Плюс", "Свои Плюсы"],
   "Магазины": ["2scoop", "5LB", "Body-Pit", "SimpleWine", "Бутики", "ДЛТ", "ИЛЬ ДЕ БОТЭ", "ЦУМ"],
   "Городские карты": ["ЕКП", "Карты гостя"],
   "Клубы и организации": ["ASMALLWORLD", "FoundersCard", "T2", "ВШЭ", "Москвич Mag", "РГО"]
