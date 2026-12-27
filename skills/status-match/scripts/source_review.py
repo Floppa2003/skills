@@ -194,6 +194,35 @@ def action_strength(item, tiers, rules):
     return 4 * (exact and action) + 2 * rules + matrix + bool(EVIDENCE.search(item["text"]))
 
 
+def release(args, state):
+    active = state.setdefault("active", {})
+    batches = state.setdefault("batches", {})
+    history = state.setdefault("history", [])
+    for worker, number, filename in args.returned:
+        links = {u for u, owner in active.items() if owner == worker}
+        require(links and str(batches.get(worker, 0)) == number, "неактивный исполнитель или номер порции")
+        results = unique(Path(filename))
+        require(results.keys() == links, "файл должен содержать только и все адреса этой порции")
+        for doc in results.values():
+            audit = dict(irrelevant={}, issues={}, reviewed_lines=0, skipped_lines=0, unreviewed=[])
+            review(doc, audit, defaultdict(lambda: defaultdict(set)), 0, True)
+            require(any(doc.get(k) for k in ("routes", "skip", "irrelevant", "issue")),
+                    "верните разбор или причину пропуска для каждого URL")
+        history.append(dict(worker=worker, batch=int(number), returned=sorted(links)))
+        for link in links:
+            del active[link]
+        batches.pop(worker, None)
+    for worker, reason in args.stopped:
+        links = [u for u, owner in active.items() if owner == worker]
+        require(links and worker not in args.free, "остановить можно только занятого исполнителя")
+        history.append(dict(worker=worker, batch=batches.pop(worker, 0), stopped=field(reason), requeued=links))
+        for link in links:
+            del active[link]
+    for worker in args.free:
+        require(worker not in active.values(),
+                f"{worker} занят, дождитесь результата и укажите --returned {worker} {batches.get(worker, 0)} ФАЙЛ")
+
+
 def dispatch(args):
     """One coordinator. Refresh only the slots explicitly reported free."""
     work = args.plan.parent
@@ -201,11 +230,16 @@ def dispatch(args):
     ranked = unique(args.ranked)
     sources = work / "sources.jsonl"
     docs = unique(sources) if sources.exists() else {}
-    opened = work / "opens.jsonl"
-    gaps = opened_gaps(opened, docs, plan["inputs"]) if opened.exists() else {}
     state = work / "assignments.json"
     old = json.loads(state.read_text(encoding="utf-8")) if state.exists() else {}
-    active, attempts = old.get("active", {}), old.get("attempts", {})
+    require(args.free or args.returned or args.stopped, "нужны --free, --returned или --stopped")
+    release(args, old)
+    if not args.free:
+        save(state, old)
+        return
+    active, attempts = old["active"], old.setdefault("attempts", {})
+    opened = work / "opens.jsonl"
+    gaps = opened_gaps(opened, docs, plan["inputs"]) if opened.exists() else {}
     require(args.batch > 0 and len(set(args.free)) == len(args.free), "проверьте batch и free")
     tiers = {t.casefold().replace("’", "'") for x in plan["inputs"]
              for t in [x.get("tier", "")] if len(t) >= 3}
@@ -223,7 +257,7 @@ def dispatch(args):
             review(doc, audit, defaultdict(lambda: defaultdict(set)), 0, True)
             if link not in gaps and not audit["issues"] and not audit["unreviewed"]:
                 continue
-        if active.get(link) and active[link] not in args.free:
+        if link in active:
             continue
         saved = gaps.get(link, [])
         priority = meta.get("priority", 2)
@@ -240,14 +274,17 @@ def dispatch(args):
                            sample=[item for _, item in scored[:2]], repeat=meta.get("repeat", False),
                            lines=[x["line"] for x in audit["unreviewed"]] if doc else [],
                            issue=doc.get("issue") if doc else None)))
-    active = {k: v for k, v in active.items() if v not in args.free}
+    generation = old.get("sequence", 0) + 1
     selected = []
     for i, (_, task) in enumerate(sorted(tasks)[:args.batch * len(args.free)]):
         link = task["url"]
         task["worker"] = active[link] = args.free[i % len(args.free)]
+        task["batch"] = old["batches"][task["worker"]] = generation
         attempts[link] = attempts.get(link, 0) + 1
         selected.append(task)
-    save(state, dict(active=active, attempts=attempts))
+    if selected:
+        old["sequence"] = generation
+    save(state, old)
     for task in selected:
         emit(task)
 
@@ -310,7 +347,9 @@ def main():
     command = sub.add_parser("dispatch")
     command.add_argument("plan", type=Path)
     command.add_argument("ranked", type=Path)
-    command.add_argument("--free", nargs="+", required=True)
+    command.add_argument("--free", nargs="+", default=[])
+    command.add_argument("--returned", nargs=3, action="append", default=[], metavar=("NAME", "BATCH", "FILE"))
+    command.add_argument("--stopped", nargs=2, action="append", default=[], metavar=("NAME", "REASON"))
     command.add_argument("--batch", type=int, default=5)
     command = sub.add_parser("compare")
     command.add_argument("--aliases", type=Path)
