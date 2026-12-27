@@ -21,6 +21,8 @@ jobs:
           python-version: "3.12"
       - name: Validate canonical repository
         run: python3 scripts/validate_repository.py
+      - name: Validate status-match index
+        run: python3 skills/status-match/scripts/index_sources.py --check
       - name: Run updater tests
         run: python3 -m unittest discover -s skill_updater/tests
 
