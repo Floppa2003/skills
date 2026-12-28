@@ -16,13 +16,3 @@
 python3 scripts/index_sources.py
 python3 scripts/index_sources.py --check
 ```
-
-## Публикация в репозитории с реестром
-
-Если в корне репозитория есть `skill_updater/registry.json` и `skill_updater/update_skills.py`, вычисли контрольную сумму из этого корня.
-
-```sh
-python3 -c 'from pathlib import Path; from skill_updater.update_skills import tree_hash; print(tree_hash(Path("skills/status-match")))'
-```
-
-В `skill_updater/registry.json` замени только `installed_hash` в записи `status-match` на полученное значение. Запусти `python3 scripts/validate_repository.py` и включи реестр в тот же коммит, что и базу с указателем.

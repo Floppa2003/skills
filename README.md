@@ -20,10 +20,25 @@ python3 skill_updater/update_skills.py add \
   --name <skill-name> --repo <owner/repo> --path <path> --ref <ref>
 ```
 
-For an intentionally local skill, add its directory and registry entry together.
-Do not copy Codex-managed `.system` skills or generated dependencies. In either
-case, keep the `SKILL.md` frontmatter `name` equal to its directory name, then
-regenerate and validate the ChatGPT routing manifest:
+For a locally authored skill, commit its directory and registry entry together.
+After editing the skill, run the following command from the repository root
+with `SKILL_NAME` set to its directory name. Copy the result into that entry's
+`installed_hash` in `skill_updater/registry.json` and commit the registry
+alongside the skill.
+
+```bash
+python3 - "${SKILL_NAME:?Set SKILL_NAME to the skill directory name}" <<'PYTHON'
+import sys
+from pathlib import Path
+from skill_updater.update_skills import tree_hash
+
+print(tree_hash(Path("skills") / sys.argv[1]))
+PYTHON
+```
+
+Keep Codex-managed `.system` skills and generated dependencies out of the
+repository. For both workflows, match the `SKILL.md` frontmatter `name` to
+the directory name, then regenerate and validate the ChatGPT routing manifest.
 
 ```bash
 python3 scripts/build_chatgpt_md.py
