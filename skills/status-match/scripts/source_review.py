@@ -8,7 +8,7 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from route_audit import EVIDENCE, decisions, entries, field, opened_gaps, require, review, url
+from route_audit import EVIDENCE, decisions, entries, field, independence, opened_gaps, receipt, require, review, url
 from search_plan import card_type, funding_type, save
 
 
@@ -314,9 +314,10 @@ def compare(args):
         unresolved = combined - final - resolved
     else:
         unresolved = first ^ second
-    emit(dict(**comparison, pages=len(packet), common=len(first & second), first_only=sorted(first - second),
+    evidence, _ = independence(args.packet.parent, packet, packet, [unique(args.first), unique(args.second)])
+    emit(dict(**comparison, independence=evidence, pages=len(packet), common=len(first & second), first_only=sorted(first - second),
               second_only=sorted(second - first), unresolved=sorted(unresolved), pending=pending))
-    return int(bool(unresolved or pending))
+    return int(bool(unresolved or pending or evidence["errors"] or evidence["gaps"]))
 
 
 def main():
@@ -335,6 +336,9 @@ def main():
     command.add_argument("--returned", nargs=3, action="append", default=[], metavar=("NAME", "BATCH", "FILE"))
     command.add_argument("--stopped", nargs=2, action="append", default=[], metavar=("NAME", "REASON"))
     command.add_argument("--batch", type=int, default=5)
+    command = sub.add_parser("receipt")
+    command.add_argument("agent", help="идентификатор исполнителя в среде")
+    command.add_argument("file", type=Path)
     command = sub.add_parser("compare")
     command.add_argument("--aliases", type=Path)
     for name in ("packet", "first", "second"):
@@ -343,6 +347,9 @@ def main():
     command.add_argument("--decisions", type=Path)
     args = parser.parse_args()
     try:
+        if args.action == "receipt":
+            emit(receipt(args.agent, args.file))
+            return 0
         if args.action == "compare":
             return compare(args)
         if args.action == "dispatch":

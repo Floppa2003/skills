@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Find unreviewed sources and lines, render a route list and check the final Markdown."""
 import argparse
+import hashlib
 import json
 import re
 from collections import defaultdict
@@ -174,7 +175,113 @@ def decisions(path, candidates, final):
     return resolved
 
 
-def reconcile(args, final, out, expected):
+def receipt(agent, path):
+    return dict(agent=field(agent), file=path.name, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+
+
+def reading_key(doc):
+    # Ordering of rows, line references and whitespace cannot turn a copy into a new reading.
+    routes = sorted(set(entries(doc)))
+    skips = sorted({(tuple(sorted(set(ids))), field(why)) for ids, why in doc.get("skip", [])})
+    return (tuple(routes), () if routes else tuple(skips))
+
+
+def independence(work, packet, required, sides=None):
+    """Check declared runtime identities and per-page returns. The caller verifies the runtime log."""
+    path = work / "readers.json"
+    manifest = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    coordinator = manifest.get("coordinator")
+    agents = {field(a["agent_name"]) for a in manifest.get("agents", [])}
+    if coordinator:
+        coordinator = field(coordinator)
+        if coordinator.startswith("/"):
+            agents = {a for a in agents if a.rpartition("/")[0] == coordinator and a.rsplit("/", 1)[-1]}
+        agents.add(coordinator)
+    errors, files = [], []
+    evidence = defaultdict(set)
+    owners = {}
+    if not coordinator:
+        errors.append("нет идентификатора координатора")
+    for record in manifest.get("readings", []):
+        name, actor = field(record["file"]), field(record["agent"])
+        require(name == Path(name).name and name.endswith(".jsonl"), "нужен файл JSONL рядом с планом")
+        source = work / name
+        require(not source.is_symlink(), "для разбора нужен обычный файл")
+        if not source.is_file():
+            errors.append(f"{name}: нет файла разбора")
+            continue
+        files.append(source)
+        if actor not in agents or not coordinator:
+            errors.append(f"{name}: исполнитель отсутствует в списке среды")
+            continue
+        digest = receipt(actor, source)["sha256"]
+        if digest != record.get("sha256"):
+            errors.append(f"{name}: контрольная сумма не совпала")
+            continue
+        if owners.setdefault(digest, actor) != actor:
+            errors.append(f"{name}: один файл приписан разным исполнителям")
+            continue
+        with source.open(encoding="utf-8") as f:
+            for raw in f:
+                if not raw.strip():
+                    continue
+                doc = json.loads(raw)
+                link = url(doc["url"])
+                if link not in packet or doc.get("text") != packet[link]["text"]:
+                    continue
+                if not (doc.get("routes") or doc.get("skip")):
+                    continue
+                check = dict(irrelevant={}, issues={}, reviewed_lines=0, skipped_lines=0, unreviewed=[])
+                review(doc, check, defaultdict(lambda: defaultdict(set)), 0, False)
+                evidence[link].add((actor, reading_key(doc)))
+    matched, gaps = {}, {}
+    for link in sorted(required):
+        records = evidence[link]
+        if sides:
+            left, right = (reading_key(side.get(link, {})) for side in sides)
+            records = {(who, key) for who, key in records if key in (left, right)}
+        actors = sorted({who for who, key in records})
+        if link not in packet:
+            gaps[link] = "нет общего снимка"
+        elif len(actors) < 2:
+            gaps[link] = "нет двух разных исполнителей с разбором одного снимка"
+        elif len({key for _, key in records}) < 2:
+            gaps[link] = "одинаковая разметка, проверьте происхождение"
+        else:
+            matched[link] = actors
+    return dict(matched=matched, gaps=gaps, errors=errors), files
+
+
+def check_readers(work, exhaustive, out, expected):
+    packet, required = {}, set()
+    for name in ("packet.jsonl", "ranked.jsonl"):
+        path = work / name
+        if not path.exists():
+            continue
+        with path.open(encoding="utf-8") as f:
+            for raw in f:
+                if not raw.strip():
+                    continue
+                row = json.loads(raw)
+                link = url(row["url"])
+                if name == "packet.jsonl":
+                    require(link not in packet and set(row) == {"url", "text"} and row["text"].strip(),
+                            "в пакете нужны уникальные URL и непустые снимки")
+                    packet[link] = row
+                    required.add(link)
+                elif row.get("repeat") and row.get("captured"):
+                    required.add(link)
+    if not exhaustive and not required and not (work / "readers.json").exists():
+        return []
+    result, files = independence(work, packet, required)
+    if exhaustive and not required and not (work / "ranked.jsonl").exists():
+        result["errors"].append("нет пакета или очереди для проверки независимого чтения")
+    out["independence"] = result
+    expected.update(required)
+    return files
+
+
+def reconcile(args, final, out, expected, readings):
     """Include every returned finding, even outside the repeat-reading packet."""
     work = args.plan.parent
     state = work / "assignments.json"
@@ -196,7 +303,7 @@ def reconcile(args, final, out, expected):
                 entry = entry_key(value)
                 require(entry[0] in links, "запись вне возвращённой порции")
                 candidates.add(entry)
-    readings = [work / name for name in ("first.jsonl", "second.jsonl") if (work / name).exists()]
+    readings += [work / name for name in ("first.jsonl", "second.jsonl") if (work / name).exists()]
     for path in dict.fromkeys(readings + args.reading):
         with path.open(encoding="utf-8") as f:
             for line in f:
@@ -245,7 +352,8 @@ def audit(args):
     elif plan.get("mode") == "exhaustive":
         out["no_capture_log"] = True
     final = {entry for doc in seen.values() for entry in entries(doc)}
-    pending = reconcile(args, final, out, expected)
+    readings = check_readers(args.plan.parent, plan.get("mode") == "exhaustive", out, expected)
+    pending = reconcile(args, final, out, expected, readings)
     out.update(pending_routes=len(pending), sources=len(seen), routes=len(routes), unread=sorted(expected - seen.keys()))
     records = {render(k, refs): refs for k, refs in routes.items()}
     require(len(records) == len(routes), "неоднозначная запись переходов")
@@ -266,7 +374,9 @@ def audit(args):
             print(row)
     else:
         print(json.dumps(out, ensure_ascii=False))
-    return int(any(out.get(k) for k in ("unresolved", "active", "legacy_batches",
+    checks = out.get("independence", {})
+    incomplete = bool(checks.get("errors") or checks.get("gaps"))
+    return int(incomplete or any(out.get(k) for k in ("unresolved", "active", "legacy_batches",
                                         "evidence_gaps", "no_capture_log", "unread", "issues", "unreviewed", "missing", "stale",
                                         "unfinished_queries")))
 
