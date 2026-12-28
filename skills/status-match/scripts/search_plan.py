@@ -1,19 +1,13 @@
 #!/usr/bin/env python3
-"""План веб-поиска и учёт результатов. Сеть не используется."""
+"""Подсказки для веб-поиска по массиву публичных названий из stdin."""
 import argparse
 import json
-import os
 import re
 import sys
-import tempfile
-from collections import Counter
-from pathlib import Path
-from urllib.parse import urlsplit
 
 FIELDS = {"kind", "name", "tier", "site", "bank", "market", "lang", "aliases", "terms", "card_type"}
 KINDS = {"card", "package", "status"}
 MODES = ("normal", "exhaustive")
-RESULTS = ("pending", "found", "empty", "blocked")
 
 
 def public(value):
@@ -38,7 +32,7 @@ def funding_type(item):
 
 
 def validate(item):
-    if not isinstance(item, dict) or set(item) - FIELDS or item.get("kind") not in KINDS:
+    if not isinstance(item, dict) or set(item) - FIELDS or not isinstance(item.get("kind"), str) or item["kind"] not in KINDS:
         raise ValueError("проверьте kind и названия полей")
     if "name" not in item:
         raise ValueError("нужно название name")
@@ -121,124 +115,27 @@ def searches(item, full):
             yield 3, f'site:t.me {base} статус'
 
 
-def add(state, items, mode):
-    if mode == "normal" and state["mode"] == "exhaustive":
-        raise ValueError("для сокращённого поиска создайте новый план")
-    upgrade = mode == "exhaustive" and state["mode"] == "normal"
-    state["mode"] = mode or state["mode"]
-    for item in items:
-        validate(item)
-        if item not in state["inputs"]:
-            state["inputs"].append(item)
-    rows = state["queries"]
-    index = {row["query"].casefold(): row for row in rows}
-    for item in state["inputs"] if upgrade else items:
-        source = " · ".join(item[k] for k in ("name", "tier", "card_type", "bank", "market") if k in item)
-        for priority, query in searches(item, state["mode"] == "exhaustive"):
-            query = " ".join(query.split())
-            key = query.casefold()
-            if key not in index:
-                row = dict(id=len(rows) + 1, priority=priority, query=query, sources=[], status="pending")
-                rows.append(row)
-                index[key] = row
-            row = index[key]
-            row["priority"] = min(priority, row["priority"])
-            if source not in row["sources"]:
-                row["sources"].append(source)
-
-
-def record(state, results):
-    rows = state["queries"]
-    follow_up = []
-    seen = set()
-    for result in results:
-        if not isinstance(result, list) or len(result) not in (4, 5):
-            raise ValueError("нужны [id, статус, ссылка, комментарий]")
-        num, status, url, note = result[:4]
-        if len(result) == 5:
-            if status != "found" or not isinstance(result[4], list):
-                raise ValueError("список новых статусов допустим только для found")
-            follow_up.extend(result[4])
-        if type(num) is not int or not 1 <= num <= len(rows) or num in seen:
-            raise ValueError("неизвестный или повторный id")
-        seen.add(num)
-        if status not in RESULTS[1:] or not isinstance(url, str) or not isinstance(note, str):
-            raise ValueError("допустимы found, empty, blocked и строки для ссылки и комментария")
-        if (status == "found" and not url) or (status != "empty" and not note.strip()):
-            raise ValueError("для found нужны ссылка и результат, для blocked — причина")
-        if url:
-            link = urlsplit(url)
-            if link.scheme not in ("http", "https") or not link.hostname or link.username is not None or re.search(r"\s", url):
-                raise ValueError("укажите публичный URL")
-        rows[num - 1].update(status=status, url=url, note=note.strip())
-    if follow_up:
-        add(state, follow_up, None)
-
-
-def save(path, state):
-    with tempfile.NamedTemporaryFile("w", dir=path.parent, encoding="utf-8", delete=False) as f:
-        try:
-            json.dump(state, f, ensure_ascii=False, indent=2)
-            f.close()
-            os.replace(f.name, path)
-        finally:
-            Path(f.name).unlink(missing_ok=True)
-
-
-def report(rows):
-    counts = Counter(r["status"] for r in rows)
-    return {s: counts[s] for s in RESULTS}
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("plan", type=Path)
-    sub = parser.add_subparsers(dest="action", required=True)
-    sub.add_parser("add", help="массив оснований из stdin").add_argument("--mode", choices=MODES)
-    sub.add_parser("record", help="массив результатов из stdin")
-    nxt = sub.add_parser("next", help="следующая порция в порядке приоритета")
-    nxt.add_argument("--limit", type=int, default=10)
-    nxt.add_argument("--blocked", action="store_true")
-    sub.add_parser("check", help="код 1 при непроверенных запросах или блокировках")
+    parser.add_argument("--mode", choices=MODES, default="normal")
     args = parser.parse_args()
-    path = args.plan.resolve()
+    suggestions = {}
     try:
-        if Path(__file__).resolve().parents[1] in path.parents:
-            raise ValueError("храните план вне папки скилла")
-        if args.action == "add" and not path.exists():
-            state = {"mode": "normal", "inputs": [], "queries": []}
-        else:
-            state = json.loads(path.read_text(encoding="utf-8"))
-        if state["mode"] not in MODES or not isinstance(state["inputs"], list):
-            raise ValueError("неверный формат плана")
-        rows = state["queries"]
-        if not isinstance(rows, list) or any(row["status"] not in RESULTS or row["id"] != i
-                                             for i, row in enumerate(rows, 1)):
-            raise ValueError("проверьте номера и состояния запросов")
-        if args.action in ("add", "record"):
-            data = json.load(sys.stdin)
-            if not isinstance(data, list) or not data:
-                raise ValueError("в stdin нужен непустой массив JSON")
-            if args.action == "add":
-                add(state, data, args.mode)
-            else:
-                record(state, data)
-            save(path, state)
-        out = dict(mode=state["mode"], total=len(rows), **report(rows))
-        if args.action == "next":
-            if args.limit < 1:
-                raise ValueError("лимит должен быть положительным")
-            status = "blocked" if args.blocked else "pending"
-            selected = sorted((r for r in rows if r["status"] == status), key=lambda r: r["priority"])
-            out = [{"id": r["id"], "query": r["query"]} for r in selected[:args.limit]]
-        if args.action == "check":
-            names = sorted({s for row in rows for s in row["sources"]})
-            out["by_source"] = {s: report(r for r in rows if s in r["sources"]) for s in names}
-        print(json.dumps(out, ensure_ascii=False))
-        return int(args.action == "check" and (out["pending"] + out["blocked"] > 0))
-    except (ValueError, KeyError, TypeError, OSError) as exc:
+        items = json.load(sys.stdin)
+        if not isinstance(items, list) or not items:
+            raise ValueError("ожидается непустой массив JSON")
+        for item in items:
+            validate(item)
+            for priority, query in searches(item, args.mode == "exhaustive"):
+                query = " ".join(query.split())
+                key = query.casefold()
+                if key not in suggestions or priority < suggestions[key][0]:
+                    suggestions[key] = (priority, query)
+    except ValueError as exc:
         parser.error(str(exc))
+    for _, query in sorted(suggestions.values(), key=lambda pair: pair[0]):
+        print(query)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
