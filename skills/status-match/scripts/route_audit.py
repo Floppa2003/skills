@@ -141,6 +141,79 @@ def opened_gaps(path, docs, inputs):
     return dict(gaps)
 
 
+def entry_key(value):
+    require(isinstance(value, list) and len(value) == 5, "нужна запись [URL, откуда, куда, тип, условия]")
+    link, start, end, kind, note = value
+    require(kind in KINDS, f"неизвестный тип {kind}")
+    return url(link), field(start), field(end), kind, field(note)
+
+
+def entries(doc):
+    for numbers, *route in doc.get("routes", []):
+        yield entry_key([doc["url"], *route])
+
+
+def decisions(path, candidates, final):
+    resolved = set()
+    with path.open(encoding="utf-8") as f:
+        for i, line in enumerate(f, 1):
+            if not line.strip():
+                continue
+            doc = json.loads(line)
+            key = entry_key(doc["entry"])
+            field(doc["reason"])
+            require(key in candidates and key not in final and key not in resolved,
+                    f"{path}:{i}: неизвестное, сохранённое или повторное решение")
+            if "maps_to" in doc:
+                target = entry_key(doc["maps_to"])
+                require(target in final and target[0] == key[0] and "reject" not in doc,
+                        "нужна сохранённая запись того же источника без reject")
+            else:
+                require(doc.get("reject") is True, "укажите maps_to или reject")
+            resolved.add(key)
+    return resolved
+
+
+def reconcile(args, final, out, expected):
+    """Include every returned finding, even outside the repeat-reading packet."""
+    work = args.plan.parent
+    state = work / "assignments.json"
+    candidates = set()
+    if state.exists():
+        log = json.loads(state.read_text(encoding="utf-8"))
+        out["active"] = sorted(log.get("active", {}))
+        expected.update(out["active"])
+        out["legacy_batches"] = []
+        for batch in log["history"]:
+            if "returned" not in batch:
+                continue
+            links = set(batch["returned"])
+            expected.update(links)
+            if "entries" not in batch:
+                out["legacy_batches"].append([batch["worker"], batch["batch"]])
+                continue
+            for value in batch["entries"]:
+                entry = entry_key(value)
+                require(entry[0] in links, "запись вне возвращённой порции")
+                candidates.add(entry)
+    readings = [work / name for name in ("first.jsonl", "second.jsonl") if (work / name).exists()]
+    for path in dict.fromkeys(readings + args.reading):
+        with path.open(encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    doc = json.loads(line)
+                    expected.add(url(doc["url"]))
+                    candidates.update(entries(doc))
+    path = args.decisions or work / "decisions.jsonl"
+    resolved = decisions(path, candidates, final) if args.decisions or path.exists() else set()
+    out["resolved"] = len(resolved)
+    out["unresolved"] = sorted(candidates - final - resolved)
+    pending = defaultdict(dict)
+    for link, start, end, kind, note in out["unresolved"]:
+        pending[start, end, kind, note][link] = None
+    return pending
+
+
 def audit(args):
     plan = json.loads(args.plan.read_text(encoding="utf-8"))
     queries = plan["queries"]
@@ -171,20 +244,30 @@ def audit(args):
         expected.update(out["evidence_gaps"])
     elif plan.get("mode") == "exhaustive":
         out["no_capture_log"] = True
-    out.update(sources=len(seen), routes=len(routes), unread=sorted(expected - seen.keys()))
+    final = {entry for doc in seen.values() for entry in entries(doc)}
+    pending = reconcile(args, final, out, expected)
+    out.update(pending_routes=len(pending), sources=len(seen), routes=len(routes), unread=sorted(expected - seen.keys()))
     records = {render(k, refs): refs for k, refs in routes.items()}
     require(len(records) == len(routes), "неоднозначная запись переходов")
+    for key, refs in pending.items():
+        row = render(key, refs).replace("- ", "- **Требует проверки** · ", 1)
+        require(row not in records, "неоднозначная запись переходов")
+        records[row] = refs
+    out["total_routes"] = len(records)
     if args.answer:
         actual = {line.strip() for line in args.answer.read_text(encoding="utf-8").splitlines()}
         out["missing"] = [s for s in records if s not in actual]
         out["stale"] = sorted(s for s in actual if s.startswith("- ") and " → " in s
                               and re.search(r"\[\d+\]\(<https?://", s) and s not in records)
     if args.render:
-        for row in records:
+        for index, row in enumerate(records):
+            if index == len(routes):
+                print("\n### Несогласованные переходы\n")
             print(row)
     else:
         print(json.dumps(out, ensure_ascii=False))
-    return int(any(out.get(k) for k in ("evidence_gaps", "no_capture_log", "unread", "issues", "unreviewed", "missing", "stale",
+    return int(any(out.get(k) for k in ("unresolved", "active", "legacy_batches",
+                                        "evidence_gaps", "no_capture_log", "unread", "issues", "unreviewed", "missing", "stale",
                                         "unfinished_queries")))
 
 
@@ -192,6 +275,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("sources", type=Path, help="разборы источников в JSONL")
+    parser.add_argument("--reading", type=Path, action="append", default=[], help="дополнительный разбор JSONL")
+    parser.add_argument("--decisions", type=Path, help="решения, по умолчанию decisions.jsonl у плана")
     parser.add_argument("--opened", type=Path, help="исходные снимки, по умолчанию opens.jsonl у плана")
     parser.add_argument("--urls", type=Path, help="дополнительные URL по одному на строку")
     parser.add_argument("--all-lines", action="store_true", help="проверить каждую непустую строку")

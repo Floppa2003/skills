@@ -8,7 +8,7 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from route_audit import EVIDENCE, field, opened_gaps, require, review, url
+from route_audit import EVIDENCE, decisions, entries, field, opened_gaps, require, review, url
 from search_plan import card_type, funding_type, save
 
 
@@ -138,26 +138,26 @@ def unique(path):
 
 def collect(path, packet, pending, label):
     docs = unique(path)
-    entries = set()
-    for link, source in packet.items():
+    found = set()
+    for link in dict.fromkeys([*packet, *docs]):
+        source = packet.get(link)
         doc = docs.get(link)
         if not doc:
             pending.append([label, link, "нет разбора"])
             continue
-        if not source["text"].strip():
+        if source and not source["text"].strip():
             pending.append([label, link, "нет исходного текста"])
             continue
-        require(doc.get("text", source["text"]) == source["text"], f"изменён текст {link}")
-        if "irrelevant" not in doc:
+        if source and "irrelevant" not in doc:
+            require(doc.get("text", source["text"]) == source["text"], f"изменён текст {link}")
             doc["text"] = source["text"]
         audit = dict(irrelevant={}, issues={}, reviewed_lines=0, skipped_lines=0, unreviewed=[])
         review(doc, audit, defaultdict(lambda: defaultdict(set)), 0, True)
         if audit["unreviewed"] or audit["issues"]:
             pending.append([label, link, doc.get("issue") or
                             [x["line"] for x in audit["unreviewed"]]])
-        for ids, start, end, kind, note in doc.get("routes", []):
-            entries.add((link, field(start), field(end), kind, field(note)))
-    return entries
+        found.update(entries(doc))
+    return found
 
 
 def identity(name):
@@ -208,7 +208,8 @@ def release(args, state):
             review(doc, audit, defaultdict(lambda: defaultdict(set)), 0, True)
             require(any(doc.get(k) for k in ("routes", "skip", "irrelevant", "issue")),
                     "верните разбор или причину пропуска для каждого URL")
-        history.append(dict(worker=worker, batch=int(number), returned=sorted(links)))
+        history.append(dict(worker=worker, batch=int(number), returned=sorted(links),
+                            entries=sorted({key for doc in results.values() for key in entries(doc)})))
         for link in links:
             del active[link]
         batches.pop(worker, None)
@@ -306,28 +307,11 @@ def compare(args):
         require(not aliases.keys() & set(aliases.values()), "укажите итоговое имя без цепочек")
     comparison = compare_pairs(first, second, aliases)
     combined = first | second
-    decisions = set()
+    require(not args.decisions or args.final, "для решений нужен --final")
     if args.final:
         final = collect(args.final, packet, pending, "final")
-        kept = groups(final, aliases)
-    if args.decisions:
-        require(args.final, "для решений нужен --final")
-        for doc in read(args.decisions):
-            key = tuple(doc["entry"])
-            field(doc["reason"])
-            require(key in combined and key not in decisions, "неизвестное или повторное решение")
-            pair = next(iter(groups([key], aliases)))
-            if pair not in kept:
-                if "maps_to" in doc:
-                    replacement = tuple(doc["maps_to"])
-                    require(replacement in final and replacement[0] == key[0],
-                            "нужна сохранённая запись того же источника")
-                else:
-                    require(doc.get("reject") is True, "для потерянной пары нужны maps_to или reject")
-            decisions.add(key)
-    if args.final:
-        require(not decisions & final, "сохранённый переход помечен как отклонённый")
-        unresolved = combined - final - decisions
+        resolved = decisions(args.decisions, combined, final) if args.decisions else set()
+        unresolved = combined - final - resolved
     else:
         unresolved = first ^ second
     emit(dict(**comparison, pages=len(packet), common=len(first & second), first_only=sorted(first - second),
