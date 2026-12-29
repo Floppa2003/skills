@@ -1477,7 +1477,7 @@
       "overlay": null,
       "enabled": false,
       "installed_commit": null,
-      "installed_hash": "095f1d2e56300cc5ae14d6acadb800c70ed4aca980bea65418e00386871eb4c0",
+      "installed_hash": "a7dfcee069a8d0f822d15790134ee033c7e9f54eb87c48a7751c14281cc6f8ab",
       "skip_reason": "locally authored skill; intentionally unmanaged",
       "required_paths": [
         "SKILL.md",
