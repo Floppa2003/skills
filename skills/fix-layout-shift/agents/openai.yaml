@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fix Layout Shift"
+  short_description: "Help with Fix Layout Shift tasks and workflows"
+  default_prompt: "Use $fix-layout-shift to help with a relevant task."

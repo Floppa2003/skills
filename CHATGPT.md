@@ -96,6 +96,12 @@ You MUST use this before any creative work - creating features, building compone
 
 Entrypoint: `skills/brainstorming/SKILL.md`
 
+## break-ui
+
+Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a "Demo data / Worst case" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to "try the worst case". For visual design critique use emil-design-eng; motion review is out of scope.
+
+Entrypoint: `skills/break-ui/SKILL.md`
+
 ## browser-skill
 
 Automate the user's logged-in Chromium browser: read pages, fill forms, scrape data, operate tabs, test a UI, or debug a website. Requires the bsk CLI and browser extension.
@@ -192,6 +198,12 @@ Apply Robin Dreeke's 6-dimension trust framework from 'Sizing People Up' (ex-FBI
 
 Entrypoint: `skills/dreeke-trust-test/SKILL.md`
 
+## emil-design-eng
+
+Build and polish UI motion and the invisible details that make an interface feel great. Decides whether something should animate, then picks the tool, properties, easing, duration, and exit, and writes it. Use when adding or changing an animation, transition, hover or press state, when polishing a popover, dropdown, tooltip, modal, toast, button, or card, or when asked what would make a component or page feel better. For React Native, use animate-expo if installed.
+
+Entrypoint: `skills/emil-design-eng/SKILL.md`
+
 ## eval-harness
 
 Formal evaluation framework for agentic coding sessions implementing eval-driven development (EDD) principles. Use when an agentic coding workflow needs a formal eval before it is trusted or changed.
@@ -239,6 +251,12 @@ Entrypoint: `skills/firecrawl/SKILL.md`
 Find evidence-backed potential first customers, beta users, or design partners from public demand signals. Use for product-specific prospect research, qualified shortlists, source-grounded outreach drafts, and follow-up searches refined by the user's feedback and local prospect history. Does not send outreach automatically.
 
 Entrypoint: `skills/first-customer-finder/SKILL.md`
+
+## fix-layout-shift
+
+Fix interfaces that move when they shouldn't, in one component or across a whole app — content that jumps when fonts, images, or data arrive, buttons that move right before you click them, text that jitters when a number updates, a label change that pushes its neighbors. Use for any layout shift, CLS, or jumpy content, even in a small snippet, and for flicker on load. For a whole app, it loads every page on a slow connection at mobile and desktop widths, records each shift with the elements that moved, fixes the cause instead of the symptom, and records a before/after video. For dropped frames or motion quality, use improve-animations if installed.
+
+Entrypoint: `skills/fix-layout-shift/SKILL.md`
 
 ## github-author-context
 
@@ -437,6 +455,12 @@ Entrypoint: `skills/session-anonymizer/SKILL.md`
 Codex/OpenClaw skill audit: live budget, usage, duplicates, compact descriptions.
 
 Entrypoint: `skills/skill-cleaner/SKILL.md`
+
+## slopotron
+
+Для русских текстов: когда просят убрать AI-клише, нейрослоп и канцелярит, сделать текст живее или только отметить шаблонные обороты. Включает письма, посты, статьи и тексты интерфейса. Не для проверки авторства или кода.
+
+Entrypoint: `skills/slopotron/SKILL.md`
 
 ## status-match
 
