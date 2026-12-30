@@ -84,6 +84,12 @@ GAN-style iterative improvement loop for any text artifact. Mutates a file, grad
 
 Entrypoint: `skills/auto-improve/SKILL.md`
 
+## autofa-driver
+
+Use for NVIDIA AutoFA setup, importing reviewed Codex rollouts for AutoFA, failure discovery or classification in agent traces, supervising AutoFA campaigns and interpreting results.
+
+Entrypoint: `skills/autofa-driver/SKILL.md`
+
 ## balanced
 
 Constructive, evidence-based dialogue mode that avoids sycophancy. Use when the user requests honest, critical, or balanced feedback, including a balanced critique, steelman, or decision support. Supports passive, interactive, tldr, steelman, and decision modes.

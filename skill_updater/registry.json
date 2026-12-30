@@ -1561,6 +1561,28 @@
       ],
       "runtime_setup": [],
       "accepted_compatibility_fingerprints": []
+    },
+    {
+      "name": "autofa-driver",
+      "repo": "NVIDIA/AutoFA",
+      "path": "agent-skills/autofa-driver",
+      "ref": "main",
+      "adapter": "directory",
+      "overlay": "overlays/autofa-driver.patch",
+      "enabled": true,
+      "installed_commit": "1f5fe5ef9f8ba1348cfa687bf583cd006f4f446f",
+      "installed_hash": "957a07a9e5b750d8031252232646459aaaf5bf578a26fbafedc50e5ea922f9a0",
+      "skip_reason": null,
+      "required_paths": [
+        "LICENSE",
+        "NOTICE",
+        "references/operations.md",
+        "scripts/codex_rollouts.py",
+        "scripts/driver.py",
+        "scripts/supervisor.py"
+      ],
+      "runtime_setup": [],
+      "accepted_compatibility_fingerprints": []
     }
   ]
 }
