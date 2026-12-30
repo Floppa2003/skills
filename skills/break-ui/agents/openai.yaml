@@ -1,0 +1,4 @@
+interface:
+  display_name: "Break UI"
+  short_description: "Help with Break UI tasks and workflows"
+  default_prompt: "Use $break-ui to help with a relevant task."

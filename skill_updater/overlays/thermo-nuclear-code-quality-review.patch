@@ -1,0 +1,13 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -68,6 +68,10 @@ Apply the baseline prompt above, plus these explicit review rules:
+    - If related updates can leave state half-applied, push for a more atomic structure.
+    - Do not over-index on micro-optimizations, but do flag avoidable orchestration complexity that makes the implementation more brittle.
+
++8. **Prove test redundancy before recommending removal.**
++   - In an isolated copy, start with passing tests, introduce plausible faults one at a time (including boundary cases), and compare which tests fail. Keep any test that uniquely catches a fault.
++   - A shared failure or one missed fault is not proof of redundancy. If isolation or coverage is insufficient, report the gap rather than recommending deletion.
++
+ ## Primary Review Questions
+
+ For every meaningful change, ask:

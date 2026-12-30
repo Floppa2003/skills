@@ -1,0 +1,4 @@
+interface:
+  display_name: "Emil Design Eng"
+  short_description: "Help with Emil Design Eng tasks and workflows"
+  default_prompt: "Use $emil-design-eng to help with a relevant task."

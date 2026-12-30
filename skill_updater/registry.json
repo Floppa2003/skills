@@ -916,10 +916,10 @@
       "path": "cursor-team-kit/skills/thermo-nuclear-code-quality-review",
       "ref": "main",
       "adapter": "directory",
-      "overlay": null,
+      "overlay": "overlays/thermo-nuclear-code-quality-review.patch",
       "enabled": true,
       "installed_commit": "f713f14203cd6420cec13cd7c55c32d598dbab68",
-      "installed_hash": "4c16ef3f2aed638d8590c3e16ce4fe3fd18add517b67c4ab04edcc215ec2566d",
+      "installed_hash": "ef3d612b0d52df7cfb72ff7b797ceddee287779bbb60097ddb8dcb46bffe9be8",
       "skip_reason": null,
       "required_paths": [],
       "runtime_setup": [],
@@ -1030,10 +1030,10 @@
       "path": "skills/writing-plans",
       "ref": "main",
       "adapter": "directory",
-      "overlay": null,
+      "overlay": "overlays/writing-plans.patch",
       "enabled": true,
       "installed_commit": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
-      "installed_hash": "714869a3366464521b9add8177e7ab193c0ebd43f2aa73b6ab825a841c84f1e9",
+      "installed_hash": "424f788565d252603ba7ebe9e7812fdf8088d8544a1f1c449a1a3427ee34201b",
       "skip_reason": null,
       "required_paths": [],
       "runtime_setup": [],
@@ -1486,6 +1486,78 @@
         "references/index.md",
         "references/sources.csv",
         "scripts/index_sources.py"
+      ],
+      "runtime_setup": [],
+      "accepted_compatibility_fingerprints": []
+    },
+    {
+      "name": "slopotron",
+      "repo": "beaverbeard/slopotron",
+      "path": ".claude/skills/slopotron",
+      "ref": "main",
+      "adapter": "directory",
+      "overlay": "overlays/slopotron.patch",
+      "enabled": true,
+      "installed_commit": "469aa4729b542fc2546b79ae1189c59a9e8cae8b",
+      "installed_hash": "deeedc4faf6a4f8526e6cc7135e8c9bb39c5c9b8e1e661841fd892394f23ccfd",
+      "skip_reason": null,
+      "required_paths": [
+        "scripts/markers.py",
+        "scripts/compare.py",
+        "references/atlas.md",
+        "genres/interface.md"
+      ],
+      "runtime_setup": [],
+      "accepted_compatibility_fingerprints": []
+    },
+    {
+      "name": "break-ui",
+      "repo": "emilkowalski/skills",
+      "path": "skills/break-ui",
+      "ref": "main",
+      "adapter": "directory",
+      "overlay": "overlays/break-ui.patch",
+      "enabled": true,
+      "installed_commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "installed_hash": "a402397827afb136d0814563ad58e03e5fe32b0e6660bfaa32015bcc1616cf48",
+      "skip_reason": null,
+      "required_paths": [
+        "CATALOG.md"
+      ],
+      "runtime_setup": [],
+      "accepted_compatibility_fingerprints": []
+    },
+    {
+      "name": "fix-layout-shift",
+      "repo": "emilkowalski/skills",
+      "path": "skills/fix-layout-shift",
+      "ref": "main",
+      "adapter": "directory",
+      "overlay": "overlays/fix-layout-shift.patch",
+      "enabled": true,
+      "installed_commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "installed_hash": "6097cf0d3086a9fe4cc4897a34a50952bf72c85acb8ec8ecafabf618b8416966",
+      "skip_reason": null,
+      "required_paths": [
+        "CATALOG.md"
+      ],
+      "runtime_setup": [],
+      "accepted_compatibility_fingerprints": []
+    },
+    {
+      "name": "emil-design-eng",
+      "repo": "emilkowalski/skills",
+      "path": "skills/emil-design-eng",
+      "ref": "main",
+      "adapter": "directory",
+      "overlay": "overlays/emil-design-eng.patch",
+      "enabled": true,
+      "installed_commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "installed_hash": "1ec3b35110f79497aee5b6702dbd3bff7bffb2145f57d37853bb70b262886504",
+      "skip_reason": null,
+      "required_paths": [
+        "TECHNIQUES.md",
+        "RECIPES.md"
       ],
       "runtime_setup": [],
       "accepted_compatibility_fingerprints": []
