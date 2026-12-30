@@ -7,6 +7,17 @@ from pathlib import Path
 import tempfile
 
 
+def plain_text(value, line):
+    if isinstance(value, str):
+        return value
+    if isinstance(value, list) and value and all(
+        part.get("type") in ("input_text", "output_text", "text")
+        and isinstance(part.get("text"), str) for part in value
+    ):
+        return "\n".join(part["text"] for part in value)
+    raise ValueError(f"expected only text at line {line}")
+
+
 def convert(path):
     steps, calls = [], {}
     question = sid = None
@@ -41,7 +52,7 @@ def convert(path):
                     continue
                 if role not in ("user", "assistant") or not p["content"]:
                     raise ValueError(f"unsupported message at line {line}")
-                text = "\n".join(part["text"] for part in p["content"])
+                text = plain_text(p["content"], line)
                 if role == "user":
                     if text.lstrip().startswith(("# AGENTS.md instructions", "<environment_context>")):
                         continue
@@ -49,12 +60,12 @@ def convert(path):
                         question = text
                         continue
                 steps.append(dict(source="agent" if role == "assistant" else "user",
-                                  message=text, line=line))
+                                  message=text, line=line, phase=p.get("phase")))
             elif item in ("function_call", "custom_tool_call"):
                 key = p["call_id"]
                 if not key or key in calls or not p["name"]:
                     raise ValueError(f"missing or repeated call identity at line {line}")
-                args = p["input" if item == "custom_tool_call" else "arguments"]
+                args = plain_text(p["input" if item == "custom_tool_call" else "arguments"], line)
                 call = dict(name=p["name"], arguments=args, call_id=key, type=item)
                 calls[key] = dict(source="agent", tool_calls=[call], line=line)
                 steps.append(calls[key])
@@ -63,10 +74,12 @@ def convert(path):
                 if (not step or "observation" in step or p["output"] is None
                         or step["tool_calls"][0]["type"] + "_output" != item):
                     raise ValueError(f"unmatched or repeated tool output at line {line}")
-                step.update(observation=p["output"], output_line=line)
+                step.update(observation=plain_text(p["output"], line), output_line=line)
             else:
                 raise ValueError(f"unsupported response item at line {line}")
-    if not question or not steps or steps[-1].get("source") != "agent" or not steps[-1].get("message"):
+    if (not question or not steps or steps[-1]["source"] != "agent"
+            or not steps[-1].get("message", "").strip()
+            or steps[-1].get("phase") not in (None, "final_answer")):
         raise ValueError("expected a user request and a concluding agent message")
     if any("observation" not in step for step in calls.values()):
         raise ValueError("incomplete tool calls")

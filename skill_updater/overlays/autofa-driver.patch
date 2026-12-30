@@ -266,7 +266,7 @@
  ---
 
  # AutoFA driver
-@@ -14,10 +14,24 @@
+@@ -14,10 +14,28 @@
  This is an **outer host-agent skill**. Never add this directory or its references to AutoFA
  `skill_paths`, analysis context, judging context or internal slash commands. Installing this
  skill does not install AutoFA or configure model access.
@@ -287,6 +287,10 @@
 +It is not anonymization. Inspect the result locally. Never send traces to a provider,
 +publish, launch paid work or schedule a campaign without explicit authorization.
 +
++Put only the export in a dedicated directory and use discovery's `source.local_folder`
++or its local dataset picker. The generic steps loader supports these records;
++`autofa prepare --input` and EvalRDL efficiency metrics require a different format.
++Treat default model and benchmark names as placeholders unless supplied by the user.
 +One session becomes one example with an unknown outcome. Preserve verified labels
 +separately; do not infer failure from tool status or submit unlabelled episodes as
 +confirmed failures. Response items are authoritative; matched tool outputs carry
@@ -295,7 +299,7 @@
 
  ## Route the work
 
-@@ -36,7 +50,7 @@
+@@ -36,7 +54,7 @@
  - For launching, monitoring, recovery, stopping or local campaign records, read
    [operations.md](references/operations.md).
  - For an unattended campaign, read [scheduled supervision](references/scheduled-supervision.md).
@@ -371,7 +375,7 @@
  See the [official Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
 --- /dev/null
 +++ b/scripts/codex_rollouts.py
-@@ -0,0 +1,112 @@
+@@ -0,0 +1,125 @@
 +"""Convert reviewed Codex text rollouts to a private AutoFA steps JSONL. No network."""
 +import argparse
 +import hashlib
@@ -379,6 +383,17 @@
 +import os
 +from pathlib import Path
 +import tempfile
++
++
++def plain_text(value, line):
++    if isinstance(value, str):
++        return value
++    if isinstance(value, list) and value and all(
++        part.get("type") in ("input_text", "output_text", "text")
++        and isinstance(part.get("text"), str) for part in value
++    ):
++        return "\n".join(part["text"] for part in value)
++    raise ValueError(f"expected only text at line {line}")
 +
 +
 +def convert(path):
@@ -415,7 +430,7 @@
 +                    continue
 +                if role not in ("user", "assistant") or not p["content"]:
 +                    raise ValueError(f"unsupported message at line {line}")
-+                text = "\n".join(part["text"] for part in p["content"])
++                text = plain_text(p["content"], line)
 +                if role == "user":
 +                    if text.lstrip().startswith(("# AGENTS.md instructions", "<environment_context>")):
 +                        continue
@@ -423,12 +438,12 @@
 +                        question = text
 +                        continue
 +                steps.append(dict(source="agent" if role == "assistant" else "user",
-+                                  message=text, line=line))
++                                  message=text, line=line, phase=p.get("phase")))
 +            elif item in ("function_call", "custom_tool_call"):
 +                key = p["call_id"]
 +                if not key or key in calls or not p["name"]:
 +                    raise ValueError(f"missing or repeated call identity at line {line}")
-+                args = p["input" if item == "custom_tool_call" else "arguments"]
++                args = plain_text(p["input" if item == "custom_tool_call" else "arguments"], line)
 +                call = dict(name=p["name"], arguments=args, call_id=key, type=item)
 +                calls[key] = dict(source="agent", tool_calls=[call], line=line)
 +                steps.append(calls[key])
@@ -437,10 +452,12 @@
 +                if (not step or "observation" in step or p["output"] is None
 +                        or step["tool_calls"][0]["type"] + "_output" != item):
 +                    raise ValueError(f"unmatched or repeated tool output at line {line}")
-+                step.update(observation=p["output"], output_line=line)
++                step.update(observation=plain_text(p["output"], line), output_line=line)
 +            else:
 +                raise ValueError(f"unsupported response item at line {line}")
-+    if not question or not steps or steps[-1].get("source") != "agent" or not steps[-1].get("message"):
++    if (not question or not steps or steps[-1]["source"] != "agent"
++            or not steps[-1].get("message", "").strip()
++            or steps[-1].get("phase") not in (None, "final_answer")):
 +        raise ValueError("expected a user request and a concluding agent message")
 +    if any("observation" not in step for step in calls.values()):
 +        raise ValueError("incomplete tool calls")

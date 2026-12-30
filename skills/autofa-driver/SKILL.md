@@ -27,6 +27,10 @@ and assistant text, tool arguments and outputs, including any secrets left in th
 It is not anonymization. Inspect the result locally. Never send traces to a provider,
 publish, launch paid work or schedule a campaign without explicit authorization.
 
+Put only the export in a dedicated directory and use discovery's `source.local_folder`
+or its local dataset picker. The generic steps loader supports these records;
+`autofa prepare --input` and EvalRDL efficiency metrics require a different format.
+Treat default model and benchmark names as placeholders unless supplied by the user.
 One session becomes one example with an unknown outcome. Preserve verified labels
 separately; do not infer failure from tool status or submit unlabelled episodes as
 confirmed failures. Response items are authoritative; matched tool outputs carry
