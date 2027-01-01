@@ -58,6 +58,14 @@ class Rollouts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ambiguous instructions"):
             self.read(message("# AGENTS.md instructions\n<INSTRUCTIONS>x</INSTRUCTIONS>ask"))
 
+    def test_broken_instructions_are_not_exported_or_silently_discarded(self):
+        header = "# AGENTS.md instructions\n<INSTRUCTIONS>"
+        for parts in ([header + "private"], [header, "private</INSTRUCTIONS>"],
+                      ["private</INSTRUCTIONS>"], ["<INSTRUCTIONS>private"],
+                      ["# AGENTS.md instructions\nprivate</INSTRUCTIONS>"]):
+            with self.assertRaisesRegex(ValueError, "ambiguous instructions at line 2"):
+                self.read(message([{"type": "input_text", "text": t} for t in parts]), message("next"))
+
     def test_malformed_context_cannot_swallow_text(self):
         for tag in ("<codex_internal_context />", "<codex_internal_context broken>"):
             with self.assertRaisesRegex(ValueError, "ambiguous internal context"):

@@ -1571,7 +1571,7 @@
       "overlay": "overlays/autofa-driver.patch",
       "enabled": true,
       "installed_commit": "1f5fe5ef9f8ba1348cfa687bf583cd006f4f446f",
-      "installed_hash": "c420f3f503de68edc03271c8b486d0708e92e0d1ea96d206823f93902a8bb27e",
+      "installed_hash": "4427db41ddb46c80d55768601ad161c7345f253c8083c6f030cc3a0bddfffe72",
       "skip_reason": null,
       "required_paths": [
         "LICENSE",

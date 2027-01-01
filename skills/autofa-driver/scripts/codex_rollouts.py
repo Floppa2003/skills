@@ -33,9 +33,13 @@ def user_text(content, line, steps):
     visible = []
     for part in text_parts(content, line):
         stripped = part.strip()
-        if stripped.startswith("# AGENTS.md instructions"):
-            _, end, suffix = stripped.partition("</INSTRUCTIONS>")
-            if not end or not suffix.strip():
+        if stripped.startswith("# AGENTS.md instructions") or re.search(r"</?INSTRUCTIONS\b", stripped):
+            body, end, suffix = stripped.partition("</INSTRUCTIONS>")
+            if not end or not re.fullmatch(
+                r"# AGENTS\.md instructions(?: for [^\n]+)?\s+<INSTRUCTIONS>.*", body, re.DOTALL
+            ) or stripped.count("<INSTRUCTIONS>") != 1 or stripped.count("</INSTRUCTIONS>") != 1:
+                raise ValueError(f"ambiguous instructions at line {line}")
+            if not suffix.strip():
                 continue
             stripped = suffix.strip()
             if not stripped.startswith("<environment_context>"):
