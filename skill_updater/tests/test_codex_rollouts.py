@@ -45,8 +45,29 @@ class Rollouts(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "ambiguous internal context"):
                 self.read(message(text))
 
+    def test_instruction_and_environment_parts_are_not_user_text(self):
+        for context in ("# AGENTS.md instructions\n<INSTRUCTIONS>private</INSTRUCTIONS>",
+                        "<environment_context>private</environment_context>"):
+            for parts in ([context, "ask"], ["ask", context]):
+                request = message([{"type": "input_text", "text": t} for t in parts])
+                row = self.read(request, message("reply", "assistant"), request)
+                self.assertEqual(row["question"], "ask")
+                self.assertEqual(row["steps"][1]["message"], "ask")
+                self.assertNotIn("private", str(row))
+
+        with self.assertRaisesRegex(ValueError, "ambiguous instructions"):
+            self.read(message("# AGENTS.md instructions\n<INSTRUCTIONS>x</INSTRUCTIONS>ask"))
+
+    def test_malformed_context_cannot_swallow_text(self):
+        for tag in ("<codex_internal_context />", "<codex_internal_context broken>"):
+            with self.assertRaisesRegex(ValueError, "ambiguous internal context"):
+                self.read(message(tag + "ask</codex_internal_context>"), message("next"))
+
     def test_unsupported_and_aborted_still_fail(self):
         for event in ({"type": "unknown", "payload": {}},
-                      {"type": "event_msg", "payload": {"type": "turn_aborted"}}):
+                      {"type": "event_msg", "payload": {"type": "turn_aborted"}},
+                      {"type": "event_msg", "payload": {"type": "thread_rolled_back"}},
+                      {"type": "response_item", "payload": {"type": "function_call",
+                       "name": "test", "call_id": "id", "arguments": "{}"}}):
             with self.assertRaises(ValueError):
                 self.read(message("ask"), event)

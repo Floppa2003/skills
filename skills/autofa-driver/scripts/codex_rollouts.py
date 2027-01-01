@@ -23,13 +23,29 @@ def plain_text(value, line):
     return "\n".join(text_parts(value, line))
 
 
+INTERNAL_CONTEXT = re.compile(
+    r"""<codex_internal_context(?:\s+[\w.-]+=(?:"[^"<>]*"|'[^'<>]*'))*\s*>"""
+    r".*</codex_internal_context>", re.DOTALL,
+)
+
+
 def user_text(content, line, steps):
     visible = []
     for part in text_parts(content, line):
-        if not re.search(r"</?codex_internal_context\b", part):
+        stripped = part.strip()
+        if stripped.startswith("# AGENTS.md instructions"):
+            _, end, suffix = stripped.partition("</INSTRUCTIONS>")
+            if not end or not suffix.strip():
+                continue
+            stripped = suffix.strip()
+            if not stripped.startswith("<environment_context>"):
+                raise ValueError(f"ambiguous instructions at line {line}")
+        if (stripped.startswith("<environment_context>") and stripped.endswith("</environment_context>")
+                and stripped.count("<environment_context>") == stripped.count("</environment_context>") == 1):
+            continue
+        if not re.search(r"</?(?:codex_internal_context|environment_context)\b", part):
             visible.append(part)
-        elif (re.fullmatch(r"\s*<codex_internal_context(?:\s[^>]*)?>.*</codex_internal_context>\s*",
-                           part, re.DOTALL) and part.count("codex_internal_context") == 2):
+        elif INTERNAL_CONTEXT.fullmatch(stripped) and part.count("codex_internal_context") == 2:
             steps.append(dict(source="environment", line=line, message="[Codex internal context]"))
         else:
             raise ValueError(f"ambiguous internal context at line {line}")
@@ -72,7 +88,7 @@ def convert(path):
                     raise ValueError(f"unsupported message at line {line}")
                 if role == "user":
                     text = user_text(p["content"], line, steps)
-                    if not text.strip() or text.lstrip().startswith(("# AGENTS.md instructions", "<environment_context>")):
+                    if not text.strip():
                         continue
                     if question is None:
                         question = text
