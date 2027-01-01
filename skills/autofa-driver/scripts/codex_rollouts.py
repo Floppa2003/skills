@@ -4,18 +4,36 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import tempfile
 
 
-def plain_text(value, line):
+def text_parts(value, line):
     if isinstance(value, str):
-        return value
+        return [value]
     if isinstance(value, list) and value and all(
         part.get("type") in ("input_text", "output_text", "text")
         and isinstance(part.get("text"), str) for part in value
     ):
-        return "\n".join(part["text"] for part in value)
+        return [part["text"] for part in value]
     raise ValueError(f"expected only text at line {line}")
+
+
+def plain_text(value, line):
+    return "\n".join(text_parts(value, line))
+
+
+def user_text(content, line, steps):
+    visible = []
+    for part in text_parts(content, line):
+        if not re.search(r"</?codex_internal_context\b", part):
+            visible.append(part)
+        elif (re.fullmatch(r"\s*<codex_internal_context(?:\s[^>]*)?>.*</codex_internal_context>\s*",
+                           part, re.DOTALL) and part.count("codex_internal_context") == 2):
+            steps.append(dict(source="environment", line=line, message="[Codex internal context]"))
+        else:
+            raise ValueError(f"ambiguous internal context at line {line}")
+    return "\n".join(visible)
 
 
 def convert(path):
@@ -37,7 +55,7 @@ def convert(path):
                 if item in ("thread_rolled_back", "turn_aborted"):
                     raise ValueError(f"reverted or aborted history at line {line}")
                 continue  # UI events mirror response items.
-            if kind == "turn_context":
+            if kind in ("turn_context", "token_usage_record"):
                 continue
             if kind == "compacted":
                 steps.append(dict(source="environment", line=line, message="[context compacted]"))
@@ -52,13 +70,15 @@ def convert(path):
                     continue
                 if role not in ("user", "assistant") or not p["content"]:
                     raise ValueError(f"unsupported message at line {line}")
-                text = plain_text(p["content"], line)
                 if role == "user":
-                    if text.lstrip().startswith(("# AGENTS.md instructions", "<environment_context>")):
+                    text = user_text(p["content"], line, steps)
+                    if not text.strip() or text.lstrip().startswith(("# AGENTS.md instructions", "<environment_context>")):
                         continue
                     if question is None:
                         question = text
                         continue
+                else:
+                    text = plain_text(p["content"], line)
                 steps.append(dict(source="agent" if role == "assistant" else "user",
                                   message=text, line=line, phase=p.get("phase")))
             elif item in ("function_call", "custom_tool_call"):
